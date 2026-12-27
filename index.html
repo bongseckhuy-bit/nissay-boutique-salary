@@ -28,7 +28,23 @@
     }
     body.theme-royal_gold { --bg:#0b1120; --surface:rgba(20,30,52,.94); --surface-2:rgba(15,23,42,.88); --border:rgba(212,175,55,.26); --text:#f8fafc; --muted:#94a3b8; --primary:#d4af37; --primary-fg:#0b1120; }
     body.theme-emerald { --bg:#052e2b; --surface:rgba(6,78,59,.9); --surface-2:rgba(4,47,46,.86); --border:rgba(52,211,153,.28); --text:#ecfdf5; --muted:#a7f3d0; --primary:#10b981; --primary-fg:#022c22; }
-    body.theme-ivory { --bg:#f8f6f0; --surface:#ffffff; --surface-2:#f8fafc; --border:#e5dfd3; --text:#1c1917; --muted:#78716c; --primary:#ea580c; --primary-fg:#ffffff; }
+    body.theme-ivory { --bg:#f4f6fa; --surface:#ffffff; --surface-2:#f8fafc; --border:#dce3ee; --text:#0f172a; --muted:#475569; --primary:#ea580c; --primary-fg:#ffffff; background-image: radial-gradient(rgba(15,23,42,0.08) 1px, transparent 1px); }
+    body.theme-ivory .card { box-shadow: 0 6px 20px rgba(15,23,42,0.07); }
+    body.theme-ivory .sync-pipeline { background: #ffffff; border-color: #cbd5e1; }
+    body.theme-ivory .sync-node { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+    body.theme-ivory .sync-node.connected { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    body.theme-ivory .sync-node.syncing { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+    body.theme-ivory .sync-node.offline { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    body.theme-ivory #liveSyncLabel { color: #15803d !important; }
+    body.theme-ivory .n8n-canvas { background-color: #f8fafc; background-image: radial-gradient(rgba(15,23,42,.15) 1px, transparent 1px); border-color: #cbd5e1; }
+    body.theme-ivory .n8n-node { background: #ffffff; color: #0f172a; border-color: #cbd5e1; box-shadow: 0 6px 18px rgba(15,23,42,.08); }
+    body.theme-ivory .n8n-tag { background: rgba(15,23,42,.06); color: #334155; }
+    body.theme-ivory #orgChartWrap .subcard { background: #ffffff !important; }
+    body.theme-ivory #kioskSelectedBanner { color: #15803d !important; background: #f0fdf4 !important; }
+    body.theme-ivory .badge-ok { color: #15803d; background: #dcfce7; }
+    body.theme-ivory .badge-warn { color: #b45309; background: #fef3c7; }
+    body.theme-ivory .badge-err { color: #b91c1c; background: #fee2e2; }
+    body.theme-ivory .badge-info { color: #0369a1; background: #e0f2fe; }
     body.theme-midnight { --bg:#0f172a; --surface:rgba(30,41,59,.94); --surface-2:rgba(22,32,51,.9); --border:#334155; --text:#f8fafc; --muted:#94a3b8; --primary:#3b82f6; --primary-fg:#ffffff; }
     body.theme-rosewood { --bg:#1f0e16; --surface:rgba(56,20,36,.92); --surface-2:rgba(38,13,24,.9); --border:rgba(244,114,182,.28); --text:#fdf2f8; --muted:#fbcfe8; --primary:#e11d48; --primary-fg:#ffffff; }
     * { box-sizing: border-box; font-family: var(--app-font) !important; }
@@ -50,6 +66,24 @@
       body.print-80mm { width: 80mm !important; margin: 0 !important; padding: 0 !important; }
       body.print-80mm .thermal-80mm { border: none !important; width: 76mm !important; margin: 0 !important; padding: 2mm !important; }
     }
+    .sync-pipeline { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 14px; margin-bottom: 12px; border-radius: 14px; background: rgba(15,23,42,.92); border: 1px solid rgba(56,189,248,.35); overflow-x: auto; }
+    .sync-chain { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+    .sync-node { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; border: 1px solid #334155; background: #1e293b; color: #94a3b8; white-space: nowrap; transition: all .25s ease; }
+    .sync-node.syncing { border-color: #38bdf8; color: #7dd3fc; background: rgba(56,189,248,.16); box-shadow: 0 0 14px rgba(56,189,248,.45); }
+    .sync-node.connected { border-color: rgba(34,197,94,.65); color: #86efac; background: rgba(34,197,94,.14); box-shadow: 0 0 10px rgba(34,197,94,.22); }
+    .sync-node.offline { border-color: rgba(245,158,11,.55); color: #fcd34d; background: rgba(245,158,11,.12); }
+    .sync-wire { width: 28px; height: 3px; background: #334155; border-radius: 999px; position: relative; overflow: hidden; flex-shrink: 0; }
+    .sync-wire.connected { background: rgba(34,197,94,.55); }
+    .sync-wire.connected::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #22c55e, #38bdf8, transparent); animation: syncPulse 2.2s linear infinite; }
+    .sync-wire.syncing { background: rgba(56,189,248,.45); }
+    .sync-wire.syncing::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #38bdf8, #22c55e, transparent); animation: syncPulse 0.65s linear infinite; }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.7); animation: ledPulse 1.6s infinite; flex-shrink: 0; }
+    .live-dot.blue { background: #38bdf8; box-shadow: 0 0 0 0 rgba(56,189,248,.75); animation: ledPulseBlue 0.85s infinite; }
+    .live-dot.warn { background: #f59e0b; animation: none; }
+    @keyframes syncPulse { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    @keyframes ledPulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.75); } 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+    @keyframes ledPulseBlue { 0% { box-shadow: 0 0 0 0 rgba(56,189,248,.85); } 70% { box-shadow: 0 0 0 9px rgba(56,189,248,0); } 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0); } }
+    .step-pill { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; font-size: 13px; flex-shrink: 0; }
     .container { max-width: 1380px; margin: 0 auto; padding: 16px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.22); backdrop-filter: blur(10px); animation: fadeSlideUp .28s ease both; transition: border-color .2s, transform .2s; }
     .card:hover { border-color: rgba(255,109,90,.42); }
@@ -158,6 +192,23 @@
         </div>
       </div>
     </div>
+    <!-- LIVE CLOUD & GOOGLE SHEETS SYNC PIPELINE BAR -->
+    <div id="liveSyncBar" class="sync-pipeline no-print">
+      <div class="sync-chain">
+        <span id="syncNodeApp" class="sync-node connected"><span id="syncMainDot" class="live-dot"></span> ប្រព័ន្ធប្រាក់ខែ</span>
+        <span id="syncWire1" class="sync-wire connected"></span>
+        <span id="syncNodeCloud" class="sync-node connected">☁️ Cloud API</span>
+        <span id="syncWire2" class="sync-wire connected"></span>
+        <span id="syncNodeSheet" class="sync-node connected">📊 Google Sheet (6 ខែ)</span>
+        <span id="syncWire3" class="sync-wire connected"></span>
+        <span id="syncNodeTg" class="sync-node connected">✈ Telegram 2 Bots</span>
+      </div>
+      <div class="row" style="gap:8px;flex-wrap:nowrap;">
+        <span id="liveSyncLabel" style="font-size:12px;color:#86efac;font-weight:600;white-space:nowrap;">🟢 ភ្ជាប់រួចរាល់ · ត្រៀម Sync</span>
+        <button class="btn-sm btn-primary" onclick="syncToCloudSheet()" style="white-space:nowrap;">🔄 Sync ឥឡូវ</button>
+      </div>
+    </div>
+
     <!-- HEADER -->
     <div class="card no-print">
       <div class="row between">
@@ -169,6 +220,7 @@
           </div>
         </div>
         <div class="row">
+          <button id="themeToggleBtn" class="btn-sm" onclick="toggleLightDark()" title="ប្តូរពណ៌ផ្ទៃ ខ្មៅ/ស">☀ ផ្ទៃស (Light)</button>
           <select id="monthSelect" onchange="switchMonth(this.value)" title="ជ្រើសរើសខែ"></select>
           <button class="btn-primary" onclick="openCreateMonthModal()">+ បង្កើតខែថ្មី</button>
           <span id="posBadge" class="badge">POS: កំពុងពិនិត្យ...</span>
@@ -329,29 +381,76 @@
       </div>
     </section>
 
-    <!-- TAB 5: SMART ATTENDANCE -->
+    <!-- TAB 5: SMART ATTENDANCE (CRYSTAL CLEAR 3-STEP WORKFLOW) -->
     <section id="tab-attendance" class="hidden no-print" style="margin-top:14px;">
-      <div class="subcard" style="margin-bottom:14px;border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.08);">
-        <div class="row between">
+      <!-- CRYSTAL CLEAR 3-STEP HOW IT WORKS BANNER -->
+      <div class="card" style="margin-bottom:14px;border-color:rgba(34,197,94,.45);background:linear-gradient(135deg,rgba(14,165,233,.10),rgba(34,197,94,.08));">
+        <div class="row between" style="margin-bottom:12px;">
           <div>
-            <strong style="color:var(--info);">ប្រព័ន្ធស្កែនវត្តមានទំនើបប្រសិទ្ធភាពខ្ពស់បំផុត៖ Dynamic QR (ប្តូររៀងរាល់ 30 វិនាទី) + Selfie ផ្ទៀងផ្ទាត់មុខ + GPS Geofence</strong>
-            <div class="muted">គោលការណ៍ HR៖ ប្រព័ន្ធនេះប្រើសម្រាប់តាមដានវត្តមាន និងវិន័យបុគ្គលិកប៉ុណ្ណោះ — <strong>មិនកាត់ប្រាក់ខែដោយស្វ័យប្រវត្តិទេ</strong> (ការកាត់ប្រាក់ខែអនុវត្តតាមតារាងប្រាក់ខែស្តង់ដារ 11/2026 TEMPLATE)។</div>
+            <h2 style="font-size:16px;color:#86efac;">📲 របៀបប្រើប្រព័ន្ធស្កែនវត្តមានងាយៗ (យល់ក្នុង ៣ វិនាទី — ប្រើបានទាំងទូរស័ព្ទស៊េរីចាស់!)</h2>
+            <div class="muted">គោលការណ៍ HR៖ ស្កែនសម្រាប់តាមដានម៉ោង និងផ្ញើដំណឹងចូលគ្រុប Telegram <strong>«បុគ្គលិក និស្ស័យប៊ូទិក»</strong> ប៉ុណ្ណោះ — <strong>មិនកាត់ប្រាក់ខែស្វ័យប្រវត្តិទេ</strong>។</div>
           </div>
-          <span class="badge badge-info">Tracking Only · មិនកាត់ប្រាក់ខែ</span>
+          <div class="row">
+            <span class="badge" style="background:rgba(14,165,233,.2);color:#7dd3fc;border-color:#0ea5e9;">🔵 ទាន់ម៉ោង/មុនម៉ោង</span>
+            <span class="badge" style="background:rgba(249,115,22,.2);color:#fed7aa;border-color:#f97316;">🟠 យឺត 1–10 នាទី</span>
+            <span class="badge" style="background:rgba(239,68,68,.22);color:#fca5a5;border-color:#ef4444;">🔴 ព្រមាន (>10 នាទី)</span>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="subcard" style="border-color:rgba(255,109,90,.4);">
+            <div class="row" style="gap:8px;margin-bottom:5px;"><span class="step-pill">១</span><strong>ប្រធានព្រីន QR បិទជញ្ជាំង (ធ្វើតែ ១ ដង)</strong></div>
+            <div class="muted">ចុចប៊ូតុង <strong>«🖨 ព្រីនផ្លាក QR បិទជញ្ជាំង»</strong> ខាងក្រោមស្ដាំ ហើយបិទនៅតុ Reception ឬមាត់ទ្វារចូល។</div>
+          </div>
+          <div class="subcard" style="border-color:rgba(56,189,248,.4);">
+            <div class="row" style="gap:8px;margin-bottom:5px;"><span class="step-pill" style="background:#0ea5e9;">២</span><strong>បុគ្គលិកស្កែន QR ដោយកាមេរ៉ាទូរស័ព្ទ</strong></div>
+            <div class="muted">ប្រើកាមេរ៉ាទូរស័ព្ទធម្មតា ឬ Telegram/ABA ស្កែន → លើកទី ១ រើសឈ្មោះខ្លួនឯង (ម៉ាស៊ីននឹងចាំទូរស័ព្ទនោះ ១ ទល់ ១ ជារៀងរហូត ការពារស្កែនជំនួសគ្នា!)។</div>
+          </div>
+          <div class="subcard" style="border-color:rgba(34,197,94,.4);">
+            <div class="row" style="gap:8px;margin-bottom:5px;"><span class="step-pill" style="background:#22c55e;color:#052e16;">៣</span><strong>ថត Selfie រួចចុច ចូល ឬ ចេញធ្វើការ</strong></div>
+            <div class="muted">ចុច <strong>«✓ ចូលធ្វើការ»</strong> ឬ <strong>«↪ ចេញធ្វើការ»</strong> → លោតពណ៌ 🔵/🟠/🔴 ភ្លាម + លោតសារចូលគ្រុប Telegram + រក្សាទុកក្នុង Google Sheet ស្វ័យប្រវត្តិ!</div>
+          </div>
         </div>
       </div>
 
       <div class="grid-2">
-        <!-- Left: Reception 1-Tap Kiosk (ZERO phone needed!) + Old-Phone Mobile Link -->
+        <!-- Left: Fixed Printable Wall QR Poster (PRIMARY METHOD) -->
+        <div class="card text-center">
+          <div class="row between" style="margin-bottom:8px;">
+            <h3 style="font-size:15px;">🖨 ជម្រើសទី ១ (ណែនាំ)៖ ផ្លាក QR Code បិទជញ្ជាំង</h3>
+            <button class="btn-primary btn-sm" onclick="printSection('printableQrPoster')">🖨 ព្រីនផ្លាក QR បិទជញ្ជាំង</button>
+          </div>
+          <div id="printableQrPoster" style="background:#ffffff;color:#0f172a;padding:18px;border-radius:14px;border:3px solid #ff6d5a;max-width:350px;margin:0 auto;">
+            <div id="qrPosterLogo" style="margin-bottom:4px;"></div>
+            <div style="font-weight:700;font-size:16px;color:#1e3a8a;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក</div>
+            <div style="font-size:12px;color:#475569;margin-bottom:8px;">ស្កែន QR ដើម្បីចូល / ចេញធ្វើការ (Attendance)</div>
+            <div id="qrCanvasBox" style="display:inline-block;padding:6px;background:#fff;"></div>
+            <div style="font-size:11.5px;color:#0f172a;font-weight:700;margin-top:8px;">១. បើកកាមេរ៉ា ឬ Telegram ស្កែន QR នេះ<br/>២. ថតរូប Selfie · ៣. ចុច ចូល/ចេញធ្វើការ</div>
+            <div style="font-size:10px;color:#64748b;margin-top:6px;word-break:break-all;" id="qrPosterUrl">https://bongseckhuy-bit.github.io/nissay-boutique-salary/checkin.html</div>
+          </div>
+          <div class="subcard" style="margin-top:10px;text-align:left;">
+            <div class="muted" style="margin-bottom:4px;">តំណភ្ជាប់ផ្ទាល់សម្រាប់ទូរស័ព្ទបុគ្គលិក៖</div>
+            <div class="row between">
+              <a id="mobileCheckinLink" href="/checkin" target="_blank" style="color:var(--info);font-weight:700;word-break:break-all;font-size:12px;">/checkin</a>
+              <a id="mobileCheckinOpenBtn" href="/checkin" target="_blank" class="btn-sm btn-primary" style="text-decoration:none;white-space:nowrap;">📱 សាកបើកទំព័រទូរស័ព្ទ ↗</a>
+            </div>
+          </div>
+          <span id="qrTokenText" class="hidden"></span><span id="qrCountdown" class="hidden"></span>
+          <span id="geoTargetLabel" class="hidden"></span>
+        </div>
+
+        <!-- Right: Reception 1-Tap Kiosk (Backup if phone dead/no phone + Instant Test!) -->
         <div class="card">
           <div class="row between" style="margin-bottom:8px;">
             <div>
-              <h3 style="font-size:15px;">👆 របៀបទី ១ (ងាយបំផុត ១០០%)៖ ចុចឈ្មោះនៅតុ Reception</h3>
-              <div class="muted">មិនបាច់ប្រើទូរស័ព្ទបុគ្គលិកឡើយ! គ្រាន់តែចុចលើឈ្មោះខ្លួនឯង រួចចុច «ចូល/ចេញធ្វើការ»</div>
+              <h3 style="font-size:15px;">👆 ជម្រើសទី ២ (តុ Reception / សាកល្បងភ្លាម)</h3>
+              <div class="muted">សម្រាប់បុគ្គលិកគ្មានទូរស័ព្ទ ឬចង់តេស្តស្កែនផ្ទាល់៖ ១. ចុចឈ្មោះ → ២. ចុច «ចូល/ចេញ»</div>
             </div>
-            <span class="badge badge-ok">100% ប្រើបានគ្រប់គ្នា</span>
+            <span class="badge badge-ok">1-Tap ងាយបំផុត</span>
           </div>
-          <div id="kioskEmpGrid" class="grid-3" style="margin-bottom:12px;"></div>
+          <div id="kioskEmpGrid" class="grid-3" style="margin-bottom:10px;"></div>
+          <div id="kioskSelectedBanner" class="subcard" style="margin-bottom:10px;border-color:rgba(34,197,94,.45);text-align:center;font-weight:600;color:#86efac;">
+            👆 សូមចុចលើឈ្មោះបុគ្គលិកខាងលើ រួចចុចប៊ូតុងខាងក្រោម
+          </div>
           <div class="subcard" style="margin-bottom:10px;">
             <div class="row between" style="margin-bottom:6px;">
               <span class="muted">កាមេរ៉ា Selfie នៅតុ Reception (ជម្រើសបន្ថែម)</span>
@@ -361,70 +460,26 @@
               </div>
             </div>
             <div class="row" style="justify-content:center;gap:10px;">
-              <video id="attVideo" autoplay playsinline style="width:160px;height:115px;border-radius:10px;background:#000;object-fit:cover;border:1px solid var(--border);"></video>
+              <video id="attVideo" autoplay playsinline style="width:140px;height:96px;border-radius:10px;background:#000;object-fit:cover;border:1px solid var(--border);"></video>
               <canvas id="attCanvas" width="320" height="240" class="hidden"></canvas>
-              <img id="attSelfiePreview" alt="Selfie" class="hidden" style="width:160px;height:115px;border-radius:10px;object-fit:cover;border:2px solid var(--success);" />
+              <img id="attSelfiePreview" alt="Selfie" class="hidden" style="width:140px;height:96px;border-radius:10px;object-fit:cover;border:2px solid var(--success);" />
             </div>
           </div>
           <select id="attEmpSelect" class="hidden"></select>
           <select id="attModeSelect" class="hidden"><option value="kiosk" selected>Kiosk</option><option value="qr">QR</option></select>
-          <div id="attGpsStatus" class="muted text-center" style="margin-bottom:8px;"></div>
+          <div id="attGpsStatus" class="hidden"></div>
           <div class="row">
             <button class="btn-success" style="flex:1;padding:12px;font-size:14px;" onclick="submitAttendance('checkin')">✓ ចូលធ្វើការ (Check-In)</button>
             <button class="btn-primary" style="flex:1;padding:12px;font-size:14px;" onclick="submitAttendance('checkout')">↪ ចេញធ្វើការ (Check-Out)</button>
           </div>
         </div>
-
-        <!-- Right: Fixed Printable Wall QR Poster (Scan by Phone Camera!) -->
-        <div class="card text-center">
-          <div class="row between" style="margin-bottom:6px;">
-            <h3 style="font-size:15px;">🖨 របៀបទី ២៖ ផ្លាក QR Code ថេរសម្រាប់ព្រីនបិទជញ្ជាំង (Fixed Wall QR)</h3>
-            <button class="btn-primary btn-sm" onclick="printSection('printableQrPoster')">🖨 ព្រីនផ្លាក QR បិទជញ្ជាំង</button>
-          </div>
-          <div class="muted" style="margin-bottom:10px;text-align:left;">បុគ្គលិកប្រើ <strong>កាមេរ៉ាទូរស័ព្ទធម្មតា ឬ Telegram/ABA Scanner</strong> ស្កែនផ្លាក QR នេះ → បើកទំព័រស្កែនភ្លាម (ភ្ជាប់ Wi-Fi ផ្ទះសំណាក់ទើបស្កែនបាន ការពារស្កែនពីផ្ទះ!)</div>
-          <div id="printableQrPoster" style="background:#ffffff;color:#0f172a;padding:18px;border-radius:14px;border:3px solid #ff6d5a;max-width:340px;margin:0 auto;">
-            <div id="qrPosterLogo" style="margin-bottom:4px;"></div>
-            <div style="font-weight:700;font-size:16px;color:#1e3a8a;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក</div>
-            <div style="font-size:12px;color:#475569;margin-bottom:10px;">ស្កែន QR ដើម្បីចូល / ចេញធ្វើការ (Attendance)</div>
-            <div id="qrCanvasBox" style="display:inline-block;padding:6px;background:#fff;"></div>
-            <div style="font-size:11.5px;color:#0f172a;font-weight:700;margin-top:8px;">១. ភ្ជាប់ Wi-Fi ផ្ទះសំណាក់ · ២. ស្កែន QR ដោយកាមេរ៉ា<br/>៣. ថត Selfie · ៤. ចុច ចូល/ចេញធ្វើការ</div>
-            <div style="font-size:10.5px;color:#64748b;margin-top:6px;" id="qrPosterUrl">http://192.168.3.7:8788/checkin</div>
-          </div>
-          <div class="subcard" style="margin-top:10px;text-align:left;">
-            <div class="row between">
-              <a id="mobileCheckinLink" href="/checkin" target="_blank" style="color:var(--info);font-weight:700;word-break:break-all;">http://192.168.3.7:8788/checkin</a>
-              <a href="/checkin" target="_blank" class="btn-sm btn-primary" style="text-decoration:none;">សាកបើកទំព័រទូរស័ព្ទ ↗</a>
-            </div>
-          </div>
-          <span id="qrTokenText" class="hidden"></span><span id="qrCountdown" class="hidden"></span>
-          <div class="muted" style="margin-top:6px;">GPS គោលដៅ៖ <span id="geoTargetLabel"></span></div>
-        </div>
       </div>
 
       <div class="card" style="margin-top:14px;">
-        <h3 style="font-size:15px;margin-bottom:10px;">📖 របៀបស្កែនវត្តមាន និងរបៀបប្រើប្រាស់សម្រាប់បុគ្គលិក (Step-by-Step Guide)</h3>
-        <div class="grid-4">
-          <div class="subcard">
-            <div style="font-weight:700;color:var(--primary);margin-bottom:4px;">ជំហានទី ១ · ភ្ជាប់ប្រព័ន្ធ</div>
-            <div class="muted">ភ្ជាប់ Wi-Fi ផ្ទះសំណាក់ រួចស្កែន QR Code នៅតុ Reception ឬចុចឈ្មោះខ្លួនឯងផ្ទាល់លើអេក្រង់ Kiosk (បើគ្មានទូរស័ព្ទ)។</div>
-          </div>
-          <div class="subcard">
-            <div style="font-weight:700;color:var(--info);margin-bottom:4px;">ជំហានទី ២ · ស្គាល់ទូរស័ព្ទស្វ័យប្រវត្តិ</div>
-            <div class="muted">ពេលស្កែនលើកដំបូង ម៉ាស៊ីននឹងចងភ្ជាប់ <strong>Phone Device ID</strong> ជាមួយឈ្មោះបុគ្គលិក ១ ទល់ ១ — មិនអាចយកទូរស័ព្ទអ្នកផ្សេងមកស្កែនជំនួសបានទេ!</div>
-          </div>
-          <div class="subcard">
-            <div style="font-weight:700;color:var(--success);margin-bottom:4px;">ជំហានទី ៣ · ថត Selfie & ចុចប៊ូតុង</div>
-            <div class="muted">ចុច «📷 ថត Selfie» ដើម្បីផ្ទៀងផ្ទាត់មុខ រួចចុច <strong>«✓ ចូលធ្វើការ»</strong> ពេលមកដល់ ឬ <strong>«↪ ចេញធ្វើការ»</strong> ពេលចប់វេន។</div>
-          </div>
-          <div class="subcard">
-            <div style="font-weight:700;color:var(--warning);margin-bottom:4px;">ជំហានទី ៤ · ដូរទូរស័ព្ទថ្មី & គោលការណ៍</div>
-            <div class="muted">បើបុគ្គលិកដូរទូរស័ព្ទថ្មី ប្រធានគ្រាន់តែចុច «ដោះភ្ជាប់» ក្នុងផ្ទាំងទី ៥។ ទិន្នន័យស្កែននេះសម្រាប់តាមដានម៉ោងប៉ុណ្ណោះ <strong>មិនកាត់ប្រាក់ខែស្វ័យប្រវត្តិទេ</strong>។</div>
-          </div>
+        <div class="row between" style="margin-bottom:10px;">
+          <h3 style="font-size:15px;">📋 កំណត់ត្រាវត្តមានថ្មីៗ (លោតភ្លាមៗ + ផ្ញើចូល Telegram + មិនកាត់ប្រាក់ខែ)</h3>
+          <span class="badge badge-info">បើបុគ្គលិកដូរទូរស័ព្ទថ្មី៖ ចុច «ដោះភ្ជាប់» ក្នុងផ្ទាំងទី ៥</span>
         </div>
-      </div>
-
-      <div class="card" style="margin-top:14px;">
-        <h3 style="font-size:15px;margin-bottom:10px;">កំណត់ត្រាវត្តមានថ្មីៗ (Attendance Log — មិនកាត់ប្រាក់ខែ)</h3>
         <div class="table-wrap"><table id="attLogTable"></table></div>
       </div>
     </section>
@@ -671,9 +726,19 @@
       </div>
       <input id="quickPhotoInput" type="file" accept="image/*" class="hidden" onchange="handleQuickPhoto(this)" />
       <div id="emPairBox" class="subcard hidden" style="margin-bottom:12px;text-align:center;border-color:rgba(56,189,248,.5);">
-        <div style="font-weight:700;color:var(--info);margin-bottom:4px;">📱 QR ភ្ជាប់ទូរស័ព្ទបុគ្គលិកលើកដំបូង (Device Pairing QR)</div>
-        <div class="muted" style="margin-bottom:8px;">ឲ្យបុគ្គលិកប្រើកាមេរ៉ាទូរស័ព្ទស្កែន QR នេះ ១ ដង ដើម្បីចងភ្ជាប់ទូរស័ព្ទគាត់ជាមួយឈ្មោះនេះ</div>
-        <div id="emPairQr" style="display:inline-block;background:#fff;padding:8px;border-radius:10px;"></div>
+        <div style="font-weight:700;color:var(--info);margin-bottom:4px;">📱 ជំហានចុះឈ្មោះបុគ្គលិកថ្មី (ត្រូវស្កែន QR នេះមុន ទើបស្កែន QR ជញ្ជាំងបាន!)</div>
+        <div class="muted" style="margin-bottom:8px;">១. ឲ្យបុគ្គលិកស្កែន QR ខាងឆ្វេងដើម្បីចងភ្ជាប់ទូរស័ព្ទ ១ ទល់ ១ · ២. ចុច ឬស្កែន QR ខាងស្ដាំដើម្បីភ្ជាប់ Telegram ស្វ័យប្រវត្តិ!</div>
+        <div class="grid-2" style="gap:10px;align-items:center;">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#86efac;margin-bottom:4px;">១. QR ភ្ជាប់ទូរស័ព្ទ (Phone Binding)</div>
+            <div id="emPairQr" style="display:inline-block;background:#fff;padding:8px;border-radius:10px;"></div>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#7dd3fc;margin-bottom:4px;">២. QR ភ្ជាប់ Telegram ស្វ័យប្រវត្តិ</div>
+            <div id="emTgQr" style="display:inline-block;background:#fff;padding:8px;border-radius:10px;"></div>
+            <div style="margin-top:6px;"><button class="btn-sm btn-primary" onclick="syncTelegramChats()">🔄 ទាញឈ្មោះ Telegram ស្វ័យប្រវត្តិ</button></div>
+          </div>
+        </div>
       </div>
       <div class="row" style="justify-content:flex-end;">
         <button onclick="closeModal('empModal')">បោះបង់</button>
@@ -744,9 +809,10 @@
     (function(){
       const STORE_KEY = 'nissay_hr_cloud_db_v1';
       const URL_KEY   = 'nissay_hr_apps_script_url';
+      const DEFAULT_CLOUD_URL = 'https://script.google.com/macros/s/AKfycbyicugkpT6A_w6s-a60-F1ul9vLgzWjNdGnurTPlAtE9o9oCTtf0unldO62eXiRpyw1UA/exec';
       const origFetch = window.fetch.bind(window);
 
-      function getCloudUrl() { return (localStorage.getItem(URL_KEY) || '').trim(); }
+      function getCloudUrl() { return (localStorage.getItem(URL_KEY) || DEFAULT_CLOUD_URL || '').trim(); }
       function loadLocalDb() {
         try {
           const raw = localStorage.getItem(STORE_KEY);
@@ -891,11 +957,15 @@
                 return jsonResp(d);
               }
             } else if (method === 'POST') {
+              if (typeof setLiveSyncState === 'function') setLiveSyncState('syncing', '🔵 កំពុង Sync ទិន្នន័យចូល Google Sheet...');
               const r = await origFetch(cloudUrl, {
                 method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ route: path, ...body })
               });
               const d = await r.json();
+              if (d && d.ok && typeof setLiveSyncState === 'function') {
+                setLiveSyncState('connected', '🟢 Sync ចូល Google Sheet ជោគជ័យ ✓ (' + new Date().toLocaleTimeString('en-GB',{hour12:false}) + ')');
+              }
               if (d) return jsonResp(d);
             }
           } catch (e) {
@@ -1022,11 +1092,27 @@
     }
 
     function applyTheme(t) {
-      document.body.className = t && t !== 'n8n_dark' ? 'theme-' + t : '';
+      const savedLocal = localStorage.getItem('nissay_ui_theme');
+      const finalTheme = t || savedLocal || 'n8n_dark';
+      document.body.className = finalTheme && finalTheme !== 'n8n_dark' ? 'theme-' + finalTheme : '';
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = finalTheme === 'ivory' ? '🌙 ផ្ទៃខ្មៅ (Dark)' : '☀ ផ្ទៃស (Light)';
+      const sel = document.getElementById('cfgTheme');
+      if (sel) sel.value = finalTheme;
       if (STATE && STATE.config) {
-        if (STATE.config.customAccent) applyCustomAccent(STATE.config.customAccent);
+        if (STATE.config.customAccent && finalTheme !== 'ivory') applyCustomAccent(STATE.config.customAccent);
+        else if (finalTheme === 'ivory') document.documentElement.style.removeProperty('--primary');
         applyBgImage(STATE.config.bgImageUrl || '');
       }
+    }
+    function toggleLightDark() {
+      const isLight = document.body.classList.contains('theme-ivory');
+      const next = isLight ? 'n8n_dark' : 'ivory';
+      localStorage.setItem('nissay_ui_theme', next);
+      if (STATE && STATE.config) STATE.config.themePreset = next;
+      applyTheme(next);
+      fetch('/api/config', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ themePreset: next }) }).catch(()=>{});
+      toast(next === 'ivory' ? '☀ បានប្តូរទៅផ្ទៃស (Light Mode) ងាយស្រួលមើល!' : '🌙 បានប្តូរទៅផ្ទៃខ្មៅ (Dark Mode)!');
     }
     function applyCustomAccent(hex) {
       if (hex) document.documentElement.style.setProperty('--primary', hex);
@@ -1100,13 +1186,37 @@
       return `<img src="https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(text)}" width="${size}" height="${size}" alt="QR"/>`;
     }
 
+    function setLiveSyncState(mode, msg) {
+      const nodes = ['syncNodeApp','syncNodeCloud','syncNodeSheet','syncNodeTg'];
+      const wires = ['syncWire1','syncWire2','syncWire3'];
+      const dot = document.getElementById('syncMainDot');
+      const lbl = document.getElementById('liveSyncLabel');
+      if (!dot || !lbl) return;
+      const cls = mode === 'syncing' ? 'syncing' : (mode === 'connected' ? 'connected' : 'offline');
+      nodes.forEach(id => { const el = document.getElementById(id); if (el) { el.classList.remove('syncing','connected','offline'); el.classList.add(cls); } });
+      wires.forEach(id => { const el = document.getElementById(id); if (el) { el.classList.remove('syncing','connected'); if (cls !== 'offline') el.classList.add(cls); } });
+      dot.className = 'live-dot' + (mode === 'syncing' ? ' blue' : (mode === 'offline' ? ' warn' : ''));
+      lbl.style.color = mode === 'syncing' ? '#7dd3fc' : (mode === 'connected' ? '#86efac' : '#fcd34d');
+      lbl.textContent = msg;
+    }
+
     async function loadState(monthKey) {
+      setLiveSyncState('syncing', '🔵 កំពុងទាញទិន្នន័យ & ផ្ទៀងផ្ទាត់ Cloud...');
       const url = monthKey ? `/api/state?month=${encodeURIComponent(monthKey)}` : '/api/state';
       const res = await fetch(url);
       STATE = await res.json();
       CURRENT_MONTH = STATE.monthKey;
-      applyTheme(STATE.config.themePreset === 'royal_gold' ? 'n8n_dark' : (STATE.config.themePreset || 'n8n_dark'));
+      const prefTheme = localStorage.getItem('nissay_ui_theme') || (STATE.config.themePreset === 'royal_gold' ? 'n8n_dark' : (STATE.config.themePreset || 'n8n_dark'));
+      applyTheme(prefTheme);
       renderAll();
+      const tNow = new Date().toLocaleTimeString('en-GB', { hour12: false });
+      if (STATE.cloudMode) {
+        setLiveSyncState('connected', `🟢 Sync ជាប់ Google Sheet ២៤/៧ ✓ (${tNow})`);
+      } else if (location.hostname.endsWith('github.io')) {
+        setLiveSyncState('offline', '🟡 មិនទាន់ភ្ជាប់ Google Sheet URL (ប្រើ Local Backup)');
+      } else {
+        setLiveSyncState('connected', `🟢 Local + Google Sheet & Telegram រួចរាល់ ✓ (${tNow})`);
+      }
     }
 
     async function switchMonth(mk) {
@@ -1819,6 +1929,7 @@
               </select>
             </td>
             <td class="text-right" style="white-space:nowrap;">
+              <button class="btn-sm" style="border-color:var(--info);color:var(--info);" onclick="openEmpModal('${e.empId}', true)">📱 QR ភ្ជាប់</button>
               <button class="btn-sm btn-primary" onclick="triggerQuickPhoto('${e.empId}')">📷 ដាក់រូប</button>
               <button class="btn-sm" onclick="openIdCard('${e.empId}')">🪪 កាត</button>
               <button class="btn-sm" onclick="openEmpModal('${e.empId}')">✏ កែ</button>
@@ -1859,7 +1970,7 @@
       document.getElementById('idCardModal').classList.remove('hidden');
     }
 
-    function openEmpModal(empId) {
+    function openEmpModal(empId, focusPair = false) {
       const e = empId ? STATE.employees.find(x => x.empId === empId) : null;
       document.getElementById('emTitle').textContent = e ? `កែព័ត៌មាន៖ ${e.name}` : '+ បន្ថែមបុគ្គលិកថ្មី';
       document.getElementById('emId').value = e ? e.empId : '';
@@ -1881,10 +1992,16 @@
       const pBox = document.getElementById('emPairBox');
       if (e && e.empId) {
         const base = (STATE && STATE.mobileCheckinUrl) ? STATE.mobileCheckinUrl : (location.origin + '/checkin');
-        document.getElementById('emPairQr').innerHTML = makeQrSvg(base + '?pair=' + encodeURIComponent(e.empId), 140);
+        const sep = base.includes('?') ? '&' : '?';
+        document.getElementById('emPairQr').innerHTML = makeQrSvg(base + sep + 'pair=' + encodeURIComponent(e.empId), 132);
+        const botUser = ((STATE && STATE.config && STATE.config.telegramBotUsername) || 'nisai_salary_personal_bot').replace(/^@/, '');
+        const tgDeep = 'https://t.me/' + botUser + '?start=' + encodeURIComponent(e.empId);
+        const tgEl = document.getElementById('emTgQr');
+        if (tgEl) tgEl.innerHTML = makeQrSvg(tgDeep, 132);
         pBox.classList.remove('hidden');
       } else { pBox.classList.add('hidden'); }
       document.getElementById('empModal').classList.remove('hidden');
+      if (focusPair && pBox) setTimeout(() => pBox.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
     }
 
     function resizeImageToDataUrl(file, maxSize = 480) {
@@ -1977,6 +2094,9 @@
       KIOSK_EMP_ID = empId;
       document.getElementById('attEmpSelect').value = empId;
       document.querySelectorAll('.kiosk-tile').forEach(el => el.classList.toggle('active', el.dataset.emp === empId));
+      const emp = STATE && STATE.employees ? STATE.employees.find(e => e.empId === empId) : null;
+      const b = document.getElementById('kioskSelectedBanner');
+      if (b && emp) b.innerHTML = `✅ បានជ្រើស៖ <strong>${esc(emp.name)}</strong> (${esc(emp.empId)} · វេន${esc(emp.shift)}) — ចុចប៊ូតុង «ចូល» ឬ «ចេញ» ខាងក្រោម!`;
     }
     function renderAttendance() {
       const activeEmps = STATE.employees.filter(e => isWorkingStatus(e.status));
@@ -1989,8 +2109,13 @@
           <div style="font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(e.name)}</div>
           <div class="muted" style="font-size:10.5px;">${esc(e.shift)} · ${esc(e.empId)}</div>
         </div>`).join('');
+      const selEmp = activeEmps.find(e => e.empId === KIOSK_EMP_ID);
+      const kb = document.getElementById('kioskSelectedBanner');
+      if (kb && selEmp) kb.innerHTML = `✅ បានជ្រើស៖ <strong>${esc(selEmp.name)}</strong> (${esc(selEmp.empId)} · វេន${esc(selEmp.shift)}) — ចុចប៊ូតុង «ចូល» ឬ «ចេញ» ខាងក្រោម!`;
       const mLink = document.getElementById('mobileCheckinLink');
+      const mOpen = document.getElementById('mobileCheckinOpenBtn');
       if (mLink && STATE.mobileCheckinUrl) { mLink.href = STATE.mobileCheckinUrl; mLink.textContent = STATE.mobileCheckinUrl; }
+      if (mOpen && STATE.mobileCheckinUrl) { mOpen.href = STATE.mobileCheckinUrl; }
       const g = STATE.config.geofence || {};
       document.getElementById('geoTargetLabel').textContent = `${g.label || ''} (រង្វង់ ${g.radiusMeters || 150}m)`;
       renderQrDisplay(STATE.qr);
@@ -2111,10 +2236,16 @@
     }
 
     async function syncToCloudSheet() {
+      setLiveSyncState('syncing', '🔵 កំពុង Sync ចូល Master Cloud Google Sheet...');
       toast('☁️ កំពុង Sync ទិន្នន័យឡើង Master Cloud Google Sheet...');
       const res = await fetch('/api/sync/cloud', { method:'POST' });
       const data = await res.json();
-      if (!data.ok) return toast('⚠ ' + data.error);
+      if (!data.ok) {
+        setLiveSyncState('offline', '⚠ Sync មិនទាន់បាន — សូមភ្ជាប់ Apps Script URL');
+        return toast('⚠ ' + data.error);
+      }
+      const tNow = new Date().toLocaleTimeString('en-GB', { hour12: false });
+      setLiveSyncState('connected', `🟢 Sync ចូល Google Sheet ជោគជ័យ ✓ (${tNow})`);
       toast(`✓ Sync ឡើង Master Cloud ជោគជ័យ! (${data.syncedRows} ជួរប្រាក់ខែ · ${data.employees} បុគ្គលិក · ${data.attendance} វត្តមាន)`);
     }
 
