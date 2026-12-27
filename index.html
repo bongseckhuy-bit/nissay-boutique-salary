@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ផ្ទះសំណាក់ និស្ស័យប៊ូទិក — Cloud HR & Payroll (GitHub Pages + Google Sheets)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Siemreap&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    :root {
+      /* Authentic n8n Studio Dark Theme */
+      --bg: #14171f;
+      --surface: rgba(30, 34, 46, 0.94);
+      --surface-2: rgba(22, 26, 36, 0.92);
+      --border: rgba(255, 109, 90, 0.24);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #ff6d5a;
+      --primary-fg: #ffffff;
+      --accent-gold: #f5b942;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --info: #38bdf8;
+      --app-font: 'Khmer OS Siemreap', 'Siemreap', 'Kantumruy Pro', system-ui, sans-serif;
+    }
+    body.theme-royal_gold { --bg:#0b1120; --surface:rgba(20,30,52,.94); --surface-2:rgba(15,23,42,.88); --border:rgba(212,175,55,.26); --text:#f8fafc; --muted:#94a3b8; --primary:#d4af37; --primary-fg:#0b1120; }
+    body.theme-emerald { --bg:#052e2b; --surface:rgba(6,78,59,.9); --surface-2:rgba(4,47,46,.86); --border:rgba(52,211,153,.28); --text:#ecfdf5; --muted:#a7f3d0; --primary:#10b981; --primary-fg:#022c22; }
+    body.theme-ivory { --bg:#f8f6f0; --surface:#ffffff; --surface-2:#f8fafc; --border:#e5dfd3; --text:#1c1917; --muted:#78716c; --primary:#ea580c; --primary-fg:#ffffff; }
+    body.theme-midnight { --bg:#0f172a; --surface:rgba(30,41,59,.94); --surface-2:rgba(22,32,51,.9); --border:#334155; --text:#f8fafc; --muted:#94a3b8; --primary:#3b82f6; --primary-fg:#ffffff; }
+    body.theme-rosewood { --bg:#1f0e16; --surface:rgba(56,20,36,.92); --surface-2:rgba(38,13,24,.9); --border:rgba(244,114,182,.28); --text:#fdf2f8; --muted:#fbcfe8; --primary:#e11d48; --primary-fg:#ffffff; }
+    * { box-sizing: border-box; font-family: var(--app-font) !important; }
+    body {
+      margin: 0; background-color: var(--bg); color: var(--text); font-size: 13px; line-height: 1.55; min-height: 100vh;
+      background-image: radial-gradient(rgba(148,163,184,0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes nodePopUp { 0% { transform: scale(1); } 45% { transform: scale(1.07) translateY(-4px); } 100% { transform: scale(1.02); } }
+    @keyframes modalPop { from { opacity: 0; transform: scale(0.92) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes softPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,109,90,.35); } 50% { box-shadow: 0 0 0 6px rgba(255,109,90,0); } }
+    .modal { animation: modalPop .24s cubic-bezier(.16,1,.3,1) both; }
+    .n8n-node.done-pulse { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.45), 0 14px 32px rgba(34,197,94,.25); animation: nodePopUp .45s cubic-bezier(.16,1,.3,1) both; }
+    .thermal-80mm { width: 76mm; margin: 0 auto; background: #fff; color: #000; padding: 4mm; font-size: 11px; line-height: 1.45; border: 1px dashed #94a3b8; border-radius: 6px; }
+    .thermal-80mm hr { border: none; border-top: 1px dashed #000; margin: 5px 0; }
+    .thermal-80mm .trow { display: flex; justify-content: space-between; gap: 6px; }
+    @media print {
+      body.print-80mm { width: 80mm !important; margin: 0 !important; padding: 0 !important; }
+      body.print-80mm .thermal-80mm { border: none !important; width: 76mm !important; margin: 0 !important; padding: 2mm !important; }
+    }
+    .container { max-width: 1380px; margin: 0 auto; padding: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.22); backdrop-filter: blur(10px); animation: fadeSlideUp .28s ease both; transition: border-color .2s, transform .2s; }
+    .card:hover { border-color: rgba(255,109,90,.42); }
+    .subcard { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; transition: border-color .18s, transform .18s; }
+    .kiosk-tile { cursor: pointer; text-align: center; padding: 12px 8px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface-2); transition: all .18s ease; }
+    .kiosk-tile:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,109,90,.2); }
+    .kiosk-tile.active { border-color: #22c55e; background: rgba(34,197,94,.14); box-shadow: 0 0 0 2px rgba(34,197,94,.35); }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .between { justify-content: space-between; }
+    .grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 1100px) { .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 760px) { .grid-6, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    h1, h2, h3, h4 { margin: 0; font-weight: 600; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .kpi-val { font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--primary); }
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; border: 1px solid var(--border); background: var(--surface-2); white-space: nowrap; }
+    .badge-ok { border-color: rgba(34,197,94,.5); color: var(--success); background: rgba(34,197,94,.12); }
+    .badge-warn { border-color: rgba(245,158,11,.5); color: var(--warning); background: rgba(245,158,11,.12); }
+    .badge-term { border-color: rgba(249,115,22,.6); color: #fb923c; background: rgba(249,115,22,.16); }
+    .badge-err { border-color: rgba(239,68,68,.5); color: var(--danger); background: rgba(239,68,68,.12); }
+    .badge-info { border-color: rgba(56,189,248,.5); color: var(--info); background: rgba(56,189,248,.12); }
+    button, input, select, textarea { font-size: 13px; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 7px 11px; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    button { cursor: pointer; transition: transform .1s, opacity .15s; }
+    button:hover { opacity: .92; }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: transparent; font-weight: 600; }
+    .btn-success { background: var(--success); color: #052e16; border-color: transparent; font-weight: 600; }
+    .btn-danger { background: var(--danger); color: #fff; border-color: transparent; font-weight: 600; }
+    .btn-sm { padding: 4px 9px; font-size: 12px; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin: 14px 0; }
+    .tab-btn { white-space: nowrap; background: var(--surface); color: var(--muted); padding: 8px 14px; }
+    .tab-btn.active { background: var(--primary); color: var(--primary-fg); border-color: transparent; font-weight: 600; }
+    .hidden { display: none !important; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 8px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { color: var(--muted); font-weight: 600; font-size: 11.5px; white-space: nowrap; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .progress { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); }
+    .progress > div { height: 100%; background: var(--success); transition: width .3s ease; }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); display: inline-flex; align-items: center; justify-content: center; background: rgba(212,175,55,.18); color: var(--primary); font-weight: 700; font-size: 15px; shrink: 0; }
+    .avatar-lg { width: 80px; height: 80px; font-size: 24px; }
+    .org-tier { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; position: relative; }
+    .org-connector { width: 2px; height: 22px; background: var(--primary); margin: 0 auto; opacity: .65; }
+    .org-card { min-width: 210px; max-width: 260px; cursor: pointer; transition: border-color .15s, transform .15s; }
+    .org-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,.72); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+    .modal { width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto; }
+    .toast { position: fixed; bottom: 20px; right: 20px; padding: 11px 16px; border-radius: 12px; background: var(--primary); color: var(--primary-fg); font-weight: 600; z-index: 80; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    /* Printable Payslip & ID Card */
+    .payslip-paper { background: #ffffff; color: #111827; border-radius: 12px; padding: 24px; max-width: 760px; margin: 0 auto; border: 1px solid #cbd5e1; }
+    .payslip-paper th, .payslip-paper td { border-bottom: 1px solid #e2e8f0; color: #111827; padding: 7px 10px; }
+    .idcard-frame { width: 340px; border-radius: 18px; overflow: hidden; background: linear-gradient(155deg, #0f172a 0%, #1e293b 60%, #172554 100%); color: #f8fafc; border: 2px solid #d4af37; box-shadow: 0 16px 36px rgba(0,0,0,.4); margin: 0 auto; }
+    .trend-bar-wrap { display: flex; align-items: flex-end; gap: 12px; height: 170px; padding-top: 16px; }
+    .trend-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+    .trend-bar { width: 100%; max-width: 58px; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, var(--primary), rgba(212,175,55,.45)); transition: height .3s, opacity .15s; min-height: 12px; }
+    .trend-col.active .trend-bar { box-shadow: 0 0 0 2px #fff; }
+    /* n8n-style Node Workflow Canvas */
+    .n8n-shell { display: grid; grid-template-columns: 1fr 340px; gap: 14px; }
+    @media (max-width: 1024px) { .n8n-shell { grid-template-columns: 1fr; } }
+    .n8n-canvas { position: relative; min-height: 440px; border-radius: 16px; border: 1px solid var(--border); background-color: #0d1321; background-image: radial-gradient(rgba(148,163,184,.24) 1px, transparent 1px); background-size: 20px 20px; overflow: auto; }
+    .n8n-stage { position: relative; width: 920px; height: 430px; }
+    .n8n-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .n8n-wire { fill: none; stroke: #64748b; stroke-width: 2.4; transition: stroke .2s; }
+    .n8n-wire.dashed { stroke-dasharray: 6 5; stroke: #38bdf8; opacity: .85; }
+    .n8n-wire.running { stroke: #22c55e; stroke-dasharray: 10 6; animation: n8nFlow 0.7s linear infinite; }
+    @keyframes n8nFlow { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+    .n8n-node { position: absolute; width: 215px; background: #161f33; border: 1.5px solid #334155; border-radius: 14px; padding: 11px 12px; cursor: grab; user-select: none; box-shadow: 0 10px 26px rgba(0,0,0,.38); transition: border-color .15s, box-shadow .15s; color: #f8fafc; }
+    .n8n-node:active { cursor: grabbing; }
+    .n8n-node:hover, .n8n-node.selected { border-color: #ff6d5a; box-shadow: 0 0 0 2px rgba(255,109,90,.35), 0 12px 28px rgba(0,0,0,.5); }
+    .n8n-node.done-pulse { border-color: #22c55e; box-shadow: 0 0 0 2px rgba(34,197,94,.4); }
+    .n8n-port { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #1e293b; border: 2px solid #94a3b8; top: 50%; transform: translateY(-50%); }
+    .n8n-port.in { left: -6px; }
+    .n8n-port.out { right: -6px; border-color: #ff6d5a; }
+    .n8n-icon { width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; shrink: 0; }
+    .n8n-tag { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.08); color: #cbd5e1; }
+    #printMount { display: none; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; background-image: none !important; }
+      body > *:not(#printMount) { display: none !important; }
+      #printMount { display: block !important; width: 100%; }
+      body.print-80mm { width: 80mm !important; margin: 0 !important; padding: 0 !important; }
+      body.print-80mm #printMount { width: 76mm !important; margin: 0 !important; }
+      body.print-80mm .thermal-80mm { border: none !important; width: 76mm !important; margin: 0 !important; padding: 2mm !important; }
+      .payslip-paper { border: none !important; box-shadow: none !important; margin: 0 auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- CLOUD GITHUB PAGES CONNECTION BAR -->
+    <div id="cloudBar" class="card no-print" style="margin-bottom:12px;border-color:rgba(56,189,248,.45);background:linear-gradient(90deg,rgba(14,165,233,.12),rgba(255,109,90,.08));">
+      <div class="row between" style="gap:10px;">
+        <div class="row" style="gap:8px;">
+          <span id="cloudStatusDot" class="badge badge-info">☁️ GitHub Cloud Mode (Local Backup Ready)</span>
+          <span class="muted">ភ្ជាប់ Google Apps Script Web App URL ដើម្បី Sync ២៤/៧ ជាមួយ Google Sheet & Telegram</span>
+        </div>
+        <div class="row" style="flex:1;max-width:560px;justify-content:flex-end;">
+          <input id="cloudApiInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:220px;" />
+          <button class="btn-primary btn-sm" onclick="connectCloudApi()">☁️ ភ្ជាប់ Cloud</button>
+        </div>
+      </div>
+    </div>
+    <!-- HEADER -->
+    <div class="card no-print">
+      <div class="row between">
+        <div class="row" style="gap:12px;">
+          <div id="headerLogoBox" class="avatar" style="width:48px;height:48px;font-size:18px;overflow:hidden;">NB</div>
+          <div>
+            <h1 style="font-size:18px;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធក្រុមហ៊ុន &middot; កាតបុគ្គលិក &middot; ស្កែនវត្តមាន QR+Selfie+GPS &middot; Sync POS</div>
+          </div>
+        </div>
+        <div class="row">
+          <select id="monthSelect" onchange="switchMonth(this.value)" title="ជ្រើសរើសខែ"></select>
+          <button class="btn-primary" onclick="openCreateMonthModal()">+ បង្កើតខែថ្មី</button>
+          <span id="posBadge" class="badge">POS: កំពុងពិនិត្យ...</span>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="workflow" onclick="showTab('workflow')">⚡ ១. ផែនទីប្រព័ន្ធ (n8n Style)</button>
+        <button class="tab-btn" data-tab="dashboard" onclick="showTab('dashboard')">២. ផ្ទាំងគ្រប់គ្រងរួម</button>
+        <button class="tab-btn" data-tab="payroll" onclick="showTab('payroll')">៣. តារាងប្រាក់ខែ</button>
+        <button class="tab-btn" data-tab="payslip" onclick="showTab('payslip')">៤. ប័ណ្ណបើកប្រាក់ខែ</button>
+        <button class="tab-btn" data-tab="org" onclick="showTab('org')">៥. រចនាសម្ព័ន្ធ & កាតបុគ្គលិក</button>
+        <button class="tab-btn" data-tab="attendance" onclick="showTab('attendance')">៦. ស្កែនវត្តមាន</button>
+        <button class="tab-btn" data-tab="sync" onclick="showTab('sync')">៧. ភ្ជាប់ POS & ការកំណត់</button>
+      </div>
+    </div>
+
+    <!-- TAB 0: N8N WORKFLOW MAP & GUIDE + 6-MONTH HISTORICAL DATA -->
+    <section id="tab-workflow" class="no-print" style="margin-top:14px;">
+      <div class="card" style="margin-bottom:14px;">
+        <div class="row between" style="margin-bottom:10px;">
+          <div>
+            <h2 style="font-size:16px;">⚡ ផែនទីរចនាសម្ព័ន្ធ និងមគ្គុទ្ទេសក៍ប្រើប្រាស់ប្រព័ន្ធ (n8n Visual Workflow Style)</h2>
+            <div class="muted">ចុចលើ Node ណាមួយដើម្បីអានការពន្យល់របៀបប្រើប្រាស់លម្អិត (អាចអូស Node ផ្លាស់ទីបាន និងចុច «រត់សាកល្បងលំហូរ» ដើម្បីមើលដំណើរការទិន្នន័យ)</div>
+          </div>
+          <div class="row">
+            <button class="btn-primary btn-sm" onclick="runN8nAnimation()">▶ រត់សាកល្បងលំហូរ (Execute Workflow)</button>
+            <button class="btn-sm" onclick="resetN8nLayout()">↺ រៀប Node ឡើងវិញ</button>
+          </div>
+        </div>
+
+        <div class="n8n-shell">
+          <div id="n8nCanvas" class="n8n-canvas">
+            <div id="n8nStage" class="n8n-stage">
+              <svg id="n8nSvg" class="n8n-svg"></svg>
+              <div id="n8nNodesLayer"></div>
+            </div>
+          </div>
+
+          <!-- Right Inspector Panel (n8n Node Guide) -->
+          <div id="n8nInspector" class="subcard" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;"></div>
+        </div>
+      </div>
+
+      <!-- 6-MONTH HISTORICAL DATA VERIFICATION CARD -->
+      <div class="card">
+        <div class="row between" style="margin-bottom:10px;">
+          <div>
+            <h3 style="font-size:15px;">📦 ទិន្នន័យចាស់ៗទាំង ៦ ខែដែលបានបញ្ចូលរួចរាល់ក្នុងប្រព័ន្ធ (Historical Data Loaded)</h3>
+            <div class="muted">ទិន្នន័យពីខែ ០៦ ដល់ ១១/២០២៦ ត្រូវបានបញ្ចូលពី Google Drive ស្តង់ដាររួច ១០០% — ចុច «បើកមើលតារាង» លើខែណាមួយបានភ្លាមៗ</div>
+          </div>
+          <span id="histTotalBadge" class="badge badge-ok">សរុប ៦ ខែ</span>
+        </div>
+        <div class="table-wrap"><table id="histArchiveTable"></table></div>
+      </div>
+    </section>
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="hidden no-print" style="margin-top:14px;">
+      <div id="kpiGrid" class="grid-6"></div>
+      <div class="card" style="margin-top:14px;">
+        <div class="row between" style="margin-bottom:8px;">
+          <div>
+            <h3 style="font-size:15px;">វឌ្ឍនភាពបើកប្រាក់ខែ និងនិន្នាការប្រាក់ខែប្រចាំខែ (០៦/២០២៦ – បច្ចុប្បន្ន)</h3>
+            <div class="muted">ចុចលើសសរខែណាមួយ ដើម្បីបើកមើលទិន្នន័យខែនោះភ្លាមៗ</div>
+          </div>
+          <div class="row">
+            <a id="openMonthSheetBtn" href="#" target="_blank" class="badge badge-info" style="text-decoration:none;">បើក Google Sheet ខែនេះ ↗</a>
+            <button class="btn-success btn-sm" onclick="syncToPos()">Sync ចំណាយទៅ POS</button>
+          </div>
+        </div>
+        <div id="paidProgressWrap" style="margin-bottom:14px;"></div>
+        <div id="trendChart" class="trend-bar-wrap"></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="card">
+          <h3 style="font-size:15px;margin-bottom:10px;">ការវិភាគប្រាក់បៀវត្សតាមតួនាទី</h3>
+          <div class="table-wrap"><table id="roleTable"></table></div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:15px;margin-bottom:10px;">ការវិភាគតាមវេនធ្វើការ</h3>
+          <div class="table-wrap"><table id="shiftTable"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PAYROLL TABLE -->
+    <section id="tab-payroll" class="hidden no-print" style="margin-top:14px;">
+      <div class="card">
+        <div class="row between" style="margin-bottom:12px;">
+          <div>
+            <h2 id="payrollHeading" style="font-size:16px;">តារាងប្រាក់ខែ</h2>
+            <div class="muted">រូបមន្តស្តង់ដារ 11/2026 TEMPLATE៖ ប្រាក់ខែ/ថ្ងៃ = គោល ÷ ថ្ងៃធ្វើការ • កាត់អវត្តមាន = (ឈប់+អវត្តមាន−២) × ប្រាក់/ថ្ងៃ • សុទ្ធ = គោល + បន្ថែម − កាត់</div>
+          </div>
+          <div class="row">
+            <input id="payrollSearch" type="text" placeholder="ស្វែងរកឈ្មោះ ឬអត្តលេខ..." oninput="renderPayrollTable()" style="width:190px;" />
+            <select id="payrollShiftFilter" onchange="renderPayrollTable()">
+              <option value="">គ្រប់វេន</option><option value="គ្រប់វេន">គ្រប់វេន</option><option value="ថ្ងៃ">វេនថ្ងៃ</option><option value="យប់">វេនយប់</option>
+            </select>
+            <button class="btn-sm" onclick="syncActiveToCurrentMonth()">+ ទាញបុគ្គលិកថ្មីចូលខែនេះ</button>
+            <button class="btn-success btn-sm" onclick="markAllPaid()">✓ បើករួចទាំងអស់</button>
+            <button class="btn-sm" onclick="exportPayrollCsv()">⬇ នាំចេញ CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="payrollTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PAYSLIP -->
+    <section id="tab-payslip" class="hidden" style="margin-top:14px;">
+      <div class="card no-print" style="margin-bottom:14px;">
+        <div class="row between">
+          <div class="row">
+            <label class="muted">ជ្រើសបុគ្គលិក៖</label>
+            <select id="payslipEmpSelect" onchange="renderPayslip()" style="min-width:240px;"></select>
+          </div>
+          <div class="row">
+            <button class="btn-sm" onclick="openSignatureModal()">✍ ដាក់/កែហត្ថលេខាប្រធាន</button>
+            <button class="btn-success btn-sm" onclick="sendPayslipTelegram()">✈ ផ្ញើប័ណ្ណតាម Telegram</button>
+            <button class="btn-sm" style="border-color:var(--info);color:var(--info);" onclick="printThermal80mm()">🧾 ព្រីន 80mm (Thermal)</button>
+            <button class="btn-primary" onclick="printSection('payslipPaper')">🖨 ព្រីន A4</button>
+          </div>
+        </div>
+      </div>
+      <div id="payslipPaper" class="payslip-paper"></div>
+      <div id="thermal80Paper" class="thermal-80mm hidden"></div>
+    </section>
+
+    <!-- TAB 4: ORG CHART & ID CARDS -->
+    <section id="tab-org" class="hidden" style="margin-top:14px;">
+      <div class="card no-print" style="margin-bottom:14px;">
+        <div class="row between">
+          <div>
+            <h2 style="font-size:16px;">រចនាសម្ព័ន្ធក្រុមហ៊ុន (Organization Chart) & កាតបុគ្គលិក</h2>
+            <div class="muted">ចុចលើកាតបុគ្គលិកណាមួយ ដើម្បីមើល/ព្រីនកាតបុគ្គលិកមាន QR Code ឬកែព័ត៌មាន និងដាក់រូបភាព</div>
+          </div>
+          <div class="row">
+            <select id="orgStatusFilter" onchange="renderOrg()">
+              <option value="__WORKING__">កំពុងធ្វើការ (រួម ជិតឈប់ / ជិតបញ្ឈប់)</option>
+              <option value="កំពុងធ្វើការ">🟢 កំពុងធ្វើការ</option>
+              <option value="ជិតឈប់">🟡 ជិតឈប់</option>
+              <option value="ជិតបញ្ឈប់">🟠 ជិតបញ្ឈប់</option>
+              <option value="ឈប់ហើយ">🔴 ឈប់ហើយ</option>
+              <option value="">📋 បុគ្គលិកទាំងអស់</option>
+            </select>
+            <button class="btn-primary" onclick="openEmpModal(null)">+ បន្ថែមបុគ្គលិកថ្មី</button>
+          </div>
+        </div>
+      </div>
+      <div id="orgChartWrap" class="card no-print" style="margin-bottom:14px;"></div>
+      <div class="card no-print">
+        <h3 style="font-size:15px;margin-bottom:10px;">បញ្ជីឈ្មោះបុគ្គលិកទាំងអស់ (Master Directory)</h3>
+        <div class="table-wrap"><table id="empDirTable"></table></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SMART ATTENDANCE -->
+    <section id="tab-attendance" class="hidden no-print" style="margin-top:14px;">
+      <div class="subcard" style="margin-bottom:14px;border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.08);">
+        <div class="row between">
+          <div>
+            <strong style="color:var(--info);">ប្រព័ន្ធស្កែនវត្តមានទំនើបប្រសិទ្ធភាពខ្ពស់បំផុត៖ Dynamic QR (ប្តូររៀងរាល់ 30 វិនាទី) + Selfie ផ្ទៀងផ្ទាត់មុខ + GPS Geofence</strong>
+            <div class="muted">គោលការណ៍ HR៖ ប្រព័ន្ធនេះប្រើសម្រាប់តាមដានវត្តមាន និងវិន័យបុគ្គលិកប៉ុណ្ណោះ — <strong>មិនកាត់ប្រាក់ខែដោយស្វ័យប្រវត្តិទេ</strong> (ការកាត់ប្រាក់ខែអនុវត្តតាមតារាងប្រាក់ខែស្តង់ដារ 11/2026 TEMPLATE)។</div>
+          </div>
+          <span class="badge badge-info">Tracking Only · មិនកាត់ប្រាក់ខែ</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Reception 1-Tap Kiosk (ZERO phone needed!) + Old-Phone Mobile Link -->
+        <div class="card">
+          <div class="row between" style="margin-bottom:8px;">
+            <div>
+              <h3 style="font-size:15px;">👆 របៀបទី ១ (ងាយបំផុត ១០០%)៖ ចុចឈ្មោះនៅតុ Reception</h3>
+              <div class="muted">មិនបាច់ប្រើទូរស័ព្ទបុគ្គលិកឡើយ! គ្រាន់តែចុចលើឈ្មោះខ្លួនឯង រួចចុច «ចូល/ចេញធ្វើការ»</div>
+            </div>
+            <span class="badge badge-ok">100% ប្រើបានគ្រប់គ្នា</span>
+          </div>
+          <div id="kioskEmpGrid" class="grid-3" style="margin-bottom:12px;"></div>
+          <div class="subcard" style="margin-bottom:10px;">
+            <div class="row between" style="margin-bottom:6px;">
+              <span class="muted">កាមេរ៉ា Selfie នៅតុ Reception (ជម្រើសបន្ថែម)</span>
+              <div class="row">
+                <button class="btn-sm" onclick="startCamera()">📷 បើកកាមេរ៉ា</button>
+                <button class="btn-sm" onclick="captureSelfie()">📸 ថត Selfie</button>
+              </div>
+            </div>
+            <div class="row" style="justify-content:center;gap:10px;">
+              <video id="attVideo" autoplay playsinline style="width:160px;height:115px;border-radius:10px;background:#000;object-fit:cover;border:1px solid var(--border);"></video>
+              <canvas id="attCanvas" width="320" height="240" class="hidden"></canvas>
+              <img id="attSelfiePreview" alt="Selfie" class="hidden" style="width:160px;height:115px;border-radius:10px;object-fit:cover;border:2px solid var(--success);" />
+            </div>
+          </div>
+          <select id="attEmpSelect" class="hidden"></select>
+          <select id="attModeSelect" class="hidden"><option value="kiosk" selected>Kiosk</option><option value="qr">QR</option></select>
+          <div id="attGpsStatus" class="muted text-center" style="margin-bottom:8px;"></div>
+          <div class="row">
+            <button class="btn-success" style="flex:1;padding:12px;font-size:14px;" onclick="submitAttendance('checkin')">✓ ចូលធ្វើការ (Check-In)</button>
+            <button class="btn-primary" style="flex:1;padding:12px;font-size:14px;" onclick="submitAttendance('checkout')">↪ ចេញធ្វើការ (Check-Out)</button>
+          </div>
+        </div>
+
+        <!-- Right: Fixed Printable Wall QR Poster (Scan by Phone Camera!) -->
+        <div class="card text-center">
+          <div class="row between" style="margin-bottom:6px;">
+            <h3 style="font-size:15px;">🖨 របៀបទី ២៖ ផ្លាក QR Code ថេរសម្រាប់ព្រីនបិទជញ្ជាំង (Fixed Wall QR)</h3>
+            <button class="btn-primary btn-sm" onclick="printSection('printableQrPoster')">🖨 ព្រីនផ្លាក QR បិទជញ្ជាំង</button>
+          </div>
+          <div class="muted" style="margin-bottom:10px;text-align:left;">បុគ្គលិកប្រើ <strong>កាមេរ៉ាទូរស័ព្ទធម្មតា ឬ Telegram/ABA Scanner</strong> ស្កែនផ្លាក QR នេះ → បើកទំព័រស្កែនភ្លាម (ភ្ជាប់ Wi-Fi ផ្ទះសំណាក់ទើបស្កែនបាន ការពារស្កែនពីផ្ទះ!)</div>
+          <div id="printableQrPoster" style="background:#ffffff;color:#0f172a;padding:18px;border-radius:14px;border:3px solid #ff6d5a;max-width:340px;margin:0 auto;">
+            <div id="qrPosterLogo" style="margin-bottom:4px;"></div>
+            <div style="font-weight:700;font-size:16px;color:#1e3a8a;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក</div>
+            <div style="font-size:12px;color:#475569;margin-bottom:10px;">ស្កែន QR ដើម្បីចូល / ចេញធ្វើការ (Attendance)</div>
+            <div id="qrCanvasBox" style="display:inline-block;padding:6px;background:#fff;"></div>
+            <div style="font-size:11.5px;color:#0f172a;font-weight:700;margin-top:8px;">១. ភ្ជាប់ Wi-Fi ផ្ទះសំណាក់ · ២. ស្កែន QR ដោយកាមេរ៉ា<br/>៣. ថត Selfie · ៤. ចុច ចូល/ចេញធ្វើការ</div>
+            <div style="font-size:10.5px;color:#64748b;margin-top:6px;" id="qrPosterUrl">http://192.168.3.7:8788/checkin</div>
+          </div>
+          <div class="subcard" style="margin-top:10px;text-align:left;">
+            <div class="row between">
+              <a id="mobileCheckinLink" href="/checkin" target="_blank" style="color:var(--info);font-weight:700;word-break:break-all;">http://192.168.3.7:8788/checkin</a>
+              <a href="/checkin" target="_blank" class="btn-sm btn-primary" style="text-decoration:none;">សាកបើកទំព័រទូរស័ព្ទ ↗</a>
+            </div>
+          </div>
+          <span id="qrTokenText" class="hidden"></span><span id="qrCountdown" class="hidden"></span>
+          <div class="muted" style="margin-top:6px;">GPS គោលដៅ៖ <span id="geoTargetLabel"></span></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h3 style="font-size:15px;margin-bottom:10px;">📖 របៀបស្កែនវត្តមាន និងរបៀបប្រើប្រាស់សម្រាប់បុគ្គលិក (Step-by-Step Guide)</h3>
+        <div class="grid-4">
+          <div class="subcard">
+            <div style="font-weight:700;color:var(--primary);margin-bottom:4px;">ជំហានទី ១ · ភ្ជាប់ប្រព័ន្ធ</div>
+            <div class="muted">ភ្ជាប់ Wi-Fi ផ្ទះសំណាក់ រួចស្កែន QR Code នៅតុ Reception ឬចុចឈ្មោះខ្លួនឯងផ្ទាល់លើអេក្រង់ Kiosk (បើគ្មានទូរស័ព្ទ)។</div>
+          </div>
+          <div class="subcard">
+            <div style="font-weight:700;color:var(--info);margin-bottom:4px;">ជំហានទី ២ · ស្គាល់ទូរស័ព្ទស្វ័យប្រវត្តិ</div>
+            <div class="muted">ពេលស្កែនលើកដំបូង ម៉ាស៊ីននឹងចងភ្ជាប់ <strong>Phone Device ID</strong> ជាមួយឈ្មោះបុគ្គលិក ១ ទល់ ១ — មិនអាចយកទូរស័ព្ទអ្នកផ្សេងមកស្កែនជំនួសបានទេ!</div>
+          </div>
+          <div class="subcard">
+            <div style="font-weight:700;color:var(--success);margin-bottom:4px;">ជំហានទី ៣ · ថត Selfie & ចុចប៊ូតុង</div>
+            <div class="muted">ចុច «📷 ថត Selfie» ដើម្បីផ្ទៀងផ្ទាត់មុខ រួចចុច <strong>«✓ ចូលធ្វើការ»</strong> ពេលមកដល់ ឬ <strong>«↪ ចេញធ្វើការ»</strong> ពេលចប់វេន។</div>
+          </div>
+          <div class="subcard">
+            <div style="font-weight:700;color:var(--warning);margin-bottom:4px;">ជំហានទី ៤ · ដូរទូរស័ព្ទថ្មី & គោលការណ៍</div>
+            <div class="muted">បើបុគ្គលិកដូរទូរស័ព្ទថ្មី ប្រធានគ្រាន់តែចុច «ដោះភ្ជាប់» ក្នុងផ្ទាំងទី ៥។ ទិន្នន័យស្កែននេះសម្រាប់តាមដានម៉ោងប៉ុណ្ណោះ <strong>មិនកាត់ប្រាក់ខែស្វ័យប្រវត្តិទេ</strong>។</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h3 style="font-size:15px;margin-bottom:10px;">កំណត់ត្រាវត្តមានថ្មីៗ (Attendance Log — មិនកាត់ប្រាក់ខែ)</h3>
+        <div class="table-wrap"><table id="attLogTable"></table></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: POS SYNC & SETTINGS -->
+    <section id="tab-sync" class="hidden no-print" style="margin-top:14px;">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-size:15px;margin-bottom:10px;">ភ្ជាប់ និង Sync ជាមួយ POS (`nissay-boutique-pos`)</h3>
+          <div class="subcard" style="margin-bottom:12px;">
+            <div id="posDetailStatus">កំពុងពិនិត្យការតភ្ជាប់ POS...</div>
+          </div>
+          <div class="row" style="margin-bottom:12px;">
+            <button class="btn-sm" onclick="checkPosStatus()">🔄 ពិនិត្យ POS ឡើងវិញ</button>
+            <button class="btn-success" onclick="syncToPos()">📤 បញ្ជូនប្រាក់ខែខែនេះទៅ POS</button>
+            <button class="btn-primary" onclick="syncToCloudSheet()">☁️ Sync ឡើង Master Cloud Sheet</button>
+          </div>
+          <h4 style="font-size:13px;margin:10px 0 6px;">ប្រវត្តិ Sync ចូល POS</h4>
+          <div class="table-wrap"><table id="posSyncTable"></table></div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:15px;margin-bottom:10px;">ឯកសារ Google Sheets ស្តង់ដារទាំងអស់ក្នុង Drive</h3>
+          <div class="muted" style="margin-bottom:10px;">ឯកសារទាំង ៦ ខែត្រូវបានកែតាមគំរូ 11/2026 TEMPLATE រួចរាល់ ១០០%</div>
+          <div id="driveLinksList" style="display:grid;gap:8px;margin-bottom:14px;"></div>
+          <a id="driveFolderLink" href="#" target="_blank" class="btn-primary" style="display:inline-block;text-decoration:none;padding:8px 14px;border-radius:9px;">📂 បើកហ្វូឌ័រ ប្រាក់ខែបុគ្គលិក ក្នុង Google Drive</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h3 style="font-size:15px;margin-bottom:10px;">✈ ភ្ជាប់ Telegram Bot ពីរដាច់ដោយឡែកពីគ្នា (សុវត្ថិភាពប្រាក់ខែផ្ទាល់ខ្លួន ១០០%) & ✍ ហត្ថលេខា</h3>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <!-- Bot 1: Payroll Personal DM ONLY -->
+          <div class="subcard" style="border-color:rgba(212,175,55,.5);">
+            <div style="font-weight:700;color:var(--accent-gold);margin-bottom:6px;">🔒 Bot ទី ១៖ Bot បើកប្រាក់ខែ (Personal DM ប៉ុណ្ណោះ — មិនចូល Group ទេ!)</div>
+            <div class="muted" style="margin-bottom:8px;">ផ្ញើប័ណ្ណប្រាក់ខែផ្ទាល់ទៅគណនី Telegram ផ្ទាល់ខ្លួនរបស់បុគ្គលិកម្នាក់ៗ ពេលចុច «បានបើករួច»។</div>
+            <div style="display:grid;gap:8px;">
+              <div><label class="muted">Payroll Bot Token (@BotFather)</label><input id="cfgTgToken" type="password" placeholder="Bot ប្រាក់ខែ Token..." style="width:100%;margin-top:3px;" /></div>
+              <label class="row" style="cursor:pointer;"><input id="cfgTgAuto" type="checkbox" checked /><span>ផ្ញើប័ណ្ណ DM ផ្ទាល់ខ្លួនស្វ័យប្រវត្តិពេល «បានបើករួច»</span></label>
+              <div><button class="btn-sm" onclick="syncTelegramChats()">🔍 ស្វែងរក Personal Chat ID បុគ្គលិក (/start)</button></div>
+            </div>
+          </div>
+
+          <!-- Bot 2: Attendance Group Bot -->
+          <div class="subcard" style="border-color:rgba(56,189,248,.5);">
+            <div style="font-weight:700;color:var(--info);margin-bottom:6px;">🕒 Bot ទី ២៖ Bot ស្កែនវត្តមាន (ផ្ញើ Auto ចូល Group / Admin)</div>
+            <div class="muted" style="margin-bottom:8px;">ពេលបុគ្គលិកស្កែនចូល-ចេញ វានឹងលោតជូនដំណឹងឈ្មោះ ម៉ោងចូល-ចេញ និងស្ថានភាពយឺតចូល Telegram ភ្លាមៗ។</div>
+            <div style="display:grid;gap:8px;">
+              <div><label class="muted">Attendance Bot Token (@BotFather ផ្សេង)</label><input id="cfgAttBotToken" type="password" placeholder="Bot វត្តមាន Token..." style="width:100%;margin-top:3px;" /></div>
+              <div><label class="muted">Attendance Group / Admin Chat ID</label><input id="cfgAttGroup" type="text" placeholder="-100xxxxxxxxxx ឬ Chat ID" style="width:100%;margin-top:3px;" /></div>
+            </div>
+          </div>
+        </div>
+        <div class="row" style="margin-bottom:14px;">
+          <button class="btn-sm" onclick="openSignatureModal()">✍ ដាក់ / គូរ ហត្ថលេខាប្រធានគ្រប់គ្រង</button>
+          <span id="sigStatusBadge" class="badge">ហត្ថលេខា៖ មិនទាន់ដាក់</span>
+        </div>
+
+        <h3 style="font-size:15px;margin-bottom:10px;">🎨 ប្ដូររចនាប័ទ្ម UI តាមចិត្ត (Background Image, ពណ៌, ម៉ាស៊ីនព្រីន 80mm, POS URL)</h3>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div>
+            <label class="muted">ពណ៌ផ្ទៃប្រព័ន្ធ (Theme Preset)</label>
+            <select id="cfgTheme" style="width:100%;margin-top:4px;" onchange="applyTheme(this.value)">
+              <option value="n8n_dark">⚡ n8n Studio Dark (ស្តង់ដារថ្មី)</option>
+              <option value="royal_gold">Royal Gold (និស្ស័យប៊ូទិក)</option>
+              <option value="emerald">Emerald Luxury</option>
+              <option value="ivory">Ivory Light</option>
+              <option value="midnight">Midnight Blue</option>
+              <option value="rosewood">Rosewood</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted">រើសពណ៌សំខាន់ផ្ទាល់ខ្លួន (Custom Accent Color)</label>
+            <div class="row" style="margin-top:4px;">
+              <input id="cfgAccent" type="color" value="#ff6d5a" style="width:52px;height:36px;padding:2px;" oninput="applyCustomAccent(this.value)" />
+              <button class="btn-sm" onclick="applyCustomAccent('#ff6d5a');document.getElementById('cfgAccent').value='#ff6d5a';">n8n Coral</button>
+              <button class="btn-sm" onclick="applyCustomAccent('#d4af37');document.getElementById('cfgAccent').value='#d4af37';">Gold</button>
+            </div>
+          </div>
+          <div>
+            <label class="muted">រូបភាពផ្ទៃខាងក្រោយ (Custom Background Image)</label>
+            <div class="row" style="margin-top:4px;">
+              <input id="cfgBgFile" type="file" accept="image/*" style="flex:1;min-width:120px;" onchange="uploadBgImage(this)" />
+              <button class="btn-sm btn-danger" onclick="clearBgImage()">លុប BG</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div>
+            <label class="muted">🏷 ឡូហ្គោក្រុមហ៊ុន (បង្ហាញលើកាត, ប័ណ្ណប្រាក់ខែ, QR)</label>
+            <div class="row" style="margin-top:4px;">
+              <input id="cfgLogoFile" type="file" accept="image/*" style="flex:1;min-width:120px;" onchange="uploadLogoImage(this)" />
+              <button class="btn-sm btn-danger" onclick="clearLogoImage()">លុប Logo</button>
+            </div>
+          </div>
+          <div>
+            <label class="muted">☀ ម៉ោងវេនថ្ងៃ (ចូល – ចេញ)</label>
+            <div class="row" style="margin-top:4px;flex-wrap:nowrap;">
+              <input id="cfgDayStart" type="time" value="07:00" style="flex:1;" />
+              <input id="cfgDayEnd" type="time" value="19:00" style="flex:1;" />
+            </div>
+          </div>
+          <div>
+            <label class="muted">🌙 ម៉ោងវេនយប់ (ចូល – ចេញ)</label>
+            <div class="row" style="margin-top:4px;flex-wrap:nowrap;">
+              <input id="cfgNightStart" type="time" value="19:00" style="flex:1;" />
+              <input id="cfgNightEnd" type="time" value="07:00" style="flex:1;" />
+            </div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div>
+            <label class="muted">🖨 ម៉ាស៊ីនព្រីន 80mm / A4 ដែលស្គាល់លើម៉ាស៊ីននេះ</label>
+            <select id="cfgPrinter" style="width:100%;margin-top:4px;"><option value="">កំពុងស្វែងរកម៉ាស៊ីនព្រីន...</option></select>
+          </div>
+          <div>
+            <label class="muted">POS Server URL</label>
+            <input id="cfgPosUrl" type="text" style="width:100%;margin-top:4px;" />
+          </div>
+          <div>
+            <label class="muted">ចម្ងាយ GPS Geofence (ម៉ែត្រ)</label>
+            <input id="cfgRadius" type="number" style="width:100%;margin-top:4px;" />
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn-primary" onclick="saveConfig()">💾 រក្សាទុកការកំណត់</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: EDIT PAYROLL ROW + PRORATED NEW-HIRE CALCULATOR -->
+  <div id="payrollModal" class="modal-backdrop hidden no-print">
+    <div class="card modal">
+      <div class="row between" style="margin-bottom:12px;">
+        <h3 id="pmTitle" style="font-size:16px;">កែប្រែប្រាក់ខែបុគ្គលិក</h3>
+        <button class="btn-sm" onclick="closeModal('payrollModal')">✕ បិទ</button>
+      </div>
+      <input type="hidden" id="pmEmpId" />
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div><label class="muted">ប្រាក់ខែគោល ($)</label><input id="pmBase" type="number" step="0.01" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+        <div><label class="muted">ថ្ងៃធ្វើការ/ខែ</label><input id="pmDays" type="number" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+        <div><label class="muted">ស្ថានភាពបើកប្រាក់</label>
+          <select id="pmPaid" style="width:100%;"><option value="បានបើករួច">បានបើករួច</option><option value="មិនទាន់បើក">មិនទាន់បើក</option></select>
+        </div>
+      </div>
+
+      <!-- HR PRORATED NEW-HIRE CALCULATOR BOX -->
+      <div class="subcard" style="margin-bottom:12px;border-color:rgba(212,175,55,.55);background:rgba(212,175,55,.08);">
+        <div class="row between" style="margin-bottom:8px;">
+          <label class="row" style="cursor:pointer;font-weight:600;color:var(--primary);">
+            <input id="pmIsProrated" type="checkbox" onchange="toggleProrateFields();previewPayrollCalc();" />
+            បុគ្គលិកចូលថ្មី / ធ្វើការមិនពេញខែ (Prorated HR Standard + ពន្យល់លើប័ណ្ណ)
+          </label>
+        </div>
+        <div id="prorateFields" class="grid-2 hidden" style="margin-top:8px;">
+          <div><label class="muted">ថ្ងៃចូលធ្វើការពិតប្រាកដ (Actual Start Date)</label><input id="pmStartDate" type="date" style="width:100%;" oninput="autoCalcWorkedDaysFromStart();previewPayrollCalc();" /></div>
+          <div><label class="muted">ចំនួនថ្ងៃធ្វើការជាក់ស្តែង (គណនាស្វ័យប្រវត្តិពីថ្ងៃចូល)</label><input id="pmWorkedDays" type="number" step="0.5" min="0" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+        </div>
+        <div id="pmExplanationPreview" class="muted" style="margin-top:8px;line-height:1.6;"></div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:10px;">
+        <div><label class="muted">ប្រាក់ថែមម៉ោង ($)</label><input id="pmOtPay" type="number" step="0.01" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+        <div><label class="muted">ប្រាក់រៀបបន្ទប់ ($)</label><input id="pmRoom" type="number" step="0.01" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+        <div><label class="muted">តារាងធ្វើម្ហូប ($)</label><input id="pmCook" type="number" step="0.01" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+        <div><label class="muted">ប្រាក់លើកទឹកចិត្ត ($)</label><input id="pmBonus" type="number" step="0.01" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+      </div>
+      <div class="grid-4" style="margin-bottom:10px;">
+        <div><label class="muted">ឈប់សម្រាក (ថ្ងៃ)</label><input id="pmLeave" type="number" step="0.5" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+        <div><label class="muted">អវត្តមាន (ថ្ងៃ)</label><input id="pmAbs" type="number" step="0.5" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+        <div><label class="muted">កាត់ផ្សេងៗ ($)</label><input id="pmOtherDed" type="number" step="0.01" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+        <div><label class="muted">ខ្ចីប្រាក់ ($)</label><input id="pmLoan" type="number" step="0.01" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label class="muted">កត់សម្គាល់</label>
+        <input id="pmNote" type="text" style="width:100%;" />
+      </div>
+      <div class="subcard row between" style="margin-bottom:12px;">
+        <span>ប្រាក់បៀវត្សសុទ្ធត្រូវបើក (NET SALARY)៖</span>
+        <strong id="pmNetPreview" style="font-size:20px;color:var(--primary);">$0.00</strong>
+      </div>
+      <div class="row between">
+        <button class="btn-danger btn-sm" onclick="removePayrollRow()">🗑 ដកចេញពីខែនេះ</button>
+        <div class="row">
+          <button onclick="closeModal('payrollModal')">បោះបង់</button>
+          <button class="btn-primary" onclick="savePayrollModal()">💾 រក្សាទុក</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EMPLOYEE ID CARD PREVIEW & PRINT -->
+  <div id="idCardModal" class="modal-backdrop hidden">
+    <div class="card modal" style="max-width:440px;">
+      <div class="row between no-print" style="margin-bottom:12px;">
+        <h3 style="font-size:15px;">កាតបុគ្គលិក (Employee ID Card Preview)</h3>
+        <button class="btn-sm" onclick="closeModal('idCardModal')">✕ បិទ</button>
+      </div>
+      <div id="idCardBody"></div>
+      <div class="row between no-print" style="margin-top:14px;">
+        <button id="idCardEditBtn" class="btn-sm">✏ កែព័ត៌មាន/ដាក់រូប</button>
+        <button class="btn-primary" onclick="printSection('idCardBody')">🖨 ព្រីនកាតបុគ្គលិក</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT EMPLOYEE -->
+  <div id="empModal" class="modal-backdrop hidden no-print">
+    <div class="card modal" style="max-width:560px;">
+      <div class="row between" style="margin-bottom:12px;">
+        <h3 id="emTitle" style="font-size:16px;">ព័ត៌មានបុគ្គលិក</h3>
+        <button class="btn-sm" onclick="closeModal('empModal')">✕ បិទ</button>
+      </div>
+      <input type="hidden" id="emId" />
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div><label class="muted">ឈ្មោះបុគ្គលិក *</label><input id="emName" type="text" style="width:100%;" /></div>
+        <div><label class="muted">ភេទ</label><select id="emGender" style="width:100%;"><option>ប្រុស</option><option>ស្រី</option></select></div>
+        <div><label class="muted">តួនាទី</label>
+          <select id="emRole" style="width:100%;">
+            <option>ប្រធានគ្រប់គ្រងទូទៅ</option><option>អនុប្រធានគ្រប់គ្រងទូទៅ</option>
+            <option>ផ្នែកគិតលុយ</option><option>ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ</option><option>បំរើសេវាកម្មខាងក្រៅ</option>
+          </select>
+        </div>
+        <div><label class="muted">វេនធ្វើការ</label><select id="emShift" style="width:100%;" onchange="autoFillShiftTimes()"><option>ថ្ងៃ</option><option>យប់</option><option>គ្រប់វេន</option></select></div>
+        <div><label class="muted">ម៉ោងចូលធ្វើការ (Schedule In)</label><input id="emWorkStart" type="time" value="07:00" style="width:100%;" /></div>
+        <div><label class="muted">ម៉ោងចេញធ្វើការ (Schedule Out)</label><input id="emWorkEnd" type="time" value="19:00" style="width:100%;" /></div>
+        <div><label class="muted">ប្រាក់ខែគោល ($)</label><input id="emBase" type="number" step="0.01" style="width:100%;" value="220" /></div>
+        <div><label class="muted">ថ្ងៃចូលធ្វើការ</label><input id="emStart" type="date" style="width:100%;" /></div>
+        <div><label class="muted">លេខទូរស័ព្ទ</label><input id="emPhone" type="text" style="width:100%;" /></div>
+        <div><label class="muted">ស្ថានភាព</label><select id="emStatus" style="width:100%;"><option value="កំពុងធ្វើការ">🟢 កំពុងធ្វើការ</option><option value="ជិតឈប់">🟡 ជិតឈប់</option><option value="ជិតបញ្ឈប់">🟠 ជិតបញ្ឈប់</option><option value="ឈប់ហើយ">🔴 ឈប់ហើយ</option></select></div>
+        <div><label class="muted">Telegram Username (ឧ. @malin_nb)</label><input id="emTgUser" type="text" placeholder="@username" style="width:100%;" /></div>
+        <div><label class="muted">Telegram Chat ID (ស្វ័យប្រវត្តិ/បញ្ចូលដៃ)</label><input id="emTgChatId" type="text" placeholder="ឧ. 612345678" style="width:100%;" /></div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label class="muted">រូបភាពបុគ្គលិក (សម្រាប់ Org Chart, កាតបុគ្គលិក និង Kiosk ស្កែនវត្តមាន)</label>
+        <div class="row" style="margin-top:6px;">
+          <img id="emPhotoPreview" class="avatar avatar-lg hidden" alt="Preview" />
+          <div style="flex:1;">
+            <input id="emPhotoFile" type="file" accept="image/*" style="width:100%;" onchange="previewEmpPhoto(this)" />
+            <div class="muted" style="margin-top:4px;">គាំទ្រ JPG, PNG, WEBP — ប្រព័ន្ធនឹងកាត់ទំហំឲ្យស្អាតដោយស្វ័យប្រវត្តិ</div>
+          </div>
+        </div>
+      </div>
+      <input id="quickPhotoInput" type="file" accept="image/*" class="hidden" onchange="handleQuickPhoto(this)" />
+      <div id="emPairBox" class="subcard hidden" style="margin-bottom:12px;text-align:center;border-color:rgba(56,189,248,.5);">
+        <div style="font-weight:700;color:var(--info);margin-bottom:4px;">📱 QR ភ្ជាប់ទូរស័ព្ទបុគ្គលិកលើកដំបូង (Device Pairing QR)</div>
+        <div class="muted" style="margin-bottom:8px;">ឲ្យបុគ្គលិកប្រើកាមេរ៉ាទូរស័ព្ទស្កែន QR នេះ ១ ដង ដើម្បីចងភ្ជាប់ទូរស័ព្ទគាត់ជាមួយឈ្មោះនេះ</div>
+        <div id="emPairQr" style="display:inline-block;background:#fff;padding:8px;border-radius:10px;"></div>
+      </div>
+      <div class="row" style="justify-content:flex-end;">
+        <button onclick="closeModal('empModal')">បោះបង់</button>
+        <button class="btn-primary" onclick="saveEmployeeModal()">💾 រក្សាទុក</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE NEW MONTH -->
+  <div id="createMonthModal" class="modal-backdrop hidden no-print">
+    <div class="card modal" style="max-width:420px;">
+      <div class="row between" style="margin-bottom:12px;">
+        <h3 style="font-size:16px;">+ បង្កើតតារាងប្រាក់ខែខែថ្មី</h3>
+        <button class="btn-sm" onclick="closeModal('createMonthModal')">✕ បិទ</button>
+      </div>
+      <div style="display:grid;gap:10px;">
+        <div><label class="muted">ខែថ្មី (YYYY-MM)</label><input id="cmMonthKey" type="month" value="2026-12" style="width:100%;margin-top:4px;" onchange="autoCalcMonthWorkDays()" /></div>
+        <div><label class="muted">ចំនួនថ្ងៃធ្វើការក្នុងខែ (គណនាស្វ័យប្រវត្តិ៖ ថ្ងៃក្នុងខែ − ២ ថ្ងៃសម្រាក)</label><input id="cmWorkDays" type="number" value="29" style="width:100%;margin-top:4px;" /></div>
+        <div class="muted">ប្រព័ន្ធនឹងទាញបុគ្គលិកសកម្មទាំងអស់ (កំពុងធ្វើការ, ជិតឈប់, ជិតបញ្ឈប់) ចូលដោយស្វ័យប្រវត្តិតាមគំរូ 11/2026 TEMPLATE ដោយមិនរាប់បញ្ចូលអ្នក «ឈប់ហើយ»។</div>
+        <div class="row" style="justify-content:flex-end;margin-top:6px;">
+          <button onclick="closeModal('createMonthModal')">បោះបង់</button>
+          <button class="btn-primary" onclick="submitCreateMonth()">✓ បង្កើតខែថ្មី</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MANAGER DIGITAL SIGNATURE (DRAW OR UPLOAD) -->
+  <div id="sigModal" class="modal-backdrop hidden no-print">
+    <div class="card modal" style="max-width:520px;">
+      <div class="row between" style="margin-bottom:10px;">
+        <h3 style="font-size:16px;">✍ បញ្ចូលហត្ថលេខាប្រធានគ្រប់គ្រង (Digital Signature)</h3>
+        <button class="btn-sm" onclick="closeModal('sigModal')">✕ បិទ</button>
+      </div>
+      <div style="display:grid;gap:10px;">
+        <div><label class="muted">ឈ្មោះអ្នកចុះហត្ថលេខា</label><input id="sigMgrName" type="text" value="វឿន ស៊ាកហ៊ុយ" style="width:100%;margin-top:4px;" /></div>
+        <div class="subcard">
+          <div class="row between" style="margin-bottom:6px;">
+            <span class="muted">វិធីទី ១៖ គូរហត្ថលេខាផ្ទាល់លើផ្ទាំងខាងក្រោម</span>
+            <button class="btn-sm" onclick="clearSigPad()">↺ លុបគូរថ្មី</button>
+          </div>
+          <canvas id="sigCanvas" width="440" height="150" style="width:100%;height:150px;background:#ffffff;border-radius:8px;border:1.5px dashed #94a3b8;cursor:crosshair;touch-action:none;"></canvas>
+        </div>
+        <div class="subcard">
+          <label class="muted">វិធីទី ២៖ ឬផ្ទុករូបភាពហត្ថលេខា (PNG / JPG ផ្ទៃថ្លា ឬពណ៌ស)</label>
+          <input id="sigFileInput" type="file" accept="image/*" style="width:100%;margin-top:5px;" />
+        </div>
+        <div id="sigCurrentPreview" class="text-center"></div>
+        <div class="row between">
+          <button class="btn-danger btn-sm" onclick="deleteSignature()">🗑 លុបហត្ថលេខា</button>
+          <div class="row">
+            <button onclick="closeModal('sigModal')">បោះបង់</button>
+            <button class="btn-primary" onclick="saveSignatureModal()">💾 រក្សាទុកហត្ថលេខា</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="printMount"></div>
+  <div id="toast" class="toast hidden"></div>
+
+    <script>
+    // =========================================================================
+    // NISSAY BOUTIQUE GITHUB PAGES CLOUD ADAPTER (ZERO SECRETS + 24/7 APPS SCRIPT)
+    // =========================================================================
+    window.__SEED_DB__ = {"config":{"address":"ផ្លូវ ៥០ម៉ែត្រ ភូមិទួលសាលា សង្កាត់ចោមចៅទី២ ខណ្ឌពោធិ៍សែនជ័យ រាជធានីភ្នំពេញ","defaultWorkingDays":28,"geofence":{"label":"ផ្ទះសំណាក់និស្ស័យប៊ូទិក (ផ្លូវ ៥០ម៉ែត្រ)","lng":104.8558,"radiusMeters":150,"lat":11.5245,"enabled":true},"businessNameEn":"NISAI BOUTIQUE","googleSheetWebhookUrl":"","businessName":"ផ្ទះសំណាក់និស្ស័យប៊ូទិក","phone":"087 888 908","googleDriveFolderUrl":"https://drive.google.com/drive/folders/14RrCMT3RPcjUsvHuT3UVtWE9eMY2DyKd","freeLeaveDaysPerMonth":2,"shifts":{"dayEnd":"19:00","nightStart":"19:00","nightEnd":"07:00","lateGraceMinutes":15,"dayStart":"07:00"},"posUrl":"https://script.google.com/macros/s/AKfycbzuFdKQaoahU4Vvyf4F8BspK4SkyvJ6UvIDz69OaK5ocst-17L-R_OJWbLRCYaZjscbFg/exec","attendanceAffectsPayroll":false,"email":"nisaiboutiquetpr@gmail.com","masterCloudSheetUrl":"https://docs.google.com/spreadsheets/d/1jxOMCfL15GOkimyvQ_wePshVyyBB5mUnPC4QWPAKy1c/edit","telegramBotToken":"","telegramBotUsername":"@nisai_salary_personal_bot","telegramAutoNotify":true,"attendanceBotToken":"","attendanceBotUsername":"@nisai_ai_employer_bot","attendanceGroupChatId":"-1005937176564","attendanceGroupName":"បុគ្គលិក និស្ស័យប៊ូទិក","themePreset":"n8n_dark"},"employees":[{"startDate":"2025-01-01","photo":"","baseSalary":800,"empId":"EMP-001","role":"ប្រធានគ្រប់គ្រងទូទៅ","name":"វឿន ស៊ាកហ៊ុយ","department":"គ្រប់គ្រង","gender":"ប្រុស","status":"កំពុងធ្វើការ","phone":"087 888 908","shift":"គ្រប់វេន"},{"startDate":"2025-02-01","photo":"","baseSalary":350,"empId":"EMP-002","role":"អនុប្រធានគ្រប់គ្រងទូទៅ","name":"សុក ម៉ាលីន","department":"គ្រប់គ្រង","gender":"ស្រី","status":"កំពុងធ្វើការ","phone":"","shift":"ថ្ងៃ"},{"startDate":"2025-03-01","photo":"","baseSalary":220,"empId":"EMP-003","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"ផន បូរិន","department":"រៀបចំបន្ទប់","gender":"ប្រុស","status":"ឈប់ហើយ","phone":"","shift":"ថ្ងៃ"},{"startDate":"2025-03-01","photo":"","baseSalary":220,"empId":"EMP-004","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"ចាន់ ដែន","department":"រៀបចំបន្ទប់","gender":"ស្រី","status":"ឈប់ហើយ","phone":"","shift":"ថ្ងៃ"},{"startDate":"2025-04-01","photo":"","baseSalary":270,"empId":"EMP-005","role":"ផ្នែកគិតលុយ","name":"អាន សុផារ៉ាត់","department":"គិតលុយ","gender":"ស្រី","status":"កំពុងធ្វើការ","phone":"","shift":"យប់"},{"startDate":"2026-08-01","photo":"","baseSalary":220,"empId":"EMP-006","role":"បំរើសេវាកម្មខាងក្រៅ","name":"វិចិត្រ បញ្ញារត្ន័","department":"សេវាកម្មខាងក្រៅ","gender":"ប្រុស","status":"កំពុងធ្វើការ","phone":"","shift":"យប់"},{"startDate":"2025-05-01","photo":"","baseSalary":270,"empId":"EMP-007","role":"ផ្នែកគិតលុយ","name":"អាន សុផារ៉ា","department":"គិតលុយ","gender":"ស្រី","status":"កំពុងធ្វើការ","phone":"","shift":"យប់"},{"startDate":"2026-07-01","photo":"","baseSalary":220,"empId":"EMP-008","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"សឿយ ស្រីណាក់","department":"រៀបចំបន្ទប់","gender":"ស្រី","status":"ឈប់ហើយ","phone":"","shift":"យប់"},{"startDate":"2026-11-21","photo":"","baseSalary":220,"empId":"EMP-009","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"ឆន សុផាន់ណាក់","department":"រៀបចំបន្ទប់","gender":"ប្រុស","status":"កំពុងធ្វើការ","phone":"","shift":"ថ្ងៃ"},{"startDate":"2026-11-21","photo":"","baseSalary":220,"empId":"EMP-010","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"ទួន រដ្ធា","department":"រៀបចំបន្ទប់","gender":"ប្រុស","status":"កំពុងធ្វើការ","phone":"","shift":"យប់"},{"startDate":"2026-11-30","photo":"","baseSalary":220,"empId":"EMP-011","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"ជា ជឿន","department":"រៀបចំបន្ទប់","gender":"ប្រុស","status":"កំពុងធ្វើការ","phone":"","shift":"យប់"},{"startDate":"2026-10-22","photo":"","baseSalary":220,"empId":"EMP-012","role":"បំរើសេវាកម្មខាងក្រៅ","name":"ថោង ជវី","department":"សេវាកម្មខាងក្រៅ","gender":"ប្រុស","status":"កំពុងធ្វើការ","phone":"","shift":"យប់"},{"startDate":"2026-10-08","photo":"","baseSalary":220,"empId":"EMP-013","role":"បំរើសេវាកម្មខាងក្រៅ","name":"ពោធិ បញ្ញា","department":"សេវាកម្មខាងក្រៅ","gender":"ប្រុស","status":"ឈប់ហើយ","phone":"","shift":"យប់"},{"startDate":"2025-03-01","photo":"","baseSalary":220,"empId":"EMP-014","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"ម៉ាន់ មាស","department":"រៀបចំបន្ទប់","gender":"ប្រុស","status":"ឈប់ហើយ","phone":"","shift":"យប់"},{"startDate":"2025-04-01","photo":"","baseSalary":220,"empId":"EMP-015","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"ហឿន សុភក្រ័","department":"រៀបចំបន្ទប់","gender":"ស្រី","status":"ឈប់ហើយ","phone":"","shift":"យប់"},{"startDate":"2025-05-01","photo":"","baseSalary":270,"empId":"EMP-016","role":"ផ្នែកគិតលុយ","name":"គុយ ចាន់នី","department":"គិតលុយ","gender":"ស្រី","status":"ឈប់ហើយ","phone":"","shift":"ថ្ងៃ"},{"startDate":"2025-05-01","photo":"","baseSalary":270,"empId":"EMP-017","role":"ផ្នែកគិតលុយ","name":"លាង ស៊ូអុីង","department":"គិតលុយ","gender":"ស្រី","status":"ឈប់ហើយ","phone":"","shift":"ថ្ងៃ"},{"startDate":"2025-06-01","photo":"","baseSalary":220,"empId":"EMP-018","role":"បំរើសេវាកម្មខាងក្រៅ","name":"ឃាង លាងហាក់","department":"សេវាកម្មខាងក្រៅ","gender":"ស្រី","status":"ឈប់ហើយ","phone":"","shift":"យប់"},{"startDate":"2026-09-15","photo":"","baseSalary":220,"empId":"EMP-019","role":"បំរើសេវាកម្មខាងក្រៅ","name":"ទូច សុឃីម","department":"សេវាកម្មខាងក្រៅ","gender":"ស្រី","status":"ឈប់ហើយ","phone":"","shift":"ថ្ងៃ"}],"months":{"2026-06":{"khMonth":"មិថុនា","monthKey":"2026-06","year":"២០២៦","records":[{"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-001","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":28.5714,"cookPay":0,"absenceDays":2,"netSalary":800,"baseSalary":800,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ប្រធានគ្រប់គ្រងទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":2,"empId":"EMP-002","bonus":30,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":85,"absenceDeduction":12.5,"dailyRate":12.5,"cookPay":0,"absenceDays":1,"netSalary":282.5,"baseSalary":350,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"ធ្វើម្ហូប","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":2,"empId":"EMP-003","bonus":0,"prorateExplanation":"","roomPay":23.5,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":7.86,"dailyRate":7.8571,"cookPay":23,"absenceDays":1,"netSalary":258.64,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"សល់ day off 2","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":2,"empId":"EMP-004","bonus":15.72,"prorateExplanation":"","roomPay":223.5,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":459.22,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"សល់ day off 2","shift":"យប់","name":"ម៉ាន់ មាស","leaveDays":2,"empId":"EMP-005","bonus":15.72,"prorateExplanation":"","roomPay":23.88,"otPay":0,"paidStatus":"បានបើករួច","loan":45,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":214.6,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"ធ្វើម្ហូប+សល់ day off","shift":"យប់","name":"ហឿន សុភក្រ័","leaveDays":2,"empId":"EMP-006","bonus":34.72,"prorateExplanation":"","roomPay":81.38,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":336.1,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"កាត់អវត្តមាន 12 ថ្ងៃ","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":2,"empId":"EMP-007","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":115.71,"dailyRate":9.6429,"cookPay":0,"absenceDays":12,"netSalary":154.29,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"សល់ day off 1","shift":"ថ្ងៃ","name":"គុយ ចាន់នី","leaveDays":1,"empId":"EMP-008","bonus":9.64,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":70,"absenceDeduction":0,"dailyRate":9.6429,"cookPay":0,"absenceDays":0,"netSalary":209.64,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"សល់ day off 1","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":1,"empId":"EMP-009","bonus":9.64,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":100,"absenceDeduction":0,"dailyRate":9.6429,"cookPay":0,"absenceDays":0,"netSalary":179.64,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"សល់ day off 2+លើកទឹកចិត្ត","shift":"ថ្ងៃ","name":"លាង ស៊ូអុីង","leaveDays":0,"empId":"EMP-010","bonus":39.28,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":0,"dailyRate":9.6429,"cookPay":0,"absenceDays":0,"netSalary":259.28,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"","shift":"យប់","name":"ឃាង លាងហាក់","leaveDays":2,"empId":"EMP-011","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":149.29,"dailyRate":7.8571,"cookPay":0,"absenceDays":19,"netSalary":70.71,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"note":"សល់ 2 day off","shift":"ថ្ងៃ","name":"ភិន លីហ៊ួ","leaveDays":2,"empId":"EMP-012","bonus":15.72,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":70.71,"dailyRate":7.8571,"cookPay":0,"absenceDays":9,"netSalary":165.01,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"}],"sheetUrl":"https://docs.google.com/spreadsheets/d/1wHxEPRXGmNtlglwXOBaxmycObII69r3-wtIulvI4uEA/edit","status":"closed","workingDays":28,"sheetId":"1wHxEPRXGmNtlglwXOBaxmycObII69r3-wtIulvI4uEA"},"2026-07":{"khMonth":"កក្កដា","monthKey":"2026-07","year":"២០២៦","records":[{"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-001","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":27.5862,"cookPay":0,"absenceDays":2,"netSalary":800,"baseSalary":800,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ប្រធានគ្រប់គ្រងទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":2,"empId":"EMP-002","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":80,"absenceDeduction":0,"dailyRate":12.069,"cookPay":0,"absenceDays":0,"netSalary":270,"baseSalary":350,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"ធ្វើម្ហូប","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":2,"empId":"EMP-003","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":100,"absenceDeduction":7.59,"dailyRate":7.5862,"cookPay":0,"absenceDays":1,"netSalary":112.41,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"សល់ day off 2","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":2,"empId":"EMP-004","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":0,"absenceDays":0,"netSalary":220,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"យប់","name":"ម៉ាន់ មាស","leaveDays":2,"empId":"EMP-005","bonus":10,"prorateExplanation":"","roomPay":4.75,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":188.57,"dailyRate":7.8571,"cookPay":0,"absenceDays":24,"netSalary":46.18,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"ពិនិត្យ៖ ផ្ទាំងដើមប្តូរជា សឿយ ស្រីណាក់ ","shift":"យប់","name":"ហឿន សុភក្រ័","leaveDays":2,"empId":"EMP-006","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":11.0345,"cookPay":0,"absenceDays":0,"netSalary":320,"baseSalary":320,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"ពិនិត្យ៖ ផ្ទាំងដើមប្តូរជា សឿយ ស្រីណាក់ ","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":1,"empId":"EMP-007","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":11.0345,"cookPay":0,"absenceDays":0,"netSalary":320,"baseSalary":320,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"កែពីសង្ខេបចាស់ .64","shift":"ថ្ងៃ","name":"គុយ ចាន់នី","leaveDays":2,"empId":"EMP-008","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":167.59,"dailyRate":9.3103,"cookPay":0,"absenceDays":18,"netSalary":102.41,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"កែពីសង្ខេបចាស់ .64","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":1,"empId":"EMP-009","bonus":4.66,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":30,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":0,"netSalary":244.66,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"កែពីសង្ខេបចាស់ .28","shift":"ថ្ងៃ","name":"លាង ស៊ូអុីង","leaveDays":0,"empId":"EMP-010","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":0,"netSalary":270,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"កែពីសង្ខេបចាស់ .71","shift":"យប់","name":"ឃាង លាងហាក់","leaveDays":2,"empId":"EMP-011","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":106.21,"dailyRate":7.5862,"cookPay":0,"absenceDays":14,"netSalary":113.79,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"}],"sheetUrl":"https://docs.google.com/spreadsheets/d/17mMjhbKdJC2J3T8Q3y0ZhXFxLF8SniYGQQBpxFNzRy0/edit","status":"closed","workingDays":29,"sheetId":"17mMjhbKdJC2J3T8Q3y0ZhXFxLF8SniYGQQBpxFNzRy0"},"2026-09":{"khMonth":"កញ្ញា","monthKey":"2026-09","year":"២០២៦","records":[{"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-001","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":28.5714,"cookPay":0,"absenceDays":2,"netSalary":800,"baseSalary":800,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ប្រធានគ្រប់គ្រងទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":0,"empId":"EMP-002","bonus":100,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":70,"absenceDeduction":0,"dailyRate":12.5,"cookPay":0,"absenceDays":2,"netSalary":380,"baseSalary":350,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"អនុប្រធានគ្រប់គ្រងទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":0,"empId":"EMP-003","bonus":0,"prorateExplanation":"","roomPay":108.25,"otPay":15.18,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":15.5,"absenceDays":0,"netSalary":358.93,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":0,"empId":"EMP-004","bonus":0,"prorateExplanation":"","roomPay":172.75,"otPay":15.18,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":407.93,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":1,"empId":"EMP-005","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":9.64,"dailyRate":9.6429,"cookPay":0,"absenceDays":2,"netSalary":205.36,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":5,"role":"ផ្នែកគិតលុយ"},{"note":"កែពីជួរម៉ោងថែម .27","shift":"យប់","name":"វិចិត្រ បញ្ញារត្ន័","leaveDays":1,"empId":"EMP-006","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":3.27,"paidStatus":"បានបើករួច","loan":80,"absenceDeduction":7.86,"dailyRate":7.8571,"cookPay":12,"absenceDays":2,"netSalary":142.41,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":5,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"note":"","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":0.5,"empId":"EMP-007","bonus":30,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":4.82,"dailyRate":9.6429,"cookPay":0,"absenceDays":2,"netSalary":245.18,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"","shift":"យប់","name":"សឿយ ស្រីណាក់","leaveDays":1,"empId":"EMP-008","bonus":0,"prorateExplanation":"","roomPay":110.75,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":7.86,"dailyRate":7.8571,"cookPay":16,"absenceDays":2,"netSalary":283.89,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":5,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"ទូច សុឃីម","leaveDays":13,"empId":"EMP-009","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":94.29,"dailyRate":7.8571,"cookPay":0,"absenceDays":1,"netSalary":125.71,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"}],"sheetUrl":"https://docs.google.com/spreadsheets/d/1he6FWJstq8JEpLaEdHvpHWsG4ANoYuDz2CIDoBmV4No/edit","status":"closed","workingDays":28,"sheetId":"1he6FWJstq8JEpLaEdHvpHWsG4ANoYuDz2CIDoBmV4No"},"2026-11":{"khMonth":"វិច្ឆិកា","monthKey":"2026-11","year":"២០២៦","records":[{"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-001","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":28.5714,"cookPay":0,"absenceDays":2,"netSalary":800,"baseSalary":800,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ប្រធានគ្រប់គ្រងទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":2,"empId":"EMP-002","bonus":80,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":180,"absenceDeduction":12.5,"dailyRate":12.5,"cookPay":0,"absenceDays":1,"netSalary":237.5,"baseSalary":350,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"អនុប្រធានគ្រប់គ្រងទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":2,"empId":"EMP-003","bonus":0,"prorateExplanation":"","roomPay":71.5,"otPay":0,"paidStatus":"បានបើករួច","loan":150,"absenceDeduction":47.14,"dailyRate":7.8571,"cookPay":12,"absenceDays":6,"netSalary":106.36,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":2,"empId":"EMP-004","bonus":0,"prorateExplanation":"","roomPay":116,"otPay":0,"paidStatus":"បានបើករួច","loan":100,"absenceDeduction":15.71,"dailyRate":7.8571,"cookPay":0,"absenceDays":2,"netSalary":220.29,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":2,"empId":"EMP-005","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":9.64,"dailyRate":9.6429,"cookPay":0,"absenceDays":1,"netSalary":260.36,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"","shift":"យប់","name":"វិចិត្រ បញ្ញារត្ន័","leaveDays":2,"empId":"EMP-006","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":70,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":150,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"note":"","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":2,"empId":"EMP-007","bonus":30,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":9.64,"dailyRate":9.6429,"cookPay":0,"absenceDays":1,"netSalary":240.36,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"","shift":"យប់","name":"សឿយ ស្រីណាក់","leaveDays":2,"empId":"EMP-008","bonus":0,"prorateExplanation":"","roomPay":41.75,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":66.79,"dailyRate":7.8571,"cookPay":0,"absenceDays":8.5,"netSalary":144.96,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"ឆន សុផាន់ណាក់","leaveDays":1,"empId":"EMP-009","bonus":0,"prorateExplanation":"","roomPay":20.88,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":149.29,"dailyRate":7.8571,"cookPay":6.5,"absenceDays":20,"netSalary":98.09,"baseSalary":220,"isProrated":true,"gender":"ប្រុស","workedDays":9,"workingDays":28,"hireStartDate":"2026-11-21","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"យប់","name":"ទួន រដ្ធា","leaveDays":0,"empId":"EMP-010","bonus":0,"prorateExplanation":"","roomPay":3.25,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":141.43,"dailyRate":7.8571,"cookPay":21.63,"absenceDays":20,"netSalary":103.45,"baseSalary":220,"isProrated":true,"gender":"ប្រុស","workedDays":10,"workingDays":28,"hireStartDate":"2026-11-21","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"យប់","name":"ជា ជឿន","leaveDays":0,"empId":"EMP-011","bonus":0,"prorateExplanation":"","roomPay":1.25,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":212.14,"dailyRate":7.8571,"cookPay":0,"absenceDays":29,"netSalary":9.11,"baseSalary":220,"isProrated":true,"gender":"ប្រុស","workedDays":1,"workingDays":28,"hireStartDate":"2026-11-30","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"យប់","name":"ថោង ជវី","leaveDays":2,"empId":"EMP-012","bonus":0,"prorateExplanation":"","roomPay":27.38,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":7,"absenceDays":0,"netSalary":254.38,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"note":"","shift":"យប់","name":"ពោធិ បញ្ញា","leaveDays":2,"empId":"EMP-013","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":125.71,"dailyRate":7.8571,"cookPay":0,"absenceDays":16,"netSalary":94.29,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"}],"sheetUrl":"https://docs.google.com/spreadsheets/d/1VY63p0CIumaB0IHVNfsh1AZULB4UlenxSIEU0XBnHEk/edit","status":"closed","workingDays":28,"sheetId":"1VY63p0CIumaB0IHVNfsh1AZULB4UlenxSIEU0XBnHEk"},"2026-08":{"khMonth":"សីហា","monthKey":"2026-08","year":"២០២៦","records":[{"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-001","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":27.5862,"cookPay":0,"absenceDays":2,"netSalary":800,"baseSalary":800,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ប្រធានគ្រប់គ្រងទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":0,"empId":"EMP-002","bonus":30,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":100,"absenceDeduction":0,"dailyRate":12.069,"cookPay":0,"absenceDays":2,"netSalary":280,"baseSalary":350,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"អនុប្រធានគ្រប់គ្រងទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":1.5,"empId":"EMP-003","bonus":0,"prorateExplanation":"","roomPay":134.13,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":11.38,"dailyRate":7.5862,"cookPay":20,"absenceDays":2,"netSalary":312.75,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":0,"empId":"EMP-004","bonus":0,"prorateExplanation":"","roomPay":111.63,"otPay":15.18,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":0,"absenceDays":0,"netSalary":346.81,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"លាឈប់","shift":"យប់","name":"ម៉ាន់ មាស","leaveDays":25,"empId":"EMP-005","bonus":0,"prorateExplanation":"","roomPay":14.25,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":189.66,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":44.59,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"លាឈប់","shift":"យប់","name":"ហឿន សុភក្រ័","leaveDays":25,"empId":"EMP-006","bonus":0,"prorateExplanation":"","roomPay":5.38,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":189.66,"dailyRate":7.5862,"cookPay":12,"absenceDays":2,"netSalary":47.72,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":0,"empId":"EMP-007","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":80,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":2,"netSalary":190,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"លាឈប់","shift":"យប់","name":"អូន យូឌីន","leaveDays":20,"empId":"EMP-008","bonus":0,"prorateExplanation":"","roomPay":8.63,"otPay":0,"paidStatus":"បានបើករួច","loan":10,"absenceDeduction":151.72,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":66.91,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"លាឈប់","shift":"យប់","name":"វិចិត្រ បញ្ញារត្ន័","leaveDays":21,"empId":"EMP-009","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":159.31,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":60.69,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"note":"","shift":"យប់","name":"ឃាង លាងហាក់","leaveDays":0,"empId":"EMP-010","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":170,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"note":"","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":0,"empId":"EMP-011","bonus":20,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":80,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":2,"netSalary":210,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"","shift":"យប់","name":"សឿយ ស្រីណាក់","leaveDays":0,"empId":"EMP-012","bonus":0,"prorateExplanation":"","roomPay":98.63,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":8,"absenceDays":2,"netSalary":326.63,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"លាឈប់","shift":"ថ្ងៃ","name":"ហឿនគីមហ័ង","leaveDays":15,"empId":"EMP-013","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":98.62,"dailyRate":7.5862,"cookPay":0,"absenceDays":0,"netSalary":121.38,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"note":"លាឈប់","shift":"ថ្ងៃ","name":"ស៊ុន សុធារ៉ា","leaveDays":24,"empId":"EMP-014","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":182.07,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":37.93,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"}],"sheetUrl":"https://docs.google.com/spreadsheets/d/14MbOTkyTsjjwE98OG3HUD9BSkKvs5qGZUQXa3a2f6B4/edit","status":"closed","workingDays":29,"sheetId":"14MbOTkyTsjjwE98OG3HUD9BSkKvs5qGZUQXa3a2f6B4"},"2026-10":{"khMonth":"តុលា","monthKey":"2026-10","year":"២០២៦","records":[{"note":"បុណ្យភ្ជុំ ៣ថ្ងៃ","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-001","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":27.5862,"cookPay":0,"absenceDays":2,"netSalary":800,"baseSalary":800,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ប្រធានគ្រប់គ្រងទូទៅ"},{"note":"បុណ្យភ្ជុំ ៣ថ្ងៃ","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":0,"empId":"EMP-002","bonus":100,"prorateExplanation":"","roomPay":50,"otPay":72.41,"paidStatus":"បានបើករួច","loan":200,"absenceDeduction":0,"dailyRate":12.069,"cookPay":0,"absenceDays":2,"netSalary":372.41,"baseSalary":350,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"អនុប្រធានគ្រប់គ្រងទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":3,"empId":"EMP-003","bonus":0,"prorateExplanation":"","roomPay":93.38,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":22.76,"dailyRate":7.5862,"cookPay":9,"absenceDays":2,"netSalary":299.62,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":0,"empId":"EMP-004","bonus":0,"prorateExplanation":"","roomPay":172.13,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":392.13,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":0,"empId":"EMP-005","bonus":9.31,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":1,"netSalary":229.31,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"","shift":"យប់","name":"វិចិត្រ បញ្ញារត្ន័","leaveDays":0,"empId":"EMP-006","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":6.3,"paidStatus":"បានបើករួច","loan":70,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":12,"absenceDays":2,"netSalary":168.3,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"note":"","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":0,"empId":"EMP-007","bonus":18.62,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":0,"netSalary":288.62,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"","shift":"យប់","name":"សឿយ ស្រីណាក់","leaveDays":1.5,"empId":"EMP-008","bonus":0,"prorateExplanation":"","roomPay":82.13,"otPay":0,"paidStatus":"បានបើករួច","loan":60,"absenceDeduction":11.38,"dailyRate":7.5862,"cookPay":9,"absenceDays":2,"netSalary":239.75,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"","shift":"ថ្ងៃ","name":"ទូច សុឃីម","leaveDays":20,"empId":"EMP-009","bonus":0,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":151.72,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":68.28,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"note":"បុគ្គលិកជួលក្រៅ","shift":"យប់","name":"ស្រី នីត","leaveDays":24,"empId":"EMP-010","bonus":22.77,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":182.07,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":52.7,"baseSalary":220,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":8,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"បុគ្គលិកជួលក្រៅ","shift":"យប់","name":"ផុន លក្ខ៍","leaveDays":25,"empId":"EMP-011","bonus":30.36,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":189.66,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":60.7,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"note":"បុគ្គលិកជួលក្រៅ","shift":"ថ្ងៃ","name":"អាន សោភណ្ឌ័រក្សា","leaveDays":24,"empId":"EMP-012","bonus":27.93,"prorateExplanation":"","roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":223.45,"dailyRate":9.3103,"cookPay":0,"absenceDays":2,"netSalary":74.48,"baseSalary":270,"isProrated":false,"gender":"ស្រី","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"note":"បុគ្គលិកជួលក្រៅ","shift":"យប់","name":"ថោង ជវី","leaveDays":21,"empId":"EMP-013","bonus":7.59,"prorateExplanation":"","roomPay":26.5,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":159.31,"dailyRate":7.5862,"cookPay":1,"absenceDays":2,"netSalary":95.78,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"note":"បុណ្យភ្ជុំ ៣ថ្ងៃ","shift":"យប់","name":"ពោធិ បញ្ញា","leaveDays":7,"empId":"EMP-014","bonus":22.77,"prorateExplanation":"","roomPay":36.13,"otPay":6.3,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":53.1,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":232.1,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","workedDays":null,"workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"}],"sheetUrl":"https://docs.google.com/spreadsheets/d/1HTP0XYTnejad-D80ILy6mbKgzLTdAu0J0TMJOL-y6FQ/edit","status":"closed","workingDays":29,"sheetId":"1HTP0XYTnejad-D80ILy6mbKgzLTdAu0J0TMJOL-y6FQ"}},"attendanceLogs":[],"posSyncHistory":[]};
+    (function(){
+      const STORE_KEY = 'nissay_hr_cloud_db_v1';
+      const URL_KEY   = 'nissay_hr_apps_script_url';
+      const origFetch = window.fetch.bind(window);
+
+      function getCloudUrl() { return (localStorage.getItem(URL_KEY) || '').trim(); }
+      function loadLocalDb() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch {}
+        const clone = JSON.parse(JSON.stringify(window.__SEED_DB__));
+        localStorage.setItem(STORE_KEY, JSON.stringify(clone));
+        return clone;
+      }
+      function saveLocalDb(db) { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
+      function isWork(st) { return st === 'កំពុងធ្វើការ' || st === 'ជិតឈប់' || st === 'ជិតបញ្ឈប់'; }
+      function khMonth(ym) {
+        const map = {'01':'មករា','02':'កុម្ភៈ','03':'មីនា','04':'មេសា','05':'ឧសភា','06':'មិថុនា','07':'កក្កដា','08':'សីហា','09':'កញ្ញា','10':'តុលា','11':'វិច្ឆិកា','12':'ធ្នូ'};
+        return map[(String(ym||'').split('-')[1])||'01'] || ym;
+      }
+      function khDig(s) { const k=['០','១','២','៣','៤','៥','៦','៧','៨','៩']; return String(s||'').replace(/\d/g, d=>k[+d]); }
+      function recalc(r, free=2) {
+        const base=+r.baseSalary||0, days=+r.workingDays||28, daily=base/days;
+        const ot=+r.otPay||0, rm=+r.roomPay||0, ck=+r.cookPay||0, bn=+r.bonus||0;
+        const od=+r.otherDeduction||0, ln=+r.loan||0;
+        let absDed=0, expl='';
+        if (r.isProrated && r.workedDays !== null && r.workedDays !== undefined && r.workedDays !== '') {
+          const w=Math.max(0,Math.min(days,+r.workedDays)), unw=days-w, pb=w*daily;
+          absDed = base - pb; r.leaveDays = 0; r.absenceDays = Math.round((unw+free)*100)/100;
+          expl = 'គណនាប្រាក់ខែចូលធ្វើការមិនពេញខែ (ស្តង់ដារ HR)៖ ថ្ងៃចូលធ្វើការ '+(r.hireStartDate||'ពាក់កណ្តាលខែ')+' • ធ្វើការ '+w+'/'+days+' ថ្ងៃ • ប្រាក់/ថ្ងៃ = $'+daily.toFixed(2)+' • ប្រាក់គោល = $'+pb.toFixed(2)+' ។';
+        } else {
+          const off=(+r.leaveDays||0)+(+r.absenceDays||0);
+          absDed = off > free ? (off - free) * daily : 0;
+          expl = off > free ? 'គណនាតាមគំរូ 11/2026 TEMPLATE៖ កាត់ '+(off-free)+' ថ្ងៃ × $'+daily.toFixed(2)+' = $'+absDed.toFixed(2)+' ។' : 'គណនាតាមគំរូ 11/2026 TEMPLATE៖ ប្រាក់ខែគោលពេញ $'+base.toFixed(2)+' (ឈប់ '+off+' ថ្ងៃ ≤ '+free+' ថ្ងៃ) ។';
+        }
+        const earn=ot+rm+ck+bn, ded=absDed+od+ln;
+        r.dailyRate = Math.round(daily*10000)/10000;
+        r.absenceDeduction = Math.round(absDed*100)/100;
+        r.totalEarnings = Math.round(earn*100)/100;
+        r.totalDeductions = Math.round(ded*100)/100;
+        r.netSalary = Math.round((base+earn-ded)*100)/100;
+        r.prorateExplanation = expl;
+        return r;
+      }
+      function summarize(mObj, emps) {
+        const recs = (mObj && mObj.records) || [];
+        const roles = ['ប្រធានគ្រប់គ្រងទូទៅ','អនុប្រធានគ្រប់គ្រងទូទៅ','ផ្នែកគិតលុយ','ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ','បំរើសេវាកម្មខាងក្រៅ'];
+        const byRole = {}, byShift = {'គ្រប់វេន':{shift:'គ្រប់វេន',count:0,net:0},'ថ្ងៃ':{shift:'ថ្ងៃ',count:0,net:0},'យប់':{shift:'យប់',count:0,net:0}};
+        roles.forEach(rn=>byRole[rn]={role:rn,count:0,base:0,earn:0,ded:0,net:0});
+        let sb=0,se=0,sd=0,sn=0,sot=0,srm=0,sck=0,sbn=0,sad=0,sod=0,sln=0,paid=0;
+        recs.forEach(r=>{
+          const b=+r.baseSalary||0, ot=+r.otPay||0, rm=+r.roomPay||0, ck=+r.cookPay||0, bn=+r.bonus||0;
+          const ad=+r.absenceDeduction||0, od=+r.otherDeduction||0, ln=+r.loan||0, e=ot+rm+ck+bn, d=ad+od+ln, n=+r.netSalary||0;
+          sb+=b; se+=e; sd+=d; sn+=n; sot+=ot; srm+=rm; sck+=ck; sbn+=bn; sad+=ad; sod+=od; sln+=ln;
+          if (r.paidStatus==='បានបើករួច') paid++;
+          if (!byRole[r.role]) byRole[r.role]={role:r.role,count:0,base:0,earn:0,ded:0,net:0};
+          byRole[r.role].count++; byRole[r.role].base+=b; byRole[r.role].earn+=e; byRole[r.role].ded+=d; byRole[r.role].net+=n;
+          if (!byShift[r.shift]) byShift[r.shift]={shift:r.shift,count:0,net:0};
+          byShift[r.shift].count++; byShift[r.shift].net+=n;
+        });
+        const cnt=recs.length, act=(emps||[]).filter(e=>isWork(e.status)).length;
+        return {
+          staffCount:cnt, activeCount:act, paidCount:paid, unpaidCount:cnt-paid,
+          paidPct:cnt?Math.round((paid/cnt)*1000)/10:0,
+          totalBase:Math.round(sb*100)/100, avgBase:cnt?Math.round(sb/cnt):0,
+          totalEarn:Math.round(se*100)/100, totalDed:Math.round(sd*100)/100, totalNet:Math.round(sn*100)/100,
+          sumOT:Math.round(sot*100)/100, sumRoom:Math.round(srm*100)/100, sumCook:Math.round(sck*100)/100, sumBonus:Math.round(sbn*100)/100,
+          sumAbsDed:Math.round(sad*100)/100, sumOtherDed:Math.round(sod*100)/100, sumLoan:Math.round(sln*100)/100,
+          byRole:roles.map(rn=>{const x=byRole[rn]; return {role:x.role,count:x.count,base:Math.round(x.base*100)/100,earn:Math.round(x.earn*100)/100,ded:Math.round(x.ded*100)/100,net:Math.round(x.net*100)/100};}),
+          byShift:['គ្រប់វេន','ថ្ងៃ','យប់'].map(k=>{const x=byShift[k]; return {shift:x.shift,count:x.count,pct:cnt?Math.round((x.count/cnt)*1000)/10:0,net:Math.round(x.net*100)/100};})
+        };
+      }
+      function buildState(db, reqMonth) {
+        const avail = Object.keys(db.months).sort().reverse();
+        const mk = (reqMonth && db.months[reqMonth]) ? reqMonth : avail[0];
+        const cur = db.months[mk];
+        const free = +(db.config.freeLeaveDaysPerMonth || 2);
+        cur.records.forEach(r=>recalc(r, free));
+        const trend = Object.keys(db.months).sort().map(k=>{
+          const ms = summarize(db.months[k], db.employees);
+          return { monthKey:k, khMonth:db.months[k].khMonth, year:db.months[k].year, staffCount:ms.staffCount, totalBase:ms.totalBase, totalEarn:ms.totalEarn, totalDed:ms.totalDed, totalNet:ms.totalNet, sheetUrl:db.months[k].sheetUrl };
+        });
+        const baseCheckin = location.href.replace(/index\.html.*$/i,'').replace(/\?.*$/,'').replace(/\/?$/,'/') + 'checkin.html' + (getCloudUrl() ? ('?api=' + encodeURIComponent(getCloudUrl())) : '');
+        return {
+          ok:true, config:db.config, employees:db.employees, monthKey:mk, month:cur,
+          summary:summarize(cur, db.employees), availableMonths:avail, trend,
+          attendanceLogs:(db.attendanceLogs||[]).slice(0,100), posSyncHistory:(db.posSyncHistory||[]).slice(0,20),
+          qr:{ token:'CLOUD-WALL', expiresIn:30 }, mobileCheckinUrl: baseCheckin
+        };
+      }
+      function jsonResp(obj) {
+        return new Response(JSON.stringify(obj), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      function updateCloudBadge(ok, text) {
+        const el = document.getElementById('cloudStatusDot');
+        if (!el) return;
+        el.className = 'badge ' + (ok ? 'badge-ok' : 'badge-info');
+        el.textContent = text;
+      }
+
+      window.connectCloudApi = async function() {
+        const inp = document.getElementById('cloudApiInput');
+        const u = (inp && inp.value || '').trim();
+        if (!u.startsWith('https://script.google.com/')) { toast('⚠ សូមបញ្ចូល Apps Script Web App URL (https://script.google.com/...)'); return; }
+        localStorage.setItem(URL_KEY, u);
+        updateCloudBadge(false, '⏳ កំពុងភ្ជាប់ Google Apps Script Cloud...');
+        try {
+          const r = await origFetch(u + '?action=state');
+          const d = await r.json();
+          if (!d.ok) throw new Error(d.error || 'Error');
+          updateCloudBadge(true, '✅ បានភ្ជាប់ Cloud Apps Script ២៤/៧');
+          toast('✓ ភ្ជាប់ Cloud Google Sheet ជោគជ័យ!');
+          if (typeof loadState === 'function') loadState();
+        } catch (err) {
+          updateCloudBadge(false, '⚠ ភ្ជាប់ Cloud មិនទាន់បាន (ប្រើ Local Backup)');
+          toast('⚠ មិនអាចភ្ជាប់ Apps Script URL បានទេ៖ ' + err.message);
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const u = getCloudUrl();
+        const inp = document.getElementById('cloudApiInput');
+        if (inp && u) inp.value = u;
+        if (u) updateCloudBadge(true, '✅ Cloud Apps Script ២៤/៧ Ready');
+      });
+
+      window.fetch = async function(input, init) {
+        const urlStr = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+        if (!urlStr.startsWith('/api/')) return origFetch(input, init);
+        const cloudUrl = getCloudUrl();
+        const uObj = new URL(urlStr, location.origin);
+        const path = uObj.pathname;
+        const method = ((init && init.method) || 'GET').toUpperCase();
+        const body = (init && init.body) ? JSON.parse(init.body) : {};
+
+        // If connected to Google Apps Script Cloud Web App, proxy directly to 24/7 Cloud!
+        if (cloudUrl && path !== '/api/printers' && path !== '/api/qr-token' && path !== '/api/pos/status') {
+          try {
+            if (method === 'GET' && path === '/api/state') {
+              const mk = uObj.searchParams.get('month') || '';
+              const r = await origFetch(cloudUrl + '?action=state' + (mk ? '&month=' + encodeURIComponent(mk) : ''));
+              const d = await r.json();
+              if (d && d.ok) {
+                d.mobileCheckinUrl = location.href.replace(/index\.html.*$/i,'').replace(/\?.*$/,'').replace(/\/?$/,'/') + 'checkin.html?api=' + encodeURIComponent(cloudUrl);
+                d.qr = { token: 'CLOUD-WALL', expiresIn: 30 };
+                updateCloudBadge(true, '✅ Cloud Apps Script ២៤/៧ (Synced)');
+                return jsonResp(d);
+              }
+            } else if (method === 'POST') {
+              const r = await origFetch(cloudUrl, {
+                method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ route: path, ...body })
+              });
+              const d = await r.json();
+              if (d) return jsonResp(d);
+            }
+          } catch (e) {
+            updateCloudBadge(false, '⚠ Offline Fallback (Local Backup)');
+          }
+        }
+
+        // Local Browser Fallback (Instant full functionality even before deploying Apps Script!)
+        const db = loadLocalDb();
+        const free = +(db.config.freeLeaveDaysPerMonth || 2);
+        if (path === '/api/state') return jsonResp(buildState(db, uObj.searchParams.get('month')));
+        if (path === '/api/qr-token') return jsonResp({ ok:true, qr:{ token:'CLOUD-WALL', expiresIn:30 } });
+        if (path === '/api/printers') return jsonResp({ ok:true, printers:[{ name:'Browser Print Dialog (80mm Thermal / A4)', isThermal:true }] });
+        if (path === '/api/pos/status') {
+          return jsonResp({ ok:true, connected: Boolean(cloudUrl), posUrl: db.config.posUrl, businessName: db.config.businessName, monthKey: Object.keys(db.months).sort().reverse()[0], remaining: 0 });
+        }
+        if (path === '/api/payroll/save') {
+          const m = db.months[body.monthKey]; const rec = recalc(body.record, free);
+          const i = m.records.findIndex(x=>x.empId===rec.empId);
+          if (i>=0) m.records[i]=rec; else m.records.push(rec);
+          saveLocalDb(db); return jsonResp({ ok:true, record:rec });
+        }
+        if (path === '/api/payroll/delete-row') {
+          const m = db.months[body.monthKey];
+          m.records = m.records.filter(x=>x.empId!==body.empId);
+          saveLocalDb(db); return jsonResp({ ok:true });
+        }
+        if (path === '/api/payroll/toggle-paid') {
+          const m = db.months[body.monthKey];
+          m.records.forEach(r=>{
+            if (body.markAll) r.paidStatus = body.status || 'បានបើករួច';
+            else if (r.empId === body.empId) r.paidStatus = r.paidStatus === 'បានបើករួច' ? 'មិនទាន់បើក' : 'បានបើករួច';
+          });
+          saveLocalDb(db); return jsonResp({ ok:true, telegramSent:[] });
+        }
+        if (path === '/api/payroll/create-month') {
+          const mk = String(body.monthKey||'').trim();
+          if (db.months[mk]) return jsonResp({ ok:false, error:'ខែ '+mk+' មានរួចហើយ!' });
+          const [y,mo] = mk.split('-').map(Number);
+          const wd = +(body.workingDays || (new Date(y,mo,0).getDate()-free));
+          const recs = db.employees.filter(e=>isWork(e.status)).map(e=>recalc({ empId:e.empId,name:e.name,gender:e.gender,role:e.role,shift:e.shift,baseSalary:+e.baseSalary||220,workingDays:wd,otPay:0,roomPay:0,cookPay:0,bonus:0,leaveDays:0,absenceDays:0,otherDeduction:0,loan:0,note:'',paidStatus:'មិនទាន់បើក',isProrated:false,hireStartDate:'',workedDays:null }, free));
+          db.months[mk] = { monthKey:mk, khMonth:khMonth(mk), year:khDig(mk.slice(0,4)), workingDays:wd, status:'open', sheetUrl:db.config.masterCloudSheetUrl, records:recs };
+          saveLocalDb(db); return jsonResp({ ok:true, monthKey:mk, count:recs.length });
+        }
+        if (path === '/api/payroll/sync-active-staff') {
+          const m = db.months[body.monthKey]; const have = new Set(m.records.map(r=>r.empId)); let added=0;
+          db.employees.filter(e=>isWork(e.status) && !have.has(e.empId)).forEach(e=>{
+            m.records.push(recalc({ empId:e.empId,name:e.name,gender:e.gender,role:e.role,shift:e.shift,baseSalary:+e.baseSalary||220,workingDays:m.workingDays||28,otPay:0,roomPay:0,cookPay:0,bonus:0,leaveDays:0,absenceDays:0,otherDeduction:0,loan:0,note:'បុគ្គលិកចូលថ្មី',paidStatus:'មិនទាន់បើក',isProrated:false,hireStartDate:e.startDate||'',workedDays:null }, free));
+            added++;
+          });
+          saveLocalDb(db); return jsonResp({ ok:true, added });
+        }
+        if (path === '/api/employees/status') {
+          const e = db.employees.find(x=>x.empId===body.empId); if (e) e.status = body.status;
+          saveLocalDb(db); return jsonResp({ ok:true, empId:body.empId, status:body.status });
+        }
+        if (path === '/api/employees/save') {
+          const e = body.employee;
+          if (!e.empId) {
+            const maxN = db.employees.reduce((m,x)=>Math.max(m, +(String(x.empId).match(/(\d+)$/)||[0,0])[1]), 0);
+            e.empId = 'EMP-' + String(maxN+1).padStart(3,'0');
+          }
+          if (body.photoBase64) e.photo = body.photoBase64;
+          const i = db.employees.findIndex(x=>x.empId===e.empId);
+          if (i>=0) { const old=db.employees[i]; if (!e.photo) e.photo=old.photo||''; if (!e.boundDeviceId) e.boundDeviceId=old.boundDeviceId||''; if (!e.boundDeviceLabel) e.boundDeviceLabel=old.boundDeviceLabel||''; db.employees[i]=e; }
+          else db.employees.push(e);
+          saveLocalDb(db); return jsonResp({ ok:true, employee:e });
+        }
+        if (path === '/api/employees/reset-device') {
+          const e = db.employees.find(x=>x.empId===body.empId); if (e) { e.boundDeviceId=''; e.boundDeviceLabel=''; }
+          saveLocalDb(db); return jsonResp({ ok:true });
+        }
+        if (path === '/api/attendance/checkin') {
+          const e = db.employees.find(x=>x.empId===body.empId);
+          if (!e) return jsonResp({ ok:false, error:'រកមិនឃើញបុគ្គលិក' });
+          const now = new Date();
+          const hhmm = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+          const entry = { id:'att_'+Date.now(), timestamp: now.toISOString().slice(0,19).replace('T',' '), time:hhmm, empId:e.empId, name:e.name, role:e.role, shift:e.shift, action:body.action==='checkout'?'ចេញធ្វើការ (Check-Out)':'ចូលធ្វើការ (Check-In)', mode:body.mode||'kiosk', selfieUrl:body.selfieBase64||'', statusColor:'blue', statusLabel:'🔵 ទាន់ម៉ោង / មកមុនម៉ោង', deviceStatus:'GitHub Cloud Kiosk', payrollLinked:false };
+          db.attendanceLogs = [entry].concat(db.attendanceLogs||[]).slice(0,100);
+          saveLocalDb(db); return jsonResp({ ok:true, entry });
+        }
+        if (path === '/api/logo/save') { db.config.logoUrl = body.clear ? '' : (body.logoBase64 || ''); saveLocalDb(db); return jsonResp({ ok:true, logoUrl:db.config.logoUrl }); }
+        if (path === '/api/background/save') { db.config.bgImageUrl = body.clear ? '' : (body.bgBase64 || ''); saveLocalDb(db); return jsonResp({ ok:true, bgImageUrl:db.config.bgImageUrl }); }
+        if (path === '/api/signature/save') { db.config.managerSignatureUrl = body.clear ? '' : (body.signatureBase64 || ''); if (body.managerName) db.config.managerName = body.managerName; saveLocalDb(db); return jsonResp({ ok:true, signatureUrl:db.config.managerSignatureUrl }); }
+        if (path === '/api/config') { Object.assign(db.config, body); saveLocalDb(db); return jsonResp({ ok:true, config:db.config }); }
+        return jsonResp({ ok:false, error:'សូមភ្ជាប់ Google Apps Script Web App URL ខាងលើជាមុនសិន ដើម្បីប្រើមុខងារ Cloud Sync / Telegram ២៤/៧!' });
+      };
+    })();
+  </script>
+  <script>
+    let STATE = null;
+    let CURRENT_MONTH = null;
+    let CAPTURED_SELFIE = "";
+    let CAPTURED_GPS = null;
+    let QR_TIMER = null;
+    let CAM_STREAM = null;
+
+    const fmtUsd = (n) => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const initials = (name) => (String(name || '?').trim().split(/\s+/).map(w => w[0]).slice(0,2).join('') || 'NB');
+    const EMP_STATUSES = ['កំពុងធ្វើការ', 'ជិតឈប់', 'ជិតបញ្ឈប់', 'ឈប់ហើយ'];
+    const normStatus = (st) => (st === 'ឈប់ធ្វើការ' ? 'ឈប់ហើយ' : (st || 'កំពុងធ្វើការ'));
+    const isWorkingStatus = (st) => { const s = normStatus(st); return s === 'កំពុងធ្វើការ' || s === 'ជិតឈប់' || s === 'ជិតបញ្ឈប់'; };
+    const statusBadgeClass = (st) => {
+      const s = normStatus(st);
+      if (s === 'កំពុងធ្វើការ') return 'badge-ok';
+      if (s === 'ជិតឈប់') return 'badge-warn';
+      if (s === 'ជិតបញ្ឈប់') return 'badge-term';
+      return 'badge-err';
+    };
+    const statusIcon = (st) => {
+      const s = normStatus(st);
+      if (s === 'កំពុងធ្វើការ') return '🟢';
+      if (s === 'ជិតឈប់') return '🟡';
+      if (s === 'ជិតបញ្ឈប់') return '🟠';
+      return '🔴';
+    };
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function applyTheme(t) {
+      document.body.className = t && t !== 'n8n_dark' ? 'theme-' + t : '';
+      if (STATE && STATE.config) {
+        if (STATE.config.customAccent) applyCustomAccent(STATE.config.customAccent);
+        applyBgImage(STATE.config.bgImageUrl || '');
+      }
+    }
+    function applyCustomAccent(hex) {
+      if (hex) document.documentElement.style.setProperty('--primary', hex);
+    }
+    function applyBgImage(url) {
+      if (url) {
+        document.body.style.backgroundImage = `linear-gradient(rgba(15,20,32,0.78), rgba(15,20,32,0.84)), url('${url}')`;
+        document.body.style.backgroundSize = 'cover';
+        document.body.style.backgroundPosition = 'center';
+        document.body.style.backgroundAttachment = 'fixed';
+      } else {
+        document.body.style.backgroundImage = '';
+        document.body.style.backgroundSize = '';
+      }
+    }
+    async function uploadBgImage(input) {
+      if (!input.files || !input.files[0]) return;
+      const bgBase64 = await resizeImageToDataUrl(input.files[0], 1600);
+      const r = await (await fetch('/api/background/save', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ bgBase64 }) })).json();
+      if (r.ok) { STATE.config.bgImageUrl = r.bgImageUrl; applyBgImage(r.bgImageUrl); toast('✓ បានប្តូររូបភាព Background រួចរាល់!'); }
+    }
+    async function clearBgImage() {
+      await fetch('/api/background/save', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ clear: true }) });
+      STATE.config.bgImageUrl = ''; applyBgImage(''); toast('បានលុបរូបភាព Background!');
+    }
+    async function uploadLogoImage(input) {
+      if (!input.files || !input.files[0]) return;
+      const logoBase64 = await resizeImageToDataUrl(input.files[0], 420);
+      const r = await (await fetch('/api/logo/save', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ logoBase64 }) })).json();
+      if (r.ok) { STATE.config.logoUrl = r.logoUrl; renderAll(); toast('✓ បានដាក់ឡូហ្គោក្រុមហ៊ុនលើកាត ប័ណ្ណប្រាក់ខែ និង QR រួចរាល់!'); }
+    }
+    async function clearLogoImage() {
+      await fetch('/api/logo/save', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ clear: true }) });
+      STATE.config.logoUrl = ''; renderAll(); toast('បានលុបឡូហ្គោ!');
+    }
+    async function loadPrinters() {
+      try {
+        const r = await (await fetch('/api/printers')).json();
+        const sel = document.getElementById('cfgPrinter');
+        if (!sel || !r.ok) return;
+        const saved = (STATE && STATE.config && STATE.config.preferredPrinter) || '';
+        sel.innerHTML = (r.printers && r.printers.length)
+          ? r.printers.map(p => `<option value="${esc(p.name)}" ${p.name===saved?'selected':''}>${p.isThermal ? '🧾 [80mm] ' : '🖨 '}${esc(p.name)}</option>`).join('')
+          : '<option value="">ប្រើ Browser Print Dialog (80mm / A4)</option>';
+      } catch {}
+    }
+
+    function showTab(name) {
+      document.querySelectorAll('section[id^="tab-"]').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + name).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      if (name === 'attendance') refreshQrToken();
+    }
+
+    // Real ISO-18004 Scannable QR Code SVG generator (via qrcode-generator, with local SVG fallback)
+    function makeQrSvg(text, size = 168) {
+      try {
+        if (typeof qrcode === 'function') {
+          const qr = qrcode(0, 'M');
+          qr.addData(String(text));
+          qr.make();
+          const count = qr.getModuleCount();
+          const cell = size / (count + 2);
+          let rects = '';
+          for (let r = 0; r < count; r++) for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) rects += `<rect x="${((c+1)*cell).toFixed(2)}" y="${((r+1)*cell).toFixed(2)}" width="${(cell+0.35).toFixed(2)}" height="${(cell+0.35).toFixed(2)}" fill="#0f172a"/>`;
+          }
+          return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg"><rect width="${size}" height="${size}" fill="#ffffff"/>${rects}</svg>`;
+        }
+      } catch {}
+      return `<img src="https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(text)}" width="${size}" height="${size}" alt="QR"/>`;
+    }
+
+    async function loadState(monthKey) {
+      const url = monthKey ? `/api/state?month=${encodeURIComponent(monthKey)}` : '/api/state';
+      const res = await fetch(url);
+      STATE = await res.json();
+      CURRENT_MONTH = STATE.monthKey;
+      applyTheme(STATE.config.themePreset === 'royal_gold' ? 'n8n_dark' : (STATE.config.themePreset || 'n8n_dark'));
+      renderAll();
+    }
+
+    async function switchMonth(mk) {
+      await loadState(mk);
+    }
+
+    function renderAll() {
+      const hLogo = document.getElementById('headerLogoBox');
+      if (hLogo) {
+        hLogo.innerHTML = STATE.config.logoUrl ? `<img src="${STATE.config.logoUrl}" alt="Logo" style="width:100%;height:100%;object-fit:cover;"/>` : 'NB';
+      }
+      // Month selector
+      const sel = document.getElementById('monthSelect');
+      sel.innerHTML = STATE.availableMonths.map(mk => {
+        const tr = STATE.trend.find(t => t.monthKey === mk);
+        const lbl = tr ? `${mk} — ខែ${tr.khMonth} ${tr.year}` : mk;
+        return `<option value="${mk}" ${mk === CURRENT_MONTH ? 'selected' : ''}>${lbl}</option>`;
+      }).join('');
+
+      renderWorkflowMap();
+      renderDashboard();
+      renderPayrollTable();
+      renderPayslipSelector();
+      renderOrg();
+      renderAttendance();
+      renderSyncTab();
+    }
+
+    // ==================== N8N VISUAL WORKFLOW & KHMER GUIDE ====================
+    const N8N_DEFAULT_POS = {
+      employees:  { x: 26,  y: 36 },
+      history:    { x: 26,  y: 175 },
+      attendance: { x: 26,  y: 312 },
+      payroll:    { x: 345, y: 120 },
+      payslip:    { x: 670, y: 42 },
+      dashboard:  { x: 670, y: 178 },
+      posSync:    { x: 670, y: 312 }
+    };
+    let N8N_POS = JSON.parse(JSON.stringify(N8N_DEFAULT_POS));
+    let SELECTED_NODE = 'payroll';
+
+    const N8N_WIRES = [
+      { from: 'employees',  to: 'payroll',   dashed: false, label: 'បុគ្គលិក+ប្រាក់គោល' },
+      { from: 'history',    to: 'payroll',   dashed: false, label: 'ទិន្នន័យ ៦ ខែ' },
+      { from: 'attendance', to: 'payroll',   dashed: true,  label: 'តាមដានប៉ុណ្ណោះ (មិនកាត់)' },
+      { from: 'payroll',    to: 'payslip',   dashed: false, label: 'គណនា+ពន្យល់ HR' },
+      { from: 'payroll',    to: 'dashboard', dashed: false, label: 'KPI & ក្រាហ្វិក' },
+      { from: 'payroll',    to: 'posSync',   dashed: false, label: 'Sync ចំណាយ' }
+    ];
+
+    function getN8nNodes() {
+      const empCount = STATE ? STATE.employees.length : 19;
+      const activeCnt = STATE ? STATE.employees.filter(e => isWorkingStatus(e.status)).length : 9;
+      const mCount = STATE ? STATE.trend.length : 6;
+      const sumAllNet = STATE ? STATE.trend.reduce((a, b) => a + Number(b.totalNet || 0), 0) : 0;
+      const curNet = STATE ? STATE.summary.totalNet : 0;
+      const attCnt = STATE ? (STATE.attendanceLogs || []).length : 0;
+      return [
+        {
+          id: 'employees', tab: 'org', color: '#22c55e', icon: '👥', badge: 'ជំហានទី ១ · Input',
+          title: 'បញ្ជីបុគ្គលិក & Org Chart', sub: `${empCount} នាក់ (${activeCnt} កំពុងធ្វើការ)`,
+          desc: 'ជាប្រភពទិន្នន័យដើមសម្រាប់រក្សាឈ្មោះ តួនាទី វេន ប្រាក់ខែគោល រូបភាព និងកាតបុគ្គលិកមាន QR Code។',
+          steps: [
+            'ចុច «+ បន្ថែមបុគ្គលិកថ្មី» ពេលមានបុគ្គលិកចូលថ្មី ដោយបញ្ចូលប្រាក់ខែគោល និងថ្ងៃចូលធ្វើការ។',
+            'អាចដាក់រូបភាព ដើម្បីបង្ហាញលើតារាងរចនាសម្ព័ន្ធក្រុមហ៊ុន (Org Chart)។',
+            'ចុចលើឈ្មោះបុគ្គលិកណាមួយ ដើម្បីបើក Preview និងព្រីនកាតបុគ្គលិកមាន QR។'
+          ]
+        },
+        {
+          id: 'history', tab: 'dashboard', color: '#38bdf8', icon: '📦', badge: 'ទិន្នន័យចាស់ · Loaded',
+          title: 'ទិន្នន័យប្រវត្តិសាស្ត្រ ៦ ខែ', sub: `${mCount} ខែ (06–11/2026) · ${fmtUsd(sumAllNet)}`,
+          desc: 'ទិន្នន័យប្រាក់ខែចាស់ទាំងអស់ពីខែ ០៦ ដល់ ១១/២០២៦ ត្រូវបានបញ្ចូល និងកែស្តង់ដារដូចគំរូខែ ១១ រួចរាល់ ១០០% ។',
+          steps: [
+            'មើលតារាងខាងក្រោមដើម្បីផ្ទៀងផ្ទាត់តួលេខទាំង ៦ ខែ។',
+            'ចុច «បើកមើលតារាង» លើខែណាមួយ ឬជ្រើសខែនៅប្រអប់ខាងលើស្តាំ។',
+            'ចុច «+ បង្កើតខែថ្មី» ពេលដល់ខែបន្ទាប់ (ឧ. 12/2026) ប្រព័ន្ធនឹងទាញបុគ្គលិកសកម្មចូលស្វ័យប្រវត្តិ។'
+          ]
+        },
+        {
+          id: 'attendance', tab: 'attendance', color: '#a855f7', icon: '📷', badge: 'Tracking Only',
+          title: 'ស្កែនវត្តមាន (QR+Selfie+GPS)', sub: `${attCnt} កំណត់ត្រា · មិនកាត់ប្រាក់ខែ`,
+          desc: 'តាមដានម៉ោងចូល-ចេញដោយប្រើ Dynamic QR (ប្តូររៀងរាល់ 30s) + ថត Selfie ផ្ទៀងផ្ទាត់មុខ + ពិនិត្យចម្ងាយ GPS។',
+          steps: [
+            'បង្ហាញផ្ទាំង QR នៅតុទទួលភ្ញៀវ (Reception) ដើម្បីការពារការថតរូបស្កែនពីផ្ទះ។',
+            'បុគ្គលិកជ្រើសឈ្មោះ ថត Selfie ហើយចុច Check-In ឬ Check-Out។',
+            'ខ្សែដាច់ៗបង្ហាញថា ទិន្នន័យនេះសម្រាប់តាមដានវិន័យប៉ុណ្ណោះ — មិនកាត់ប្រាក់ខែស្វ័យប្រវត្តិទេ។'
+          ]
+        },
+        {
+          id: 'payroll', tab: 'payroll', color: '#d4af37', icon: '🧮', badge: 'Core Engine · 11/2026',
+          title: 'ម៉ាស៊ីនគណនាប្រាក់ខែស្តង់ដារ', sub: `ខែ ${STATE ? STATE.month.khMonth : ''} · ${fmtUsd(curNet)}`,
+          desc: 'គណនា ១០០% តាមរូបមន្តគំរូ 11/2026 TEMPLATE និងមានមុខងារគណនាបុគ្គលិកចូលមិនពេញខែ (Prorated HR)។',
+          steps: [
+            'ប្រាក់ខែ/ថ្ងៃ = ប្រាក់ខែគោល ÷ ចំនួនថ្ងៃធ្វើការ/ខែ (28 ឬ 29 ថ្ងៃ)។',
+            'កាត់អវត្តមាន = បើ (ឈប់សម្រាក + អវត្តមាន) > 2 ថ្ងៃ → កាត់ថ្ងៃលើស × ប្រាក់ខែ/ថ្ងៃ។',
+            'សម្រាប់បុគ្គលិកថ្មីចូលមិនពេញខែ៖ ចុច «✏ កែ/គណនា» → ធីក «បុគ្គលិកចូលថ្មី» → វាយថ្ងៃចូល និងថ្ងៃធ្វើការជាក់ស្តែង។'
+          ]
+        },
+        {
+          id: 'payslip', tab: 'payslip', color: '#f97316', icon: '🧾', badge: 'Output · Print',
+          title: 'ប័ណ្ណបើកប្រាក់ខែ + ពន្យល់ HR', sub: 'បង្ហាញតម្លៃ & រូបមន្តពន្យល់ស្រាប់',
+          desc: 'បង្កើតប័ណ្ណបើកប្រាក់ខែស្តង់ដារដោយស្វ័យប្រវត្តិ ភ្ជាប់មកជាមួយប្រអប់ពន្យល់ការគណនាជាភាសាខ្មែរសម្រាប់បុគ្គលិក។',
+          steps: [
+            'ជ្រើសឈ្មោះបុគ្គលិក ឬចុចប៊ូតុង «🧾 ប័ណ្ណ» ពីតារាងប្រាក់ខែ។',
+            'ពិនិត្យប្រអប់ «ការពន្យល់ពីរបៀបគណនាប្រាក់ខែ» ដើម្បីឲ្យបុគ្គលិកថ្មីយល់ច្បាស់។',
+            'ចុច «🖨 ព្រីនប័ណ្ណបើកប្រាក់ខែ» ដើម្បីព្រីន ឬរក្សាទុកជា PDF។'
+          ]
+        },
+        {
+          id: 'dashboard', tab: 'dashboard', color: '#06b6d4', icon: '📊', badge: 'Output · Analytics',
+          title: 'ផ្ទាំងគ្រប់គ្រង & ក្រាហ្វិក', sub: 'KPI តាមតួនាទី វេន និង ៦ ខែ',
+          desc: 'សង្ខេបចំណាយប្រាក់ខែសរុបតាមតួនាទី តាមវេនធ្វើការ និងប្រៀបធៀបនិន្នាការប្រចាំខែទាំងអស់។',
+          steps: [
+            'មើល KPI ទាំង ៦ ដូចគ្នាបេះបិទនឹងផ្ទាំងគ្រប់គ្រងក្នុង 11/2026 TEMPLATE។',
+            'ចុចលើសសរក្រាហ្វិកខែណាមួយ ដើម្បីប្តូរទៅមើលទិន្នន័យខែនោះភ្លាមៗ។'
+          ]
+        },
+        {
+          id: 'posSync', tab: 'sync', color: '#10b981', icon: '🔗', badge: 'Output · Sync',
+          title: 'Sync ទៅ POS & Google Sheets', sub: 'localhost:8787 + Google Drive',
+          desc: 'ភ្ជាប់ផ្ទាល់ជាមួយប្រព័ន្ធ POS ចំណាយ (nissay-boutique-pos) និងតំណភ្ជាប់ឯកសារ Google Sheets ទាំង ៦ ខែ។',
+          steps: [
+            'បើក Start-NissayPOS.bat (localhost:8787) ដើម្បីភ្ជាប់ប្រព័ន្ធទាំងពីរ។',
+            'ចុច «📤 បញ្ជូនប្រាក់ខែខែនេះទៅ POS» ដើម្បីកត់ត្រាជាចំណាយប្រាក់ខែក្នុង ១ ចុច។',
+            'អាចចុចបើកឯកសារ Google Sheet ស្តង់ដារប្រចាំខែណាមួយបានភ្លាមៗ។'
+          ]
+        }
+      ];
+    }
+
+    function drawN8nWires(running = false) {
+      const svg = document.getElementById('n8nSvg');
+      if (!svg) return;
+      let html = '';
+      let idx = 0;
+      for (const w of N8N_WIRES) {
+        const p1 = N8N_POS[w.from];
+        const p2 = N8N_POS[w.to];
+        const x1 = p1.x + 215, y1 = p1.y + 42;
+        const x2 = p2.x,       y2 = p2.y + 42;
+        const dx = Math.max(60, Math.abs(x2 - x1) * 0.5);
+        const d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+        const cls = `n8n-wire ${w.dashed ? 'dashed' : ''} ${running ? 'running' : ''}`;
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 6;
+        const pid = `wirepath-${idx++}`;
+        html += `<path id="${pid}" class="${cls}" d="${d}"/>`;
+        // Always animate subtle flowing data orb along wires (faster & green when executing!)
+        const orbColor = running ? '#22c55e' : (w.dashed ? '#38bdf8' : '#ff6d5a');
+        const dur = running ? '0.9s' : '2.8s';
+        html += `<circle r="${running ? 5 : 3.5}" fill="${orbColor}"><animateMotion dur="${dur}" repeatCount="indefinite" path="${d}"/></circle>`;
+        html += `<text x="${mx}" y="${my}" text-anchor="middle" fill="${w.dashed ? '#38bdf8' : '#94a3b8'}" font-size="10.5">${w.label}</text>`;
+      }
+      svg.innerHTML = html;
+    }
+
+    function renderWorkflowMap() {
+      const nodes = getN8nNodes();
+      const layer = document.getElementById('n8nNodesLayer');
+      layer.innerHTML = nodes.map(n => {
+        const p = N8N_POS[n.id];
+        return `
+          <div id="node-${n.id}" class="n8n-node ${SELECTED_NODE === n.id ? 'selected' : ''}"
+               style="left:${p.x}px;top:${p.y}px;"
+               onmousedown="startDragNode(event, '${n.id}')"
+               onclick="selectN8nNode('${n.id}')">
+            ${n.id !== 'employees' && n.id !== 'history' && n.id !== 'attendance' ? '<div class="n8n-port in"></div>' : ''}
+            ${n.id !== 'payslip' && n.id !== 'dashboard' && n.id !== 'posSync' ? '<div class="n8n-port out"></div>' : ''}
+            <div class="row" style="gap:9px;flex-wrap:nowrap;align-items:flex-start;">
+              <div class="n8n-icon" style="background:${n.color}22;border:1px solid ${n.color}77;">${n.icon}</div>
+              <div style="min-width:0;flex:1;">
+                <span class="n8n-tag" style="color:${n.color};border:1px solid ${n.color}44;">${esc(n.badge)}</span>
+                <div style="font-weight:700;font-size:12.5px;margin-top:4px;line-height:1.3;">${esc(n.title)}</div>
+                <div style="font-size:11px;color:#94a3b8;margin-top:2px;">${esc(n.sub)}</div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      drawN8nWires(false);
+      renderN8nInspector();
+
+      // Render 6-Month Historical Data Table
+      const totNet = STATE.trend.reduce((a, b) => a + Number(b.totalNet || 0), 0);
+      document.getElementById('histTotalBadge').textContent = `បានបញ្ចូលរួច ${STATE.trend.length} ខែ · សរុប ${fmtUsd(totNet)}`;
+      document.getElementById('histArchiveTable').innerHTML = `
+        <thead><tr><th>ខែ</th><th>ឈ្មោះឯកសារស្តង់ដារ</th><th class="text-right">បុគ្គលិក</th><th class="text-right">ប្រាក់គោល</th><th class="text-right">បន្ថែម</th><th class="text-right">កាត់</th><th class="text-right">ប្រាក់សុទ្ធ</th><th class="text-right">សកម្មភាព</th></tr></thead>
+        <tbody>
+          ${STATE.trend.map(t => `<tr>
+            <td><strong>${esc(t.monthKey)}</strong> (ខែ${esc(t.khMonth)})</td>
+            <td>និស្ស័យ-តារាងប្រាក់ខែ ${t.monthKey.slice(5)}/${t.monthKey.slice(0,4)} <span class="badge badge-ok" style="font-size:10.5px;">✓ ស្តង់ដារ</span></td>
+            <td class="text-right num">${t.staffCount} នាក់</td>
+            <td class="text-right num">${fmtUsd(t.totalBase)}</td>
+            <td class="text-right num" style="color:var(--success);">${fmtUsd(t.totalEarn)}</td>
+            <td class="text-right num" style="color:var(--danger);">${fmtUsd(t.totalDed)}</td>
+            <td class="text-right num" style="font-weight:700;color:var(--primary);">${fmtUsd(t.totalNet)}</td>
+            <td class="text-right" style="white-space:nowrap;">
+              <button class="btn-sm btn-primary" onclick="openMonthInPayroll('${t.monthKey}')">បើកមើលតារាង</button>
+              ${t.sheetUrl ? `<a href="${t.sheetUrl}" target="_blank" class="badge badge-info" style="text-decoration:none;">Sheet ↗</a>` : ''}
+            </td>
+          </tr>`).join('')}
+        </tbody>`;
+    }
+
+    function openMonthInPayroll(mk) {
+      switchMonth(mk).then(() => showTab('payroll'));
+    }
+
+    function selectN8nNode(id) {
+      SELECTED_NODE = id;
+      document.querySelectorAll('.n8n-node').forEach(el => el.classList.toggle('selected', el.id === 'node-' + id));
+      renderN8nInspector();
+    }
+
+    function renderN8nInspector() {
+      const n = getN8nNodes().find(x => x.id === SELECTED_NODE);
+      if (!n) return;
+      document.getElementById('n8nInspector').innerHTML = `
+        <div>
+          <div class="row" style="gap:10px;margin-bottom:10px;">
+            <div class="n8n-icon" style="background:${n.color}22;border:1px solid ${n.color}88;">${n.icon}</div>
+            <div>
+              <span class="n8n-tag" style="color:${n.color};">${esc(n.badge)}</span>
+              <h3 style="font-size:15px;margin-top:2px;">${esc(n.title)}</h3>
+            </div>
+          </div>
+          <div class="muted" style="margin-bottom:12px;line-height:1.65;">${esc(n.desc)}</div>
+          <div style="font-weight:700;font-size:12.5px;margin-bottom:6px;color:var(--primary);">របៀបប្រើប្រាស់ជំហានម្តងៗ៖</div>
+          <ol style="margin:0;padding-left:18px;display:grid;gap:7px;font-size:12.5px;">
+            ${n.steps.map(s => `<li>${esc(s)}</li>`).join('')}
+          </ol>
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:12px;">
+          <div class="muted" style="margin-bottom:8px;">ស្ថានភាពបច្ចុប្បន្ន៖ <strong style="color:var(--text);">${esc(n.sub)}</strong></div>
+          <button class="btn-primary" style="width:100%;padding:10px;" onclick="showTab('${n.tab}')">បើកប្រើផ្ទាំងនេះ →</button>
+        </div>`;
+    }
+
+    function startDragNode(ev, id) {
+      const el = document.getElementById('node-' + id);
+      const startX = ev.clientX, startY = ev.clientY;
+      const origX = N8N_POS[id].x, origY = N8N_POS[id].y;
+      function onMove(e) {
+        N8N_POS[id].x = Math.max(8, Math.min(690, origX + (e.clientX - startX)));
+        N8N_POS[id].y = Math.max(8, Math.min(340, origY + (e.clientY - startY)));
+        el.style.left = N8N_POS[id].x + 'px';
+        el.style.top = N8N_POS[id].y + 'px';
+        drawN8nWires(false);
+      }
+      function onUp() {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+      }
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    }
+
+    function resetN8nLayout() {
+      N8N_POS = JSON.parse(JSON.stringify(N8N_DEFAULT_POS));
+      renderWorkflowMap();
+      toast('↺ បានរៀបទីតាំង Node ឡើងវិញ!');
+    }
+
+    function runN8nAnimation() {
+      drawN8nWires(true);
+      const order = ['employees', 'history', 'attendance', 'payroll', 'payslip', 'dashboard', 'posSync'];
+      order.forEach((id, idx) => {
+        setTimeout(() => {
+          const el = document.getElementById('node-' + id);
+          if (el) el.classList.add('done-pulse');
+          selectN8nNode(id);
+        }, idx * 320);
+      });
+      setTimeout(() => {
+        drawN8nWires(false);
+        document.querySelectorAll('.n8n-node').forEach(el => el.classList.remove('done-pulse'));
+        toast('✓ ដំណើរការលំហូរទិន្នន័យប្រព័ន្ធទាំង ៧ Node ត្រឹមត្រូវ ១០០%!');
+      }, order.length * 320 + 700);
+    }
+
+    function renderDashboard() {
+      const s = STATE.summary;
+      const m = STATE.month;
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="card"><div class="muted">បុគ្គលិកសរុប</div><div class="kpi-val num">${s.staffCount} នាក់</div><div class="muted">សកម្មបច្ចុប្បន្ន ${s.activeCount} នាក់</div></div>
+        <div class="card"><div class="muted">ប្រាក់ខែគោលសរុប</div><div class="kpi-val num">${fmtUsd(s.totalBase)}</div><div class="muted">មធ្យម ${fmtUsd(s.avgBase)}/នាក់</div></div>
+        <div class="card"><div class="muted">ចំណូលបន្ថែមសរុប</div><div class="kpi-val num" style="color:var(--success);">${fmtUsd(s.totalEarn)}</div><div class="muted">ថែមម៉ោង+បន្ទប់+ម្ហូប+លើកទឹកចិត្ត</div></div>
+        <div class="card"><div class="muted">ការកាត់ប្រាក់សរុប</div><div class="kpi-val num" style="color:var(--danger);">${fmtUsd(s.totalDed)}</div><div class="muted">អវត្តមាន+ខ្ចីប្រាក់+ផ្សេងៗ</div></div>
+        <div class="card"><div class="muted">ប្រាក់បៀវត្សសុទ្ធត្រូវបើក</div><div class="kpi-val num">${fmtUsd(s.totalNet)}</div><div class="muted">ប្រចាំខែ ${m.khMonth} ${m.year}</div></div>
+        <div class="card"><div class="muted">ស្ថានភាពបើកប្រាក់</div><div class="kpi-val num" style="color:var(--success);">${s.paidCount} / ${s.staffCount}</div><div class="muted">${s.paidPct}% រួចរាល់</div></div>
+      `;
+
+      document.getElementById('paidProgressWrap').innerHTML = `
+        <div class="row between muted" style="margin-bottom:4px;"><span>វឌ្ឍនភាពបើកប្រាក់ខែ ${m.khMonth} ${m.year}</span><span>${s.paidCount}/${s.staffCount} នាក់ (${s.paidPct}%)</span></div>
+        <div class="progress"><div style="width:${s.paidPct}%"></div></div>
+      `;
+
+      const shBtn = document.getElementById('openMonthSheetBtn');
+      if (m.sheetUrl) { shBtn.href = m.sheetUrl; shBtn.classList.remove('hidden'); } else { shBtn.classList.add('hidden'); }
+
+      // Trend chart
+      const maxNet = Math.max(...STATE.trend.map(t => t.totalNet), 1);
+      document.getElementById('trendChart').innerHTML = STATE.trend.map(t => {
+        const h = Math.max(18, Math.round((t.totalNet / maxNet) * 120));
+        return `
+          <div class="trend-col ${t.monthKey === CURRENT_MONTH ? 'active' : ''}" onclick="switchMonth('${t.monthKey}')">
+            <div class="num" style="font-size:11.5px;font-weight:600;">${fmtUsd(t.totalNet)}</div>
+            <div class="trend-bar" style="height:${h}px;" title="${t.monthKey}: ${t.staffCount} នាក់"></div>
+            <div class="muted" style="font-size:11.5px;">ខែ${t.khMonth} (${t.monthKey.slice(5)})</div>
+          </div>`;
+      }).join('');
+
+      // Role table
+      document.getElementById('roleTable').innerHTML = `
+        <thead><tr><th>តួនាទី</th><th class="text-right">បុគ្គលិក</th><th class="text-right">គោល</th><th class="text-right">បន្ថែម</th><th class="text-right">កាត់</th><th class="text-right">សុទ្ធត្រូវបើក</th></tr></thead>
+        <tbody>
+          ${s.byRole.map(r => `<tr><td>${esc(r.role)}</td><td class="text-right num">${r.count}</td><td class="text-right num">${fmtUsd(r.base)}</td><td class="text-right num">${fmtUsd(r.earn)}</td><td class="text-right num">${fmtUsd(r.ded)}</td><td class="text-right num" style="font-weight:600;color:var(--primary);">${fmtUsd(r.net)}</td></tr>`).join('')}
+          <tr style="font-weight:700;"><td>សរុបរួម</td><td class="text-right num">${s.staffCount}</td><td class="text-right num">${fmtUsd(s.totalBase)}</td><td class="text-right num">${fmtUsd(s.totalEarn)}</td><td class="text-right num">${fmtUsd(s.totalDed)}</td><td class="text-right num" style="color:var(--primary);">${fmtUsd(s.totalNet)}</td></tr>
+        </tbody>`;
+
+      // Shift table
+      document.getElementById('shiftTable').innerHTML = `
+        <thead><tr><th>វេនធ្វើការ</th><th class="text-right">បុគ្គលិក</th><th class="text-right">សមាមាត្រ</th><th class="text-right">ប្រាក់សុទ្ធត្រូវបើក</th></tr></thead>
+        <tbody>
+          ${s.byShift.map(r => `<tr><td>${esc(r.shift)}</td><td class="text-right num">${r.count}</td><td class="text-right num">${r.pct}%</td><td class="text-right num" style="font-weight:600;color:var(--primary);">${fmtUsd(r.net)}</td></tr>`).join('')}
+          <tr style="font-weight:700;"><td>សរុប</td><td class="text-right num">${s.staffCount}</td><td class="text-right num">100.0%</td><td class="text-right num" style="color:var(--primary);">${fmtUsd(s.totalNet)}</td></tr>
+        </tbody>`;
+    }
+
+    function renderPayrollTable() {
+      const m = STATE.month;
+      const s = STATE.summary;
+      document.getElementById('payrollHeading').textContent = `តារាងបើកប្រាក់បៀវត្សរ៍ប្រចាំខែ ${m.khMonth} ឆ្នាំ ${m.year}`;
+      const q = (document.getElementById('payrollSearch').value || '').toLowerCase();
+      const sf = document.getElementById('payrollShiftFilter').value;
+      const rows = (m.records || []).filter(r =>
+        (!sf || r.shift === sf) && (!q || r.name.toLowerCase().includes(q) || r.empId.toLowerCase().includes(q))
+      );
+
+      document.getElementById('payrollTable').innerHTML = `
+        <thead><tr>
+          <th>អត្តលេខ</th><th>ឈ្មោះបុគ្គលិក</th><th>តួនាទី</th><th>វេន</th>
+          <th class="text-right">គោល</th><th class="text-right">ថ្ងៃ</th><th class="text-right">បន្ថែម</th>
+          <th class="text-right">ឈប់/អវត្តមាន</th><th class="text-right">កាត់អវត្តមាន</th><th class="text-right">ខ្ចី/ផ្សេងៗ</th>
+          <th class="text-right">សុទ្ធត្រូវបើក</th><th class="text-center">ស្ថានភាព</th><th class="text-right">សកម្មភាព</th>
+        </tr></thead>
+        <tbody>
+          ${rows.map(r => {
+            const earn = Number(r.otPay||0)+Number(r.roomPay||0)+Number(r.cookPay||0)+Number(r.bonus||0);
+            const paid = r.paidStatus === 'បានបើករួច';
+            const empObj = STATE.employees.find(x => x.empId === r.empId);
+            const empSt = empObj ? normStatus(empObj.status) : 'កំពុងធ្វើការ';
+            const stTag = empSt !== 'កំពុងធ្វើការ' ? ` <span class="badge ${statusBadgeClass(empSt)}" style="font-size:10px;">${statusIcon(empSt)} ${esc(empSt)}</span>` : '';
+            return `<tr>
+              <td class="num">${esc(r.empId)}</td>
+              <td><strong>${esc(r.name)}</strong>${stTag}${r.isProrated ? ' <span class="badge badge-warn">មិនពេញខែ</span>' : ''}${r.note ? `<div class="muted">${esc(r.note)}</div>` : ''}</td>
+              <td>${esc(r.role)}</td>
+              <td><span class="badge">${esc(r.shift)}</span></td>
+              <td class="text-right num">${fmtUsd(r.baseSalary)}</td>
+              <td class="text-right num">${r.workingDays}</td>
+              <td class="text-right num" style="color:var(--success);">${fmtUsd(earn)}</td>
+              <td class="text-right num">${r.leaveDays} / ${r.absenceDays}</td>
+              <td class="text-right num" style="color:var(--danger);">${fmtUsd(r.absenceDeduction)}</td>
+              <td class="text-right num">${fmtUsd(Number(r.loan||0)+Number(r.otherDeduction||0))}</td>
+              <td class="text-right num" style="font-weight:700;color:var(--primary);">${fmtUsd(r.netSalary)}</td>
+              <td class="text-center"><button class="btn-sm ${paid ? 'badge-ok' : 'badge-warn'}" onclick="togglePaid('${r.empId}')">${paid ? '✓ បានបើករួច' : '⏳ មិនទាន់បើក'}</button></td>
+              <td class="text-right" style="white-space:nowrap;">
+                <button class="btn-sm" onclick="openPayrollModal('${r.empId}')">✏ កែ/គណនា</button>
+                <button class="btn-sm" onclick="viewPayslipFor('${r.empId}')">🧾 ប័ណ្ណ</button>
+              </td>
+            </tr>`;
+          }).join('')}
+          <tr style="font-weight:700;background:rgba(212,175,55,.08);">
+            <td colspan="4">សរុបរួម (${s.staffCount} នាក់)</td>
+            <td class="text-right num">${fmtUsd(s.totalBase)}</td>
+            <td></td>
+            <td class="text-right num" style="color:var(--success);">${fmtUsd(s.totalEarn)}</td>
+            <td></td>
+            <td class="text-right num" style="color:var(--danger);">${fmtUsd(s.sumAbsDed)}</td>
+            <td class="text-right num">${fmtUsd(s.sumLoan + s.sumOtherDed)}</td>
+            <td class="text-right num" style="color:var(--primary);">${fmtUsd(s.totalNet)}</td>
+            <td colspan="2"></td>
+          </tr>
+        </tbody>`;
+    }
+
+    function openPayrollModal(empId) {
+      const r = STATE.month.records.find(x => x.empId === empId);
+      if (!r) return;
+      document.getElementById('pmTitle').textContent = `កែប្រែប្រាក់ខែ៖ ${r.name} (${r.empId})`;
+      document.getElementById('pmEmpId').value = r.empId;
+      document.getElementById('pmBase').value = r.baseSalary;
+      document.getElementById('pmDays').value = r.workingDays;
+      document.getElementById('pmPaid').value = r.paidStatus || 'មិនទាន់បើក';
+      document.getElementById('pmOtPay').value = r.otPay || 0;
+      document.getElementById('pmRoom').value = r.roomPay || 0;
+      document.getElementById('pmCook').value = r.cookPay || 0;
+      document.getElementById('pmBonus').value = r.bonus || 0;
+      document.getElementById('pmLeave').value = r.leaveDays || 0;
+      document.getElementById('pmAbs').value = r.absenceDays || 0;
+      document.getElementById('pmOtherDed').value = r.otherDeduction || 0;
+      document.getElementById('pmLoan').value = r.loan || 0;
+      document.getElementById('pmNote').value = r.note || '';
+      document.getElementById('pmIsProrated').checked = !!r.isProrated;
+      document.getElementById('pmStartDate').value = r.hireStartDate || '';
+      document.getElementById('pmWorkedDays').value = r.workedDays != null ? r.workedDays : '';
+      toggleProrateFields();
+      previewPayrollCalc();
+      document.getElementById('payrollModal').classList.remove('hidden');
+    }
+
+    function toggleProrateFields() {
+      const on = document.getElementById('pmIsProrated').checked;
+      document.getElementById('prorateFields').classList.toggle('hidden', !on);
+      if (on && document.getElementById('pmStartDate').value && document.getElementById('pmWorkedDays').value === '') {
+        autoCalcWorkedDaysFromStart();
+      }
+    }
+
+    function autoCalcWorkedDaysFromStart() {
+      const sd = document.getElementById('pmStartDate').value;
+      if (!sd || !CURRENT_MONTH) return;
+      const parts = sd.split('-').map(Number);
+      const mp = CURRENT_MONTH.split('-').map(Number);
+      if (parts.length !== 3 || mp.length !== 2) return;
+      const lastDay = new Date(mp[0], mp[1], 0).getDate();
+      if (parts[0] === mp[0] && parts[1] === mp[1]) {
+        const worked = Math.max(1, Math.min(Number(document.getElementById('pmDays').value || 28), lastDay - parts[2] + 1));
+        document.getElementById('pmWorkedDays').value = worked;
+      }
+    }
+
+    function previewPayrollCalc() {
+      const base = Number(document.getElementById('pmBase').value || 0);
+      const days = Math.max(1, Number(document.getElementById('pmDays').value || 28));
+      const daily = base / days;
+      const ot = Number(document.getElementById('pmOtPay').value || 0);
+      const rm = Number(document.getElementById('pmRoom').value || 0);
+      const ck = Number(document.getElementById('pmCook').value || 0);
+      const bn = Number(document.getElementById('pmBonus').value || 0);
+      const od = Number(document.getElementById('pmOtherDed').value || 0);
+      const ln = Number(document.getElementById('pmLoan').value || 0);
+      const isP = document.getElementById('pmIsProrated').checked;
+      let absDed = 0, expl = '';
+
+      if (isP && document.getElementById('pmWorkedDays').value !== '') {
+        const worked = Math.min(days, Math.max(0, Number(document.getElementById('pmWorkedDays').value || 0)));
+        const unworked = days - worked;
+        const proratedBase = worked * daily;
+        absDed = base - proratedBase;
+        const sd = document.getElementById('pmStartDate').value || 'ពាក់កណ្តាលខែ';
+        expl = `📌 <strong>ការពន្យល់ស្វ័យប្រវត្តិលើប័ណ្ណ៖</strong> ថ្ងៃចូលធ្វើការ ${sd} • ធ្វើការជាក់ស្តែង ${worked}/${days} ថ្ងៃ • ប្រាក់ខែ/ថ្ងៃ = ${fmtUsd(base)} ÷ ${days} = ${fmtUsd(daily)} • ប្រាក់ខែគោលតាមថ្ងៃធ្វើការ = ${worked} × ${fmtUsd(daily)} = <strong>${fmtUsd(proratedBase)}</strong> (កាត់ថ្ងៃមិនទាន់ចូល ${unworked} ថ្ងៃ = ${fmtUsd(absDed)})`;
+      } else {
+        const lv = Number(document.getElementById('pmLeave').value || 0);
+        const ab = Number(document.getElementById('pmAbs').value || 0);
+        const totOff = lv + ab;
+        absDed = totOff > 2 ? (totOff - 2) * daily : 0;
+        expl = totOff > 2
+          ? `📌 រូបមន្ត 11/2026 TEMPLATE៖ (${lv} + ${ab} − 2 ថ្ងៃឥតកាត់) × ${fmtUsd(daily)}/ថ្ងៃ = កាត់ ${fmtUsd(absDed)}`
+          : `📌 រូបមន្ត 11/2026 TEMPLATE៖ ឈប់សរុប ${totOff} ថ្ងៃ (≤ 2 ថ្ងៃឥតកាត់/ខែ) → កាត់អវត្តមាន $0.00`;
+      }
+      const net = base + ot + rm + ck + bn - absDed - od - ln;
+      document.getElementById('pmExplanationPreview').innerHTML = expl;
+      document.getElementById('pmNetPreview').textContent = fmtUsd(net);
+    }
+
+    async function savePayrollModal() {
+      const empId = document.getElementById('pmEmpId').value;
+      const orig = STATE.month.records.find(x => x.empId === empId);
+      const isP = document.getElementById('pmIsProrated').checked;
+      const rec = {
+        ...orig,
+        baseSalary: Number(document.getElementById('pmBase').value || 0),
+        workingDays: Number(document.getElementById('pmDays').value || 28),
+        paidStatus: document.getElementById('pmPaid').value,
+        otPay: Number(document.getElementById('pmOtPay').value || 0),
+        roomPay: Number(document.getElementById('pmRoom').value || 0),
+        cookPay: Number(document.getElementById('pmCook').value || 0),
+        bonus: Number(document.getElementById('pmBonus').value || 0),
+        leaveDays: Number(document.getElementById('pmLeave').value || 0),
+        absenceDays: Number(document.getElementById('pmAbs').value || 0),
+        otherDeduction: Number(document.getElementById('pmOtherDed').value || 0),
+        loan: Number(document.getElementById('pmLoan').value || 0),
+        note: document.getElementById('pmNote').value,
+        isProrated: isP,
+        hireStartDate: isP ? document.getElementById('pmStartDate').value : '',
+        workedDays: isP && document.getElementById('pmWorkedDays').value !== '' ? Number(document.getElementById('pmWorkedDays').value) : null
+      };
+      const res = await fetch('/api/payroll/save', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ monthKey: CURRENT_MONTH, record: rec }) });
+      const data = await res.json();
+      if (!data.ok) return toast('កំហុស៖ ' + data.error);
+      closeModal('payrollModal');
+      toast('✓ បានរក្សាទុក និងគណនាប្រាក់ខែឡើងវិញរួចរាល់!');
+      await loadState(CURRENT_MONTH);
+    }
+
+    async function removePayrollRow() {
+      const empId = document.getElementById('pmEmpId').value;
+      if (!empId) return;
+      const res = await fetch('/api/payroll/delete-row', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ monthKey: CURRENT_MONTH, empId }) });
+      const data = await res.json();
+      if (!data.ok) return toast('កំហុស៖ ' + data.error);
+      closeModal('payrollModal');
+      toast('🗑 បានដកបុគ្គលិកចេញពីតារាងខែនេះរួចរាល់!');
+      await loadState(CURRENT_MONTH);
+    }
+
+    async function togglePaid(empId) {
+      const res = await fetch('/api/payroll/toggle-paid', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ monthKey: CURRENT_MONTH, empId }) });
+      const data = await res.json();
+      if (data.telegramSent && data.telegramSent.length) {
+        const okCnt = data.telegramSent.filter(x => x.ok).length;
+        if (okCnt > 0) toast('✓ បានបើករួច + ផ្ញើប័ណ្ណ Telegram ស្វ័យប្រវត្តិជោគជ័យ!');
+      }
+      await loadState(CURRENT_MONTH);
+    }
+
+    async function markAllPaid() {
+      const res = await fetch('/api/payroll/toggle-paid', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ monthKey: CURRENT_MONTH, markAll: true, status: 'បានបើករួច' }) });
+      const data = await res.json();
+      const tgCnt = (data.telegramSent || []).filter(x => x.ok).length;
+      toast(tgCnt > 0 ? `✓ បើករួចទាំងអស់ + ផ្ញើ Telegram ជូន ${tgCnt} នាក់!` : '✓ បានកំណត់ស្ថានភាពបើករួចទាំងអស់!');
+      await loadState(CURRENT_MONTH);
+    }
+
+    async function sendPayslipTelegram() {
+      const empId = document.getElementById('payslipEmpSelect').value;
+      const res = await fetch('/api/telegram/send-payslip', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ monthKey: CURRENT_MONTH, empId }) });
+      const data = await res.json();
+      if (!data.ok) return toast('⚠ ' + data.error);
+      toast(`✈ បានផ្ញើប័ណ្ណប្រាក់ខែតាម Telegram ជូន ${data.name} រួចរាល់!`);
+    }
+
+    async function syncTelegramChats() {
+      const res = await fetch('/api/telegram/sync-chats', { method:'POST' });
+      const data = await res.json();
+      if (!data.ok) return toast('⚠ ' + data.error);
+      toast(`✓ ភ្ជាប់ Telegram Chat ID បាន ${data.matched} នាក់ (រកឃើញសរុប ${data.discovered})`);
+      await loadState(CURRENT_MONTH);
+    }
+
+    function viewPayslipFor(empId) {
+      showTab('payslip');
+      document.getElementById('payslipEmpSelect').value = empId;
+      renderPayslip();
+    }
+
+    function renderPayslipSelector() {
+      const sel = document.getElementById('payslipEmpSelect');
+      const cur = sel.value;
+      sel.innerHTML = STATE.month.records.map(r => `<option value="${r.empId}">${r.empId} — ${esc(r.name)} (${fmtUsd(r.netSalary)})</option>`).join('');
+      if (cur && STATE.month.records.some(r => r.empId === cur)) sel.value = cur;
+      renderPayslip();
+    }
+
+    function renderPayslip() {
+      const empId = document.getElementById('payslipEmpSelect').value;
+      const r = STATE.month.records.find(x => x.empId === empId) || STATE.month.records[0];
+      if (!r) return;
+      const c = STATE.config;
+      const m = STATE.month;
+      const totEarn = Number(r.baseSalary||0)+Number(r.otPay||0)+Number(r.roomPay||0)+Number(r.cookPay||0)+Number(r.bonus||0);
+      const totDed  = Number(r.absenceDeduction||0)+Number(r.otherDeduction||0)+Number(r.loan||0);
+      document.getElementById('payslipPaper').innerHTML = `
+        <div style="background:#3c5e8f;color:#fff;padding:12px 16px;border-radius:8px;text-align:center;">
+          ${c.logoUrl ? `<img src="${c.logoUrl}" alt="Logo" style="height:46px;max-width:140px;object-fit:contain;margin-bottom:4px;border-radius:6px;background:#fff;padding:2px;"/>` : ''}
+          <div style="font-size:18px;font-weight:700;">${esc(c.businessName)}</div>
+          <div style="font-size:11.5px;opacity:.9;">ទូរស័ព្ទ / Telegram៖ ${esc(c.phone)} | អ៊ីមែល៖ ${esc(c.email)}</div>
+          <div style="font-size:11px;opacity:.85;">អាសយដ្ឋាន៖ ${esc(c.address)}</div>
+        </div>
+        <div style="background:#d5e3ff;color:#1e3a8a;text-align:center;font-weight:700;padding:8px;border-radius:6px;margin:12px 0;">
+          ប័ណ្ណបើកប្រាក់បៀវត្សប្រចាំខែ ${m.khMonth} ឆ្នាំ ${m.year} (PAYSLIP)
+        </div>
+        <table style="margin-bottom:12px;">
+          <tr><td><strong>ឈ្មោះបុគ្គលិក៖</strong> ${esc(r.name)}</td><td><strong>អត្តលេខ៖</strong> ${esc(r.empId)}</td></tr>
+          <tr><td><strong>តួនាទី៖</strong> ${esc(r.role)}</td><td><strong>វេនធ្វើការ៖</strong> ${esc(r.shift)} (${r.workingDays} ថ្ងៃ/ខែ · ${fmtUsd(r.dailyRate)}/ថ្ងៃ)</td></tr>
+        </table>
+        <div class="grid-2">
+          <table>
+            <thead><tr><th colspan="2" style="background:#3c5e8f;color:#fff;">ចំណូល (Earnings)</th></tr></thead>
+            <tbody>
+              <tr><td>ប្រាក់ខែគោល</td><td class="text-right num">${fmtUsd(r.baseSalary)}</td></tr>
+              <tr><td>ប្រាក់ថែមម៉ោង</td><td class="text-right num">${fmtUsd(r.otPay)}</td></tr>
+              <tr><td>ប្រាក់រៀបបន្ទប់</td><td class="text-right num">${fmtUsd(r.roomPay)}</td></tr>
+              <tr><td>តារាងធ្វើម្ហូប</td><td class="text-right num">${fmtUsd(r.cookPay)}</td></tr>
+              <tr><td>ប្រាក់លើកទឹកចិត្ត</td><td class="text-right num">${fmtUsd(r.bonus)}</td></tr>
+              <tr style="font-weight:700;background:#ececf4;"><td>សរុបចំណូល</td><td class="text-right num">${fmtUsd(totEarn)}</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <thead><tr><th colspan="2" style="background:#543f5c;color:#fff;">ការកាត់កង (Deductions)</th></tr></thead>
+            <tbody>
+              <tr><td>ប្រាក់កាត់អវត្តមាន</td><td class="text-right num">${fmtUsd(r.absenceDeduction)}</td></tr>
+              <tr><td>កាត់ផ្សេងៗ</td><td class="text-right num">${fmtUsd(r.otherDeduction)}</td></tr>
+              <tr><td>ខ្ចីប្រាក់ (Advance)</td><td class="text-right num">${fmtUsd(r.loan)}</td></tr>
+              <tr><td>ឈប់សម្រាក / អវត្តមាន</td><td class="text-right num">${Number(r.leaveDays||0)+Number(r.absenceDays||0)} ថ្ងៃ</td></tr>
+              <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+              <tr style="font-weight:700;background:#ececf4;"><td>សរុបការកាត់កង</td><td class="text-right num">${fmtUsd(totDed)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="background:#d5e3ff;color:#0f172a;padding:12px 16px;border-radius:8px;margin:14px 0;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;">
+          <span>ប្រាក់បៀវត្សសុទ្ធត្រូវទទួល (NET SALARY)</span>
+          <span class="num">${fmtUsd(r.netSalary)}</span>
+        </div>
+        <!-- AUTOMATIC HR CALCULATION EXPLANATION FOR STAFF CLARITY -->
+        <div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #3c5e8f;padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:12px;color:#334155;">
+          <div style="font-weight:700;color:#1e3a8a;margin-bottom:3px;">ការពន្យល់ពីរបៀបគណនាប្រាក់ខែ (HR Calculation Explanation)</div>
+          <div>${esc(r.prorateExplanation || '')}</div>
+          ${r.note ? `<div style="margin-top:4px;"><strong>កត់សម្គាល់៖</strong> ${esc(r.note)}</div>` : ''}
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:16px;text-align:center;">
+          <div style="width:44%;">
+            <div>ហត្ថលេខាប្រធានគ្រប់គ្រង</div>
+            <div style="height:60px;display:flex;align-items:center;justify-content:center;">
+              ${c.managerSignatureUrl ? `<img src="${c.managerSignatureUrl}" alt="Signature" style="max-height:56px;max-width:170px;object-fit:contain;" />` : ''}
+            </div>
+            <div>(${esc(c.managerName || 'វឿន ស៊ាកហ៊ុយ')})</div>
+          </div>
+          <div style="width:44%;">
+            <div>រាជធានីភ្នំពេញ ថ្ងៃទី...... ខែ...... ឆ្នាំ ${m.year}</div>
+            <div>ហត្ថលេខាអ្នកទទួលប្រាក់</div>
+            <div style="height:44px;"></div>
+            <div>(${esc(r.name)})</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOrg() {
+      const sf = document.getElementById('orgStatusFilter').value;
+      const emps = STATE.employees.filter(e => {
+        const st = normStatus(e.status);
+        if (sf === '__WORKING__') return isWorkingStatus(st);
+        return !sf || st === sf;
+      });
+      const gm  = emps.filter(e => e.role === 'ប្រធានគ្រប់គ្រងទូទៅ');
+      const dgm = emps.filter(e => e.role === 'អនុប្រធានគ្រប់គ្រងទូទៅ');
+      const cash = emps.filter(e => e.role === 'ផ្នែកគិតលុយ');
+      const hk   = emps.filter(e => e.role === 'ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ');
+      const ext  = emps.filter(e => e.role === 'បំរើសេវាកម្មខាងក្រៅ');
+
+      const cardHtml = (e, accent = '#ff6d5a', tierBadge = '') => {
+        const st = normStatus(e.status);
+        return `
+        <div class="n8n-node" style="position:relative;width:235px;cursor:pointer;border-color:${accent}66;animation:fadeSlideUp .3s ease both;" onclick="openIdCard('${e.empId}')">
+          <div class="row" style="gap:10px;flex-wrap:nowrap;">
+            ${e.photo ? `<img class="avatar" src="${e.photo}" alt="${esc(e.name)}" style="border-color:${accent};" />` : `<div class="avatar" style="border-color:${accent};color:${accent};background:${accent}22;">${esc(initials(e.name))}</div>`}
+            <div style="min-width:0;flex:1;">
+              ${tierBadge ? `<span class="n8n-tag" style="color:${accent};border:1px solid ${accent}44;">${tierBadge}</span>` : ''}
+              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">${esc(e.name)}</div>
+              <div class="muted" style="font-size:11px;">${esc(e.empId)} · វេន${esc(e.shift)}</div>
+              <div style="margin-top:3px;"><span class="badge ${statusBadgeClass(st)}" style="font-size:10px;">${statusIcon(st)} ${esc(st)}</span></div>
+            </div>
+          </div>
+        </div>`;
+      };
+
+      const branchSvg = (h = 46) => `
+        <svg viewBox="0 0 900 ${h}" style="width:100%;height:${h}px;display:block;overflow:visible;">
+          <path d="M 450 0 C 450 ${h*0.55}, 150 ${h*0.45}, 150 ${h}" class="n8n-wire running" style="stroke:#38bdf8;"/>
+          <circle r="4" fill="#38bdf8"><animateMotion dur="2.1s" repeatCount="indefinite" path="M 450 0 C 450 ${h*0.55}, 150 ${h*0.45}, 150 ${h}"/></circle>
+          <path d="M 450 0 L 450 ${h}" class="n8n-wire running" style="stroke:#22c55e;"/>
+          <circle r="4" fill="#22c55e"><animateMotion dur="1.7s" repeatCount="indefinite" path="M 450 0 L 450 ${h}"/></circle>
+          <path d="M 450 0 C 450 ${h*0.55}, 750 ${h*0.45}, 750 ${h}" class="n8n-wire running" style="stroke:#f59e0b;"/>
+          <circle r="4" fill="#f59e0b"><animateMotion dur="2.1s" repeatCount="indefinite" path="M 450 0 C 450 ${h*0.55}, 750 ${h*0.45}, 750 ${h}"/></circle>
+        </svg>`;
+      const downSvg = `
+        <svg viewBox="0 0 120 34" style="width:120px;height:34px;display:block;margin:0 auto;">
+          <path d="M 60 0 L 60 34" class="n8n-wire running" style="stroke:#ff6d5a;"/>
+          <circle r="4" fill="#ff6d5a"><animateMotion dur="1.4s" repeatCount="indefinite" path="M 60 0 L 60 34"/></circle>
+        </svg>`;
+
+      document.getElementById('orgChartWrap').innerHTML = `
+        <div class="n8n-canvas" style="padding:18px;min-height:auto;">
+          <div class="text-center" style="margin-bottom:8px;"><span class="badge" style="border-color:var(--primary);color:var(--primary);">⚡ លំហូររចនាសម្ព័ន្ធគ្រប់គ្រងពីលើដល់ក្រោម (n8n Org Flow)</span></div>
+          <div class="org-tier">${gm.map(e => cardHtml(e, '#ff6d5a', 'ថ្នាក់ទី ១ · ប្រធានគ្រប់គ្រង')).join('') || '<span class="muted">-</span>'}</div>
+          ${downSvg}
+          <div class="org-tier">${dgm.map(e => cardHtml(e, '#d4af37', 'ថ្នាក់ទី ២ · អនុប្រធាន')).join('') || '<span class="muted">-</span>'}</div>
+          ${branchSvg(48)}
+          <div class="grid-3">
+            <div class="subcard" style="border-color:rgba(56,189,248,.45);background:rgba(15,23,42,.82);">
+              <div style="font-weight:700;color:#38bdf8;margin-bottom:10px;text-align:center;">💼 ផ្នែកគិតលុយ (${cash.length} នាក់)</div>
+              <div style="display:grid;gap:10px;justify-items:center;">${cash.map(e => cardHtml(e, '#38bdf8', 'គិតលុយ')).join('') || '<span class="muted">គ្មាន</span>'}</div>
+            </div>
+            <div class="subcard" style="border-color:rgba(34,197,94,.45);background:rgba(15,23,42,.82);">
+              <div style="font-weight:700;color:#22c55e;margin-bottom:10px;text-align:center;">🧹 ផ្នែករៀបចំបន្ទប់ និងសម្អាត (${hk.length} នាក់)</div>
+              <div style="display:grid;gap:10px;justify-items:center;">${hk.map(e => cardHtml(e, '#22c55e', 'រៀបចំបន្ទប់')).join('') || '<span class="muted">គ្មាន</span>'}</div>
+            </div>
+            <div class="subcard" style="border-color:rgba(245,158,11,.45);background:rgba(15,23,42,.82);">
+              <div style="font-weight:700;color:#f59e0b;margin-bottom:10px;text-align:center;">🛎 បំរើសេវាកម្មខាងក្រៅ (${ext.length} នាក់)</div>
+              <div style="display:grid;gap:10px;justify-items:center;">${ext.map(e => cardHtml(e, '#f59e0b', 'សេវាកម្មខាងក្រៅ')).join('') || '<span class="muted">គ្មាន</span>'}</div>
+            </div>
+          </div>
+        </div>`;
+
+      document.getElementById('empDirTable').innerHTML = `
+        <thead><tr><th>អត្តលេខ</th><th>បុគ្គលិក</th><th>តួនាទី</th><th>វេន</th><th>Telegram & ទូរស័ព្ទស្កែន</th><th class="text-right">ប្រាក់ខែគោល</th><th>ស្ថានភាព</th><th class="text-right">សកម្មភាព</th></tr></thead>
+        <tbody>
+          ${emps.map(e => `<tr>
+            <td class="num">${esc(e.empId)}</td>
+            <td><div class="row" style="gap:8px;flex-wrap:nowrap;">${e.photo ? `<img class="avatar" style="width:30px;height:30px;" src="${e.photo}"/>` : `<div class="avatar" style="width:30px;height:30px;font-size:11px;">${esc(initials(e.name))}</div>`}<strong>${esc(e.name)}</strong></div></td>
+            <td>${esc(e.role)}</td><td>${esc(e.shift)}</td>
+            <td>
+              ${e.telegramUsername ? `<span class="badge badge-info">@${esc(String(e.telegramUsername).replace(/^@/,''))}</span>` : ''}
+              ${e.boundDeviceId ? `<div style="margin-top:3px;"><span class="badge badge-ok" style="font-size:10.5px;">📱 ${esc(e.boundDeviceLabel || e.boundDeviceId)}</span> <button class="btn-sm" style="padding:1px 6px;font-size:10px;" onclick="resetEmpDevice('${e.empId}')">ដោះភ្ជាប់</button></div>` : '<span class="muted">មិនទាន់ភ្ជាប់ទូរស័ព្ទ</span>'}
+            </td>
+            <td class="text-right num">${fmtUsd(e.baseSalary)}</td>
+            <td>
+              <select class="badge ${statusBadgeClass(e.status)}" style="padding:4px 8px;font-weight:600;cursor:pointer;" onchange="quickChangeEmpStatus('${e.empId}', this.value)">
+                ${EMP_STATUSES.map(st => `<option value="${st}" ${normStatus(e.status)===st?'selected':''} style="background:#1e2330;color:#f8fafc;">${statusIcon(st)} ${st}</option>`).join('')}
+              </select>
+            </td>
+            <td class="text-right" style="white-space:nowrap;">
+              <button class="btn-sm btn-primary" onclick="triggerQuickPhoto('${e.empId}')">📷 ដាក់រូប</button>
+              <button class="btn-sm" onclick="openIdCard('${e.empId}')">🪪 កាត</button>
+              <button class="btn-sm" onclick="openEmpModal('${e.empId}')">✏ កែ</button>
+            </td>
+          </tr>`).join('')}
+        </tbody>`;
+    }
+
+    function openIdCard(empId) {
+      const e = STATE.employees.find(x => x.empId === empId);
+      if (!e) return;
+      const c = STATE.config;
+      document.getElementById('idCardBody').innerHTML = `
+        <div class="idcard-frame">
+          <div style="background:linear-gradient(90deg,#d4af37,#f5d76e);color:#0b1120;padding:12px 16px;text-align:center;">
+            ${c.logoUrl ? `<img src="${c.logoUrl}" alt="Logo" style="height:36px;max-width:110px;object-fit:contain;margin-bottom:4px;border-radius:6px;background:#fff;padding:2px;"/>` : ''}
+            <div style="font-weight:700;font-size:15px;">${esc(c.businessName)}</div>
+            <div style="font-size:10.5px;letter-spacing:1.2px;font-weight:600;">EMPLOYEE IDENTIFICATION CARD</div>
+          </div>
+          <div style="padding:18px 16px;text-align:center;">
+            ${e.photo ? `<img class="avatar avatar-lg" src="${e.photo}" style="margin:0 auto 10px;display:block;"/>` : `<div class="avatar avatar-lg" style="margin:0 auto 10px;">${esc(initials(e.name))}</div>`}
+            <div style="font-size:18px;font-weight:700;">${esc(e.name)}</div>
+            <div style="color:#f5d76e;font-size:12.5px;margin-top:2px;">${esc(e.role)}</div>
+            <div style="display:flex;justify-content:center;gap:8px;margin:10px 0;">
+              <span class="badge" style="background:rgba(255,255,255,.1);color:#fff;">ID: ${esc(e.empId)}</span>
+              <span class="badge" style="background:rgba(255,255,255,.1);color:#fff;">វេន៖ ${esc(e.shift)}</span>
+            </div>
+            <div style="display:inline-block;background:#fff;padding:8px;border-radius:10px;margin:6px 0;">
+              ${makeQrSvg('NISAI-EMP|' + e.empId + '|' + e.name, 104)}
+            </div>
+            <div style="font-size:11px;color:#cbd5e1;margin-top:6px;">ថ្ងៃចូលធ្វើការ៖ ${esc(e.startDate || '-')} ${e.phone ? '· ' + esc(e.phone) : ''}</div>
+          </div>
+          <div style="background:rgba(0,0,0,.35);padding:8px 12px;text-align:center;font-size:10.5px;color:#cbd5e1;">
+            📞 ${esc(c.phone)} &middot; ផ្លូវ ៥០ម៉ែត្រ ចោមចៅទី២ ភ្នំពេញ
+          </div>
+        </div>`;
+      document.getElementById('idCardEditBtn').onclick = () => { closeModal('idCardModal'); openEmpModal(empId); };
+      document.getElementById('idCardModal').classList.remove('hidden');
+    }
+
+    function openEmpModal(empId) {
+      const e = empId ? STATE.employees.find(x => x.empId === empId) : null;
+      document.getElementById('emTitle').textContent = e ? `កែព័ត៌មាន៖ ${e.name}` : '+ បន្ថែមបុគ្គលិកថ្មី';
+      document.getElementById('emId').value = e ? e.empId : '';
+      document.getElementById('emName').value = e ? e.name : '';
+      document.getElementById('emGender').value = e ? e.gender : 'ប្រុស';
+      document.getElementById('emRole').value = e ? e.role : 'ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ';
+      document.getElementById('emShift').value = e ? e.shift : 'ថ្ងៃ';
+      document.getElementById('emWorkStart').value = (e && e.workStartTime) ? e.workStartTime : (e && e.shift === 'យប់' ? '19:00' : '07:00');
+      document.getElementById('emWorkEnd').value = (e && e.workEndTime) ? e.workEndTime : (e && e.shift === 'យប់' ? '07:00' : '19:00');
+      document.getElementById('emBase').value = e ? e.baseSalary : 220;
+      document.getElementById('emStart').value = e ? (e.startDate || '') : new Date().toISOString().slice(0,10);
+      document.getElementById('emPhone').value = e ? (e.phone || '') : '';
+      document.getElementById('emStatus').value = e ? normStatus(e.status) : 'កំពុងធ្វើការ';
+      document.getElementById('emTgUser').value = e ? (e.telegramUsername || '') : '';
+      document.getElementById('emTgChatId').value = e ? (e.telegramChatId || '') : '';
+      document.getElementById('emPhotoFile').value = '';
+      const prev = document.getElementById('emPhotoPreview');
+      if (e && e.photo) { prev.src = e.photo; prev.classList.remove('hidden'); } else { prev.classList.add('hidden'); }
+      const pBox = document.getElementById('emPairBox');
+      if (e && e.empId) {
+        const base = (STATE && STATE.mobileCheckinUrl) ? STATE.mobileCheckinUrl : (location.origin + '/checkin');
+        document.getElementById('emPairQr').innerHTML = makeQrSvg(base + '?pair=' + encodeURIComponent(e.empId), 140);
+        pBox.classList.remove('hidden');
+      } else { pBox.classList.add('hidden'); }
+      document.getElementById('empModal').classList.remove('hidden');
+    }
+
+    function resizeImageToDataUrl(file, maxSize = 480) {
+      return new Promise((resolve) => {
+        const rd = new FileReader();
+        rd.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const cv = document.createElement('canvas');
+            cv.width = Math.round(img.width * scale);
+            cv.height = Math.round(img.height * scale);
+            cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+            resolve(cv.toDataURL('image/jpeg', 0.85));
+          };
+          img.src = rd.result;
+        };
+        rd.readAsDataURL(file);
+      });
+    }
+
+    async function previewEmpPhoto(input) {
+      if (!input.files || !input.files[0]) return;
+      const b64 = await resizeImageToDataUrl(input.files[0], 480);
+      const prev = document.getElementById('emPhotoPreview');
+      prev.src = b64; prev.classList.remove('hidden');
+    }
+
+    let QUICK_PHOTO_EMP_ID = '';
+    function triggerQuickPhoto(empId) {
+      QUICK_PHOTO_EMP_ID = empId;
+      const inp = document.getElementById('quickPhotoInput');
+      inp.value = '';
+      inp.click();
+    }
+
+    async function handleQuickPhoto(input) {
+      if (!input.files || !input.files[0] || !QUICK_PHOTO_EMP_ID) return;
+      const emp = STATE.employees.find(x => x.empId === QUICK_PHOTO_EMP_ID);
+      if (!emp) return;
+      toast('📷 កំពុងផ្ទុករូបភាព...');
+      const photoBase64 = await resizeImageToDataUrl(input.files[0], 480);
+      const resp = await fetch('/api/employees/save', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ employee: emp, photoBase64 }) });
+      const data = await resp.json();
+      if (!data.ok) return toast('កំហុស៖ ' + data.error);
+      toast(`✓ បានដាក់រូបភាពជូន ${emp.name} រួចរាល់!`);
+      await loadState(CURRENT_MONTH);
+    }
+
+    function autoFillShiftTimes() {
+      const sh = document.getElementById('emShift').value;
+      if (sh === 'យប់') { document.getElementById('emWorkStart').value = '19:00'; document.getElementById('emWorkEnd').value = '07:00'; }
+      else { document.getElementById('emWorkStart').value = '07:00'; document.getElementById('emWorkEnd').value = '19:00'; }
+    }
+
+    async function saveEmployeeModal() {
+      const name = document.getElementById('emName').value.trim();
+      if (!name) return toast('សូមបញ្ចូលឈ្មោះបុគ្គលិក');
+      const emp = {
+        empId: document.getElementById('emId').value,
+        name, gender: document.getElementById('emGender').value,
+        role: document.getElementById('emRole').value,
+        shift: document.getElementById('emShift').value,
+        workStartTime: document.getElementById('emWorkStart').value,
+        workEndTime: document.getElementById('emWorkEnd').value,
+        baseSalary: Number(document.getElementById('emBase').value || 220),
+        startDate: document.getElementById('emStart').value,
+        phone: document.getElementById('emPhone').value.trim(),
+        status: document.getElementById('emStatus').value,
+        telegramUsername: document.getElementById('emTgUser').value.trim(),
+        telegramChatId: document.getElementById('emTgChatId').value.trim(),
+        photo: ''
+      };
+      let photoBase64 = '';
+      const f = document.getElementById('emPhotoFile').files[0];
+      if (f) {
+        photoBase64 = await resizeImageToDataUrl(f, 480);
+      }
+      const resp = await fetch('/api/employees/save', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ employee: emp, photoBase64 }) });
+      const data = await resp.json();
+      if (!data.ok) return toast('កំហុស៖ ' + data.error);
+      closeModal('empModal');
+      toast('✓ បានរក្សាទុកព័ត៌មានបុគ្គលិករួចរាល់!');
+      await loadState(CURRENT_MONTH);
+    }
+
+    // ATTENDANCE (Reception 1-Tap Kiosk + Old-Phone Mobile Page + Dynamic 30s QR)
+    let KIOSK_EMP_ID = '';
+    function selectKioskEmp(empId) {
+      KIOSK_EMP_ID = empId;
+      document.getElementById('attEmpSelect').value = empId;
+      document.querySelectorAll('.kiosk-tile').forEach(el => el.classList.toggle('active', el.dataset.emp === empId));
+    }
+    function renderAttendance() {
+      const activeEmps = STATE.employees.filter(e => isWorkingStatus(e.status));
+      if (!KIOSK_EMP_ID && activeEmps.length) KIOSK_EMP_ID = activeEmps[0].empId;
+      const sel = document.getElementById('attEmpSelect');
+      sel.innerHTML = activeEmps.map(e => `<option value="${e.empId}" ${e.empId===KIOSK_EMP_ID?'selected':''}>${e.empId} — ${esc(e.name)}</option>`).join('');
+      document.getElementById('kioskEmpGrid').innerHTML = activeEmps.map(e => `
+        <div class="kiosk-tile ${e.empId===KIOSK_EMP_ID?'active':''}" data-emp="${e.empId}" onclick="selectKioskEmp('${e.empId}')">
+          ${e.photo ? `<img class="avatar" src="${e.photo}" style="margin:0 auto 5px;display:block;"/>` : `<div class="avatar" style="margin:0 auto 5px;">${esc(initials(e.name))}</div>`}
+          <div style="font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(e.name)}</div>
+          <div class="muted" style="font-size:10.5px;">${esc(e.shift)} · ${esc(e.empId)}</div>
+        </div>`).join('');
+      const mLink = document.getElementById('mobileCheckinLink');
+      if (mLink && STATE.mobileCheckinUrl) { mLink.href = STATE.mobileCheckinUrl; mLink.textContent = STATE.mobileCheckinUrl; }
+      const g = STATE.config.geofence || {};
+      document.getElementById('geoTargetLabel').textContent = `${g.label || ''} (រង្វង់ ${g.radiusMeters || 150}m)`;
+      renderQrDisplay(STATE.qr);
+
+      const logs = STATE.attendanceLogs || [];
+      document.getElementById('attLogTable').innerHTML = logs.length ? `
+        <thead><tr><th>ថ្ងៃ/ម៉ោង</th><th>បុគ្គលិក</th><th>វេន</th><th>សកម្មភាព</th><th>Selfie</th><th>ឧបករណ៍ស្កែន (Phone ID)</th><th>ស្ថានភាពម៉ោង</th></tr></thead>
+        <tbody>${logs.map(l => `<tr>
+          <td class="num">${esc(l.timestamp)}</td>
+          <td><strong>${esc(l.name)}</strong> <span class="muted">(${esc(l.empId)})</span></td>
+          <td>${esc(l.shift)}</td>
+          <td><span class="badge ${l.action.includes('Check-In')?'badge-ok':'badge-info'}">${esc(l.action)}</span></td>
+          <td>${l.selfieUrl ? `<img src="${l.selfieUrl}" style="width:42px;height:32px;border-radius:6px;object-fit:cover;border:1px solid var(--border);"/>` : '<span class="muted">-</span>'}</td>
+          <td><span class="badge badge-info">${esc(l.deviceStatus || l.geoStatus)}</span></td>
+          <td>${l.statusColor==='red' ? `<span class="badge" style="background:rgba(239,68,68,.25);color:#fca5a5;border-color:#ef4444;font-weight:700;">${esc(l.statusLabel || ('🔴 ព្រមាន · យឺត '+l.lateMinutes+' នាទី'))}</span>` : (l.statusColor==='orange' ? `<span class="badge" style="background:rgba(249,115,22,.24);color:#fed7aa;border-color:#f97316;font-weight:700;">${esc(l.statusLabel || ('🟠 យឺត '+l.lateMinutes+' នាទី'))}</span>` : `<span class="badge" style="background:rgba(14,165,233,.22);color:#7dd3fc;border-color:#0ea5e9;font-weight:700;">${esc(l.statusLabel || '🔵 ទាន់ម៉ោង / មកមុន')}</span>`)}</td>
+        </tr>`).join('')}</tbody>` : '<tbody><tr><td class="muted text-center" style="padding:18px;">មិនទាន់មានកំណត់ត្រាស្កែនវត្តមាននៅឡើយទេ — សូមសាកល្បងចុច «ចូលធ្វើការ (Check-In)» ខាងលើ!</td></tr></tbody>';
+    }
+
+    async function resetEmpDevice(empId) {
+      await fetch('/api/employees/reset-device', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ empId }) });
+      toast('🔓 បានដោះភ្ជាប់ទូរស័ព្ទចាស់រួចរាល់ (អាចស្កែនភ្ជាប់ទូរស័ព្ទថ្មីបាន)');
+      await loadState(CURRENT_MONTH);
+    }
+
+    function renderQrDisplay(qr) {
+      const base = (STATE && STATE.mobileCheckinUrl) ? STATE.mobileCheckinUrl : (location.origin + '/checkin');
+      // Fixed Printable Wall QR URL (never expires on printed paper; secured by local Wi-Fi + 1-to-1 Phone Device Binding + Selfie!)
+      const fixedUrl = base + '?site=NISAI-WALL';
+      document.getElementById('qrCanvasBox').innerHTML = makeQrSvg(fixedUrl, 190);
+      const pu = document.getElementById('qrPosterUrl');
+      if (pu) pu.textContent = base;
+      const pl = document.getElementById('qrPosterLogo');
+      if (pl) pl.innerHTML = (STATE && STATE.config && STATE.config.logoUrl) ? `<img src="${STATE.config.logoUrl}" style="height:42px;max-width:120px;object-fit:contain;"/>` : '';
+    }
+
+    async function refreshQrToken() {
+      try {
+        const r = await (await fetch('/api/qr-token')).json();
+        if (r.ok) { STATE.qr = r.qr; renderQrDisplay(r.qr); }
+      } catch {}
+    }
+
+    async function startCamera() {
+      try {
+        if (CAM_STREAM) CAM_STREAM.getTracks().forEach(t => t.stop());
+        CAM_STREAM = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+        document.getElementById('attVideo').srcObject = CAM_STREAM;
+        toast('📷 កាមេរ៉ា Selfie បើករួចរាល់!');
+      } catch { toast('មិនអាចបើកកាមេរ៉ាបានទេ (អាចស្កែនតាម Kiosk បានធម្មតា)'); }
+    }
+
+    function captureSelfie() {
+      const v = document.getElementById('attVideo');
+      if (!v.srcObject) return toast('សូមចុច «បើកកាមេរ៉ា» ជាមុនសិន!');
+      const cv = document.getElementById('attCanvas');
+      cv.getContext('2d').drawImage(v, 0, 0, cv.width, cv.height);
+      CAPTURED_SELFIE = cv.toDataURL('image/jpeg', 0.78);
+      const img = document.getElementById('attSelfiePreview');
+      img.src = CAPTURED_SELFIE;
+      img.classList.remove('hidden');
+      toast('📸 ថតរូប Selfie រួចរាល់!');
+    }
+
+    function detectGps() {
+      if (!navigator.geolocation) return toast('Browser នេះមិនគាំទ្រ GPS ទេ');
+      document.getElementById('attGpsStatus').textContent = 'កំពុងស្វែងរកទីតាំង GPS...';
+      navigator.geolocation.getCurrentPosition(pos => {
+        CAPTURED_GPS = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        document.getElementById('attGpsStatus').textContent = `✓ រកឃើញ GPS៖ ${CAPTURED_GPS.lat.toFixed(5)}, ${CAPTURED_GPS.lng.toFixed(5)}`;
+      }, () => {
+        document.getElementById('attGpsStatus').textContent = '⚠ មិនអាចទទួល GPS បានទេ (ប្រើ Kiosk Mode បាន)';
+      });
+    }
+
+    async function submitAttendance(action) {
+      const empId = document.getElementById('attEmpSelect').value;
+      const mode  = document.getElementById('attModeSelect').value;
+      const body = {
+        empId, action, mode,
+        qrToken: STATE.qr ? STATE.qr.token : '',
+        selfieBase64: CAPTURED_SELFIE,
+        lat: CAPTURED_GPS ? CAPTURED_GPS.lat : null,
+        lng: CAPTURED_GPS ? CAPTURED_GPS.lng : null
+      };
+      const res = await fetch('/api/attendance/checkin', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
+      const data = await res.json();
+      if (!data.ok) return toast('⚠ ' + data.error);
+      toast(`✓ កត់ត្រា ${data.entry.action} សម្រាប់ ${data.entry.name} រួចរាល់ (មិនកាត់ប្រាក់ខែ)`);
+      CAPTURED_SELFIE = '';
+      document.getElementById('attSelfiePreview').classList.add('hidden');
+      await loadState(CURRENT_MONTH);
+    }
+
+    // POS SYNC & SETTINGS
+    async function checkPosStatus() {
+      const badge = document.getElementById('posBadge');
+      const det = document.getElementById('posDetailStatus');
+      try {
+        const r = await (await fetch('/api/pos/status')).json();
+        if (r.connected) {
+          badge.className = 'badge badge-ok';
+          badge.textContent = 'POS: បានភ្ជាប់ ✓';
+          det.innerHTML = `<strong style="color:var(--success);">✓ ភ្ជាប់ជាមួយ POS (${esc(r.posUrl)}) ជោគជ័យ!</strong><div class="muted">${esc(r.businessName || '')} · ខែ ${esc(r.monthKey)} · សមតុល្យសល់៖ ${fmtUsd(r.remaining)}</div>`;
+        } else {
+          badge.className = 'badge badge-warn';
+          badge.textContent = 'POS: មិនទាន់បើក';
+          det.innerHTML = `<strong style="color:var(--warning);">⏳ POS មិនទាន់បើកដំណើរការ (${esc(r.posUrl)})</strong><div class="muted">សូមចុចបើក <code>Start-NissayPOS.bat</code> ប្រសិនបើចង់ Sync ចំណាយប្រាក់ខែចូល POS ភ្លាមៗ។</div>`;
+        }
+      } catch {}
+    }
+
+    async function syncToPos() {
+      const res = await fetch('/api/sync/pos', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ monthKey: CURRENT_MONTH }) });
+      const data = await res.json();
+      if (!data.ok) return toast('⚠ ' + data.error);
+      toast(`✓ បានបញ្ជូនប្រាក់ខែ ${fmtUsd(data.amount)} ចូល POS រួចរាល់!`);
+      await loadState(CURRENT_MONTH);
+    }
+
+    async function syncToCloudSheet() {
+      toast('☁️ កំពុង Sync ទិន្នន័យឡើង Master Cloud Google Sheet...');
+      const res = await fetch('/api/sync/cloud', { method:'POST' });
+      const data = await res.json();
+      if (!data.ok) return toast('⚠ ' + data.error);
+      toast(`✓ Sync ឡើង Master Cloud ជោគជ័យ! (${data.syncedRows} ជួរប្រាក់ខែ · ${data.employees} បុគ្គលិក · ${data.attendance} វត្តមាន)`);
+    }
+
+    function renderSyncTab() {
+      document.getElementById('cfgTheme').value = STATE.config.themePreset || 'n8n_dark';
+      document.getElementById('cfgAccent').value = STATE.config.customAccent || '#ff6d5a';
+      document.getElementById('cfgPosUrl').value = STATE.config.posUrl || 'http://localhost:8787';
+      loadPrinters();
+      document.getElementById('cfgRadius').value = (STATE.config.geofence && STATE.config.geofence.radiusMeters) || 150;
+      document.getElementById('cfgTgToken').value = STATE.config.telegramBotToken || '';
+      document.getElementById('cfgTgAuto').checked = STATE.config.telegramAutoNotify !== false;
+      document.getElementById('cfgAttBotToken').value = STATE.config.attendanceBotToken || '';
+      document.getElementById('cfgAttGroup').value = STATE.config.attendanceGroupChatId || '';
+      if (STATE.config.shifts) {
+        document.getElementById('cfgDayStart').value = STATE.config.shifts.dayStart || '07:00';
+        document.getElementById('cfgDayEnd').value = STATE.config.shifts.dayEnd || '19:00';
+        document.getElementById('cfgNightStart').value = STATE.config.shifts.nightStart || '19:00';
+        document.getElementById('cfgNightEnd').value = STATE.config.shifts.nightEnd || '07:00';
+      }
+      const sb = document.getElementById('sigStatusBadge');
+      if (STATE.config.managerSignatureUrl) { sb.className = 'badge badge-ok'; sb.textContent = 'ហត្ថលេខា៖ បានដាក់រួច ✓'; }
+      else { sb.className = 'badge badge-warn'; sb.textContent = 'ហត្ថលេខា៖ មិនទាន់ដាក់'; }
+      document.getElementById('driveFolderLink').href = STATE.config.googleDriveFolderUrl || '#';
+
+      const masterCard = STATE.config.masterCloudSheetUrl ? `
+        <div class="subcard row between" style="border-color:var(--primary);background:rgba(255,109,90,.08);">
+          <div><strong>☁️ 00_និស្ស័យ-ប្រព័ន្ធគ្រប់គ្រងប្រាក់ខែរួម (Master Cloud 2026)</strong> <span class="badge badge-ok">រួម ៦ ខែ</span></div>
+          <a href="${STATE.config.masterCloudSheetUrl}" target="_blank" class="badge badge-info" style="text-decoration:none;">បើក Master Cloud ↗</a>
+        </div>` : '';
+      document.getElementById('driveLinksList').innerHTML = masterCard + STATE.trend.map(t => `
+        <div class="subcard row between">
+          <div><strong>និស្ស័យ-តារាងប្រាក់ខែ ${t.monthKey.slice(5)}/${t.monthKey.slice(0,4)}</strong> <span class="muted">(${t.staffCount} នាក់ · ${fmtUsd(t.totalNet)})</span></div>
+          ${t.sheetUrl ? `<a href="${t.sheetUrl}" target="_blank" class="badge badge-info" style="text-decoration:none;">បើក Sheet ↗</a>` : '<span class="muted">Local Only</span>'}
+        </div>`).join('');
+
+      const hist = STATE.posSyncHistory || [];
+      document.getElementById('posSyncTable').innerHTML = hist.length
+        ? `<thead><tr><th>ពេលវេលា</th><th>ខែ</th><th class="text-right">ទឹកប្រាក់</th><th>ស្ថានភាព</th></tr></thead><tbody>${hist.map(h => `<tr><td class="num">${esc(h.timestamp)}</td><td>${esc(h.monthKey)}</td><td class="text-right num">${fmtUsd(h.amount)}</td><td><span class="badge badge-ok">${esc(h.status)}</span></td></tr>`).join('')}</tbody>`
+        : '<tbody><tr><td class="muted">មិនទាន់មានប្រវត្តិ Sync ទៅ POS នៅឡើយទេ</td></tr></tbody>';
+    }
+
+    async function saveConfig() {
+      const cfg = {
+        themePreset: document.getElementById('cfgTheme').value,
+        customAccent: document.getElementById('cfgAccent').value,
+        preferredPrinter: document.getElementById('cfgPrinter').value,
+        posUrl: document.getElementById('cfgPosUrl').value.trim(),
+        telegramBotToken: document.getElementById('cfgTgToken').value.trim(),
+        telegramAutoNotify: document.getElementById('cfgTgAuto').checked,
+        attendanceBotToken: document.getElementById('cfgAttBotToken').value.trim(),
+        attendanceGroupChatId: document.getElementById('cfgAttGroup').value.trim(),
+        shifts: {
+          ...(STATE.config.shifts || {}),
+          dayStart: document.getElementById('cfgDayStart').value || '07:00',
+          dayEnd: document.getElementById('cfgDayEnd').value || '19:00',
+          nightStart: document.getElementById('cfgNightStart').value || '19:00',
+          nightEnd: document.getElementById('cfgNightEnd').value || '07:00'
+        },
+        geofence: { ...STATE.config.geofence, radiusMeters: Number(document.getElementById('cfgRadius').value || 150) }
+      };
+      await fetch('/api/config', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(cfg) });
+      toast('✓ បានរក្សាទុកការកំណត់រួចរាល់!');
+      await loadState(CURRENT_MONTH);
+      checkPosStatus();
+    }
+
+    // ==================== MANAGER DIGITAL SIGNATURE PAD ====================
+    let SIG_DRAWING = false, SIG_HAS_STROKE = false;
+    function initSigPad() {
+      const cv = document.getElementById('sigCanvas');
+      if (cv.dataset.ready) return;
+      cv.dataset.ready = '1';
+      const ctx = cv.getContext('2d');
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const getPos = (e) => {
+        const rect = cv.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: (pt.clientX - rect.left) * (cv.width / rect.width), y: (pt.clientY - rect.top) * (cv.height / rect.height) };
+      };
+      const start = (e) => { e.preventDefault(); SIG_DRAWING = true; SIG_HAS_STROKE = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move  = (e) => { if (!SIG_DRAWING) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const stop  = () => { SIG_DRAWING = false; };
+      cv.addEventListener('mousedown', start); cv.addEventListener('mousemove', move); window.addEventListener('mouseup', stop);
+      cv.addEventListener('touchstart', start, { passive: false }); cv.addEventListener('touchmove', move, { passive: false }); window.addEventListener('touchend', stop);
+    }
+    function clearSigPad() {
+      const cv = document.getElementById('sigCanvas');
+      cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+      SIG_HAS_STROKE = false;
+    }
+    function openSignatureModal() {
+      initSigPad(); clearSigPad();
+      document.getElementById('sigMgrName').value = STATE.config.managerName || 'វឿន ស៊ាកហ៊ុយ';
+      document.getElementById('sigFileInput').value = '';
+      document.getElementById('sigCurrentPreview').innerHTML = STATE.config.managerSignatureUrl
+        ? `<div class="muted">ហត្ថលេខាបច្ចុប្បន្ន៖</div><img src="${STATE.config.managerSignatureUrl}" style="max-height:64px;background:#fff;padding:6px;border-radius:8px;margin-top:4px;" />`
+        : '';
+      document.getElementById('sigModal').classList.remove('hidden');
+    }
+    async function saveSignatureModal() {
+      let b64 = '';
+      const f = document.getElementById('sigFileInput').files[0];
+      if (f) {
+        b64 = await new Promise(res => { const rd = new FileReader(); rd.onload = () => res(rd.result); rd.readAsDataURL(f); });
+      } else if (SIG_HAS_STROKE) {
+        b64 = document.getElementById('sigCanvas').toDataURL('image/png');
+      } else {
+        return toast('សូមគូរហត្ថលេខា ឬជ្រើសរូបភាពហត្ថលេខាជាមុនសិន!');
+      }
+      const res = await fetch('/api/signature/save', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ signatureBase64: b64, managerName: document.getElementById('sigMgrName').value.trim() }) });
+      const data = await res.json();
+      if (!data.ok) return toast('⚠ ' + data.error);
+      closeModal('sigModal');
+      toast('✓ បានរក្សាទុកហត្ថលេខាប្រធានលើប័ណ្ណបើកប្រាក់ខែរួចរាល់!');
+      await loadState(CURRENT_MONTH);
+    }
+    async function deleteSignature() {
+      await fetch('/api/signature/save', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ clear: true }) });
+      closeModal('sigModal');
+      toast('បានលុបហត្ថលេខា!');
+      await loadState(CURRENT_MONTH);
+    }
+
+    async function quickChangeEmpStatus(empId, status) {
+      const res = await fetch('/api/employees/status', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ empId, status }) });
+      const data = await res.json();
+      if (!data.ok) return toast('⚠ ' + data.error);
+      toast(`✓ បានប្តូរស្ថានភាព ${empId} ទៅជា «${status}» រួចរាល់!`);
+      await loadState(CURRENT_MONTH);
+    }
+
+    async function syncActiveToCurrentMonth() {
+      const res = await fetch('/api/payroll/sync-active-staff', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ monthKey: CURRENT_MONTH }) });
+      const data = await res.json();
+      if (!data.ok) return toast('⚠ ' + data.error);
+      toast(data.added > 0 ? `✓ បានបញ្ចូលបុគ្គលិកថ្មី ${data.added} នាក់ចូលខែ ${CURRENT_MONTH}!` : `✓ បុគ្គលិកសកម្មទាំងអស់មានក្នុងខែ ${CURRENT_MONTH} រួចរាល់ហើយ!`);
+      await loadState(CURRENT_MONTH);
+    }
+
+    function autoCalcMonthWorkDays() {
+      const mk = document.getElementById('cmMonthKey').value;
+      if (!mk || !/^\d{4}-\d{2}$/.test(mk)) return;
+      const [y, m] = mk.split('-').map(Number);
+      const free = (STATE && STATE.config && STATE.config.freeLeaveDaysPerMonth != null) ? Number(STATE.config.freeLeaveDaysPerMonth) : 2;
+      const daysInMonth = new Date(y, m, 0).getDate();
+      document.getElementById('cmWorkDays').value = daysInMonth - free;
+    }
+
+    function openCreateMonthModal() { autoCalcMonthWorkDays(); document.getElementById('createMonthModal').classList.remove('hidden'); }
+    async function submitCreateMonth() {
+      const mk = document.getElementById('cmMonthKey').value;
+      const wd = Number(document.getElementById('cmWorkDays').value || 28);
+      const res = await fetch('/api/payroll/create-month', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ monthKey: mk, workingDays: wd }) });
+      const data = await res.json();
+      if (!data.ok) return toast('⚠ ' + data.error);
+      closeModal('createMonthModal');
+      toast(`✓ បង្កើតខែ ${mk} (${data.count} បុគ្គលិកសកម្ម) រួចរាល់!`);
+      await loadState(mk);
+    }
+
+    function exportPayrollCsv() {
+      const hdr = ['អត្តលេខ','ឈ្មោះបុគ្គលិក','ភេទ','តួនាទី','វេន','ប្រាក់ខែគោល','ថ្ងៃធ្វើការ','ប្រាក់/ថ្ងៃ','ប្រាក់ថែមម៉ោង','ប្រាក់រៀបបន្ទប់','តារាងធ្វើម្ហូប','ប្រាក់លើកទឹកចិត្ត','ឈប់សម្រាក','អវត្តមាន','កាត់អវត្តមាន','កាត់ផ្សេងៗ','ខ្ចីប្រាក់','ប្រាក់បៀវត្សសរុប','កត់សម្គាល់','ស្ថានភាព'];
+      const lines = [hdr.join(',')].concat(STATE.month.records.map(r => [
+        r.empId, r.name, r.gender, r.role, r.shift, r.baseSalary, r.workingDays, r.dailyRate,
+        r.otPay, r.roomPay, r.cookPay, r.bonus, r.leaveDays, r.absenceDays, r.absenceDeduction,
+        r.otherDeduction, r.loan, r.netSalary, '"' + String(r.note||'').replace(/"/g,'""') + '"', r.paidStatus
+      ].join(',')));
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `nisai-payroll-${CURRENT_MONTH}.csv`;
+      a.click();
+    }
+
+    function printThermal80mm() {
+      const empId = document.getElementById('payslipEmpSelect').value;
+      const r = STATE.month.records.find(x => x.empId === empId) || STATE.month.records[0];
+      if (!r) return;
+      const c = STATE.config; const m = STATE.month;
+      const totEarn = Number(r.baseSalary||0)+Number(r.otPay||0)+Number(r.roomPay||0)+Number(r.cookPay||0)+Number(r.bonus||0);
+      const totDed  = Number(r.absenceDeduction||0)+Number(r.otherDeduction||0)+Number(r.loan||0);
+      const box = document.getElementById('thermal80Paper');
+      box.innerHTML = `
+        ${c.logoUrl ? `<div style="text-align:center;margin-bottom:4px;"><img src="${c.logoUrl}" style="height:36px;max-width:100px;object-fit:contain;"/></div>` : ''}
+        <div style="text-align:center;font-weight:700;font-size:13px;">${esc(c.businessName)}</div>
+        <div style="text-align:center;font-size:10px;">Tel: ${esc(c.phone)}</div>
+        <div style="text-align:center;font-weight:700;margin-top:4px;">ប័ណ្ណបើកប្រាក់ខែ ${m.khMonth} ${m.year}</div>
+        <hr/>
+        <div class="trow"><span>ឈ្មោះ៖</span><strong>${esc(r.name)} (${esc(r.empId)})</strong></div>
+        <div class="trow"><span>តួនាទី៖</span><span>${esc(r.role)}</span></div>
+        <div class="trow"><span>វេន៖</span><span>${esc(r.shift)} (${r.workingDays} ថ្ងៃ/ខែ)</span></div>
+        <hr/>
+        <div class="trow"><span>ប្រាក់ខែគោល</span><span>${fmtUsd(r.baseSalary)}</span></div>
+        ${r.otPay ? `<div class="trow"><span>ថែមម៉ោង</span><span>+${fmtUsd(r.otPay)}</span></div>` : ''}
+        ${r.roomPay ? `<div class="trow"><span>រៀបបន្ទប់</span><span>+${fmtUsd(r.roomPay)}</span></div>` : ''}
+        ${r.cookPay ? `<div class="trow"><span>ធ្វើម្ហូប</span><span>+${fmtUsd(r.cookPay)}</span></div>` : ''}
+        ${r.bonus ? `<div class="trow"><span>លើកទឹកចិត្ត</span><span>+${fmtUsd(r.bonus)}</span></div>` : ''}
+        <div class="trow" style="font-weight:700;"><span>សរុបចំណូល</span><span>${fmtUsd(totEarn)}</span></div>
+        <hr/>
+        <div class="trow"><span>កាត់អវត្តមាន (${Number(r.leaveDays||0)+Number(r.absenceDays||0)} ថ្ងៃ)</span><span>-${fmtUsd(r.absenceDeduction)}</span></div>
+        ${r.otherDeduction ? `<div class="trow"><span>កាត់ផ្សេងៗ</span><span>-${fmtUsd(r.otherDeduction)}</span></div>` : ''}
+        ${r.loan ? `<div class="trow"><span>ខ្ចីប្រាក់</span><span>-${fmtUsd(r.loan)}</span></div>` : ''}
+        <div class="trow" style="font-weight:700;"><span>សរុបកាត់កង</span><span>-${fmtUsd(totDed)}</span></div>
+        <hr/>
+        <div class="trow" style="font-size:14px;font-weight:700;"><span>ប្រាក់សុទ្ធ (NET)</span><span>${fmtUsd(r.netSalary)}</span></div>
+        <hr/>
+        <div style="font-size:9.5px;">${esc(r.prorateExplanation || '')}</div>
+        <div style="text-align:center;margin-top:8px;">
+          ${c.managerSignatureUrl ? `<img src="${c.managerSignatureUrl}" style="max-height:38px;max-width:120px;"/><br/>` : ''}
+          <span>ប្រធាន៖ ${esc(c.managerName || 'វឿន ស៊ាកហ៊ុយ')}</span>
+        </div>
+        <div style="text-align:center;font-size:10px;margin-top:6px;">*** សូមអរគុណ ***</div>`;
+      box.classList.remove('hidden');
+      document.getElementById('payslipPaper').classList.add('hidden');
+      document.body.classList.add('print-80mm');
+      printSection('thermal80Paper');
+      setTimeout(() => {
+        document.body.classList.remove('print-80mm');
+        box.classList.add('hidden');
+        document.getElementById('payslipPaper').classList.remove('hidden');
+      }, 600);
+    }
+
+    function printSection(id) {
+      const src = document.getElementById(id);
+      const mount = document.getElementById('printMount');
+      if (!src || !mount) return window.print();
+      mount.innerHTML = '';
+      const clone = src.cloneNode(true);
+      clone.classList.remove('hidden');
+      mount.appendChild(clone);
+      window.print();
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    // Boot
+    loadState().then(() => {
+      checkPosStatus();
+      setInterval(() => {
+        if (!document.getElementById('tab-attendance').classList.contains('hidden')) refreshQrToken();
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
