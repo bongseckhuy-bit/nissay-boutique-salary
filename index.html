@@ -25,7 +25,7 @@
       --warning: #f59e0b;
       --danger: #ef4444;
       --info: #38bdf8;
-      --app-font: 'Khmer OS Siemreap', 'Siemreap', 'Kantumruy Pro', system-ui, sans-serif;
+      --app-font: 'Khmer OS Siemreap', 'Siemreap', 'Kantumruy Pro', 'Microsoft JhengHei', 'PingFang TC', 'PingFang SC', system-ui, sans-serif;
     }
     body.theme-royal_gold { --bg:#0b1120; --surface:rgba(20,30,52,.94); --surface-2:rgba(15,23,42,.88); --border:rgba(212,175,55,.32); --text:#f8fafc; --muted:#94a3b8; --primary:#d4af37; --primary-fg:#0b1120; }
     body.theme-emerald { --bg:#052e2b; --surface:rgba(6,78,59,.9); --surface-2:rgba(4,47,46,.86); --border:rgba(52,211,153,.32); --text:#ecfdf5; --muted:#a7f3d0; --primary:#10b981; --primary-fg:#022c22; }
@@ -328,11 +328,17 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v9.6</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v9.7</span></div>
           </div>
         </div>
         <div class="row">
           <button id="pinLockBtn" class="btn-sm badge-warn" onclick="openPinModal(null)" title="ចាក់សោ / ដោះសោសិទ្ធិអ្នកបើកប្រាក់ខែ (PIN: 1111)">🔒 សិទ្ធិបើកប្រាក់ (PIN)</button>
+          <select id="globalLangSelect" onchange="setGlobalLanguage(this.value)" title="ប្តូរភាសាទូទាំងប្រព័ន្ធ (Khmer / English / Mandarin / Cantonese)" style="font-weight:700;border-color:var(--info);padding:5px 10px;">
+            <option value="km">🇰🇭 ខ្មែរ</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="zh">🇨🇳 中文 (普通话)</option>
+            <option value="yue">🇭🇰 廣東話</option>
+          </select>
           <button id="themeToggleBtn" class="btn-sm" onclick="toggleLightDark()" title="ប្តូរពណ៌ផ្ទៃ ខ្មៅ/ស">☀ ផ្ទៃស (Light)</button>
           <select id="monthSelect" onchange="switchMonth(this.value)" title="ជ្រើសរើសខែ"></select>
           <button class="btn-sm" style="border-color:#fbbf24;color:#fde68a;background:rgba(212,175,55,.16);" onclick="openBusinessCardModal()" title="បង្កើត កែរូបភាព/Style និងព្រីន Name Card ផ្ទះសំណាក់មាន QR Telegram + QR ទីតាំង">🪪 Name Card (QR)</button>
@@ -2356,35 +2362,39 @@
     }
 
     function previewPayrollCalc() {
-      const base = Number(document.getElementById('pmBase').value || 0);
+      const freeDays = Math.max(0, Number((STATE && STATE.config && STATE.config.freeLeaveDaysPerMonth != null) ? STATE.config.freeLeaveDaysPerMonth : 2));
+      const base = Math.max(0, Number(document.getElementById('pmBase').value || 0));
       const days = Math.max(1, Number(document.getElementById('pmDays').value || 28));
       const daily = base / days;
-      const ot = Number(document.getElementById('pmOtPay').value || 0);
-      const rm = Number(document.getElementById('pmRoom').value || 0);
-      const ck = Number(document.getElementById('pmCook').value || 0);
-      const bn = Number(document.getElementById('pmBonus').value || 0);
-      const od = Number(document.getElementById('pmOtherDed').value || 0);
-      const ln = Number(document.getElementById('pmLoan').value || 0);
+      const ot = Math.max(0, Number(document.getElementById('pmOtPay').value || 0));
+      const rm = Math.max(0, Number(document.getElementById('pmRoom').value || 0));
+      const ck = Math.max(0, Number(document.getElementById('pmCook').value || 0));
+      const bn = Math.max(0, Number(document.getElementById('pmBonus').value || 0));
+      const od = Math.max(0, Number(document.getElementById('pmOtherDed').value || 0));
+      const ln = Math.max(0, Number(document.getElementById('pmLoan').value || 0));
       const isP = document.getElementById('pmIsProrated').checked;
       let absDed = 0, expl = '';
 
       if (isP && document.getElementById('pmWorkedDays').value !== '') {
         const worked = Math.min(days, Math.max(0, Number(document.getElementById('pmWorkedDays').value || 0)));
         const unworked = days - worked;
-        const proratedBase = worked * daily;
-        absDed = base - proratedBase;
+        const proratedBase = Math.round(worked * daily * 100) / 100;
+        absDed = Math.round((base - proratedBase) * 100) / 100;
         const sd = document.getElementById('pmStartDate').value || 'ពាក់កណ្តាលខែ';
         expl = `📌 <strong>ការពន្យល់ស្វ័យប្រវត្តិលើប័ណ្ណ៖</strong> ថ្ងៃចូលធ្វើការ ${sd} • ធ្វើការជាក់ស្តែង ${worked}/${days} ថ្ងៃ • ប្រាក់ខែ/ថ្ងៃ = ${fmtUsd(base)} ÷ ${days} = ${fmtUsd(daily)} • ប្រាក់ខែគោលតាមថ្ងៃធ្វើការ = ${worked} × ${fmtUsd(daily)} = <strong>${fmtUsd(proratedBase)}</strong> (កាត់ថ្ងៃមិនទាន់ចូល ${unworked} ថ្ងៃ = ${fmtUsd(absDed)})`;
       } else {
-        const lv = Number(document.getElementById('pmLeave').value || 0);
-        const ab = Number(document.getElementById('pmAbs').value || 0);
+        const lv = Math.max(0, Number(document.getElementById('pmLeave').value || 0));
+        const ab = Math.max(0, Number(document.getElementById('pmAbs').value || 0));
         const totOff = lv + ab;
-        absDed = totOff > 2 ? (totOff - 2) * daily : 0;
-        expl = totOff > 2
-          ? `📌 រូបមន្ត 11/2026 TEMPLATE៖ (${lv} + ${ab} − 2 ថ្ងៃឥតកាត់) × ${fmtUsd(daily)}/ថ្ងៃ = កាត់ ${fmtUsd(absDed)}`
-          : `📌 រូបមន្ត 11/2026 TEMPLATE៖ ឈប់សរុប ${totOff} ថ្ងៃ (≤ 2 ថ្ងៃឥតកាត់/ខែ) → កាត់អវត្តមាន $0.00`;
+        const dedDays = Math.min(days, Math.max(0, totOff - freeDays));
+        absDed = Math.round(dedDays * daily * 100) / 100;
+        expl = dedDays > 0
+          ? `📌 រូបមន្ត 11/2026 TEMPLATE៖ (${lv} + ${ab} − ${freeDays} ថ្ងៃឥតកាត់ = ${dedDays} ថ្ងៃ) × ${fmtUsd(daily)}/ថ្ងៃ = កាត់ ${fmtUsd(absDed)}`
+          : `📌 រូបមន្ត 11/2026 TEMPLATE៖ ឈប់សរុប ${totOff} ថ្ងៃ (≤ ${freeDays} ថ្ងៃឥតកាត់/ខែ) → កាត់អវត្តមាន $0.00`;
       }
-      const net = base + ot + rm + ck + bn - absDed - od - ln;
+      const earn = Math.round((ot + rm + ck + bn) * 100) / 100;
+      const ded = Math.round((absDed + od + ln) * 100) / 100;
+      const net = Math.round((base + earn - ded) * 100) / 100;
       document.getElementById('pmExplanationPreview').innerHTML = expl;
       document.getElementById('pmNetPreview').textContent = fmtUsd(net);
     }
@@ -5119,9 +5129,308 @@
 
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
+    // =========================================================================
+    // GLOBAL 4-LANGUAGE I18N ENGINE (KHMER / ENGLISH / MANDARIN / CANTONESE)
+    // Switches the ENTIRE interface simultaneously (static + dynamic DOM + modals + toasts)
+    // =========================================================================
+    let APP_LANG = localStorage.getItem('nissay_app_lang') || 'km';
+    const I18N_RAW = [
+      // App Header & Sync Pipeline
+      ['ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម', 'Nissay Boutique — Unified HR & Payroll System', '尼赛精品旅馆 — 员工与薪资综合管理系统', '尼賽精品旅館 — 員工同糧單綜合管理系統'],
+      ['ផ្ទះសំណាក់និស្ស័យប៊ូទិក', 'Nissay Boutique Guesthouse', '尼赛精品旅馆', '尼賽精品旅館'],
+      ['ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែស្តង់ដារ', 'Standard HR & Payroll System', '标准人事与薪资系统', '標準人事同出糧系統'],
+      ['ប្រព័ន្ធប្រាក់ខែ', 'Payroll App', '薪资系统', '出糧系統'],
+      ['Sync ជាប់ Google Sheet ២៤/៧ ✓', 'Synced 24/7 with Google Sheet ✓', '已24/7同步至 Google 表格 ✓', '已24/7同步咗去 Google 表格 ✓'],
+      ['Sync ចូល Google Sheet ជោគជ័យ ✓', 'Synced to Google Sheet ✓', '同步至 Google 表格成功 ✓', '同步去 Google 表格成功 ✓'],
+      ['កំពុងភ្ជាប់ Cloud...', 'Connecting to Cloud...', '正在连接云端...', '連接緊雲端...'],
+      ['Sync ឥឡូវ', 'Sync Now', '立即同步', '即刻同步'],
+      ['បានបើកសិទ្ធិ (Admin)', 'Unlocked (Admin)', '已解锁 (管理员)', '已解鎖 (管理員)'],
+      ['សិទ្ធិបើកប្រាក់ (PIN)', 'Payroll Lock (PIN)', '薪资权限锁 (PIN)', '出糧權限鎖 (PIN)'],
+      ['ផ្ទៃស (Light)', 'Light Mode', '浅色模式', '淺色模式'],
+      ['ផ្ទៃខ្មៅ (Dark)', 'Dark Mode', '深色模式', '深色模式'],
+      ['បង្កើតខែថ្មី', 'New Month', '新建月份', '開新月份'],
+      ['POS: បានភ្ជាប់ ✓', 'POS: Connected ✓', 'POS: 已连接 ✓', 'POS: 已連接 ✓'],
+      ['POS: មិនបានភ្ជាប់', 'POS: Disconnected', 'POS: 未连接', 'POS: 未連接'],
+      ['POS: កំពុងពិនិត្យ...', 'POS: Checking...', 'POS: 检查中...', 'POS: 檢查緊...'],
+      ['ជំនាន់', 'Version', '版本', '版本'],
+
+      // Login PIN Gate
+      ['សូមវាយលេខកូដ PIN ៤ ខ្ទង់ ដើម្បីចូលប្រើប្រាស់ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែ', 'Enter 4-digit PIN to access the HR & Payroll Management System', '请输入4位PIN码以进入人事与薪资管理系统', '請輸入4位PIN碼進入人事同出糧管理系統'],
+      ['ចូលប្រព័ន្ធអ្នកគ្រប់គ្រង', 'Admin Login', '管理员登录', '管理員登入'],
+      ['ចូលប្រព័ន្ធ', 'Sign In', '登录系统', '登入系統'],
+      ['លេខកូដ PIN មិនត្រឹមត្រូវទេ!', 'Incorrect PIN code!', 'PIN码不正确！', 'PIN碼唔啱呀！'],
+      ['ចូលប្រព័ន្ធអ្នកគ្រប់គ្រងជោគជ័យ!', 'Admin login successful!', '管理员登录成功！', '管理員登入成功！'],
+
+      // Main 9 Tabs
+      ['១. រចនាសម្ព័ន្ធបុគ្គលិក (n8n Org Chart)', '1. Staff Org Chart (n8n)', '1. 员工架构图 (n8n)', '1. 員工架構圖 (n8n)'],
+      ['២. ផ្ទាំងគ្រប់គ្រងរួម', '2. Executive Dashboard', '2. 综合仪表盘', '2. 綜合總覽'],
+      ['៣. តារាងប្រាក់ខែ', '3. Payroll Sheet', '3. 薪资表', '3. 人工表'],
+      ['៤. រាប់បន្ទប់ប្រចាំថ្ងៃ', '4. Daily Room Count', '4. 每日客房统计', '4. 每日執房統計'],
+      ['៥. ប័ណ្ណបើកប្រាក់ខែ', '5. Payslip & Telegram', '5. 工资单与电报发送', '5. 糧單同 Telegram 發送'],
+      ['៦. ផែនទីប្រព័ន្ធ (n8n Flow)', '6. System Map (n8n Flow)', '6. 系统流程图 (n8n)', '6. 系統流程圖 (n8n)'],
+      ['៧. ស្កែនវត្តមាន', '7. Attendance Tracking', '7. 考勤打卡记录', '7. 返工打卡紀錄'],
+      ['៨. HR ស្តង់ដារ (KPI & ដំឡើងប្រាក់ខែ)', '8. Standard HR (KPI & Raises)', '8. 标准HR (KPI与调薪)', '8. 標準HR (KPI同加人工)'],
+      ['៩. ភ្ជាប់ POS & ការកំណត់', '9. POS, Backup & Settings', '9. POS连接、备份与设置', '9. POS連接、備份同設定'],
+
+      // Org Chart & Employee Modal
+      ['រចនាសម្ព័ន្ធក្រុមហ៊ុន (Organization Chart) & កាតបុគ្គលិក', 'Organization Chart & Employee ID Cards', '公司组织架构与员工卡', '公司組織架構同員工證'],
+      ['ចុចលើកាតបុគ្គលិកណាមួយ ដើម្បីមើល/ព្រីនកាតបុគ្គលិកមាន QR Code ឬកែព័ត៌មាន និងដាក់រូបភាព', 'Click any staff card to preview/print QR ID card, edit details, or upload photo', '点击任意员工卡片可预览/打印二维码员工卡、编辑资料或上传照片', '撳任何一張員工卡可以睇/印二維碼員工證、改資料或者上傳相片'],
+      ['កំពុងធ្វើការ (រួម ជិតឈប់ / ជិតបញ្ឈប់)', 'Active Staff (incl. Notice / Ending)', '在职员工 (含待离职)', '喺度做緊 (連就嚟離職)'],
+      ['បុគ្គលិកទាំងអស់', 'All Employees', '全部员工', '全部員工'],
+      ['Name Card ផ្ទះសំណាក់ (QR)', 'Guesthouse Name Card (QR)', '旅馆名片 (二维码)', '旅館卡片 (二維碼)'],
+      ['រៀបអត្តលេខ (Renumber)', 'Renumber IDs', '重排工号', '重排員工編號'],
+      ['ស្កែនអត្តសញ្ញាណប័ណ្ណ AI', 'AI ID Card Scanner', 'AI身份证扫描', 'AI身份證掃描'],
+      ['បន្ថែមបុគ្គលិកថ្មី', 'Add New Staff', '添加新员工', '加新員工'],
+      ['លំហូររចនាសម្ព័ន្ធគ្រប់គ្រងពីលើដល់ក្រោម (n8n Org Flow)', 'Top-Down Management Org Flow (n8n)', '自上而下管理架构流 (n8n)', '由上至下管理架構流 (n8n)'],
+      ['ថ្នាក់ទី ១ · ប្រធានគ្រប់គ្រង', 'Tier 1 · General Manager', '第一层 · 总经理', '第一層 · 總經理'],
+      ['ថ្នាក់ទី ២ · អនុប្រធានគ្រប់គ្រង', 'Tier 2 · Deputy Manager', '第二层 · 副总经理', '第二層 · 副總經理'],
+      ['ថ្នាក់ទី ៣ · ផ្នែកគិតលុយ', 'Tier 3 · Cashier / Reception', '第三层 · 收银前台', '第三層 · 收銀前台'],
+      ['ថ្នាក់ទី ៤ · ផ្នែករៀបចំបន្ទប់ និងសម្អាត', 'Tier 4 · Housekeeping & Cleaning', '第四层 · 客房清洁部', '第四層 · 執房清潔部'],
+      ['ថ្នាក់ទី ៥ · បំរើសេវាកម្មខាងក្រៅ', 'Tier 5 · External Services', '第五层 · 外部服务', '第五層 · 外部服務'],
+
+      // Roles, Shifts, Statuses
+      ['ប្រធានគ្រប់គ្រងទូទៅ', 'General Manager', '总经理', '總經理'],
+      ['អនុប្រធានគ្រប់គ្រងទូទៅ', 'Deputy General Manager', '副总经理', '副總經理'],
+      ['ផ្នែកគិតលុយ', 'Cashier / Front Desk', '收银员 / 前台', '收銀員 / 前台'],
+      ['ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ', 'Housekeeping & Cleaning', '客房整理与保洁', '執房同清潔'],
+      ['បំរើសេវាកម្មខាងក្រៅ', 'External Services', '外部服务员', '外部服務員'],
+      ['កំពុងធ្វើការ', 'Working', '在职', '做緊工'],
+      ['ជិតឈប់', 'Resigning Soon', '即将离职', '就嚟辭職'],
+      ['ជិតបញ្ឈប់', 'Ending Soon', '即将解聘', '就嚟離職'],
+      ['ឈប់ហើយ', 'Stopped / Left', '已离职', '已經離職'],
+      ['គ្រប់វេន', 'All Shifts', '全班次', '全更'],
+      ['វេនថ្ងៃ', 'Day Shift', '白班', '早更'],
+      ['វេនយប់', 'Night Shift', '夜班', '夜更'],
+      ['វេនធ្វើការ', 'Shift', '班次', '更期'],
+      ['បានបើករួច', 'Paid', '已发薪', '已經出糧'],
+      ['មិនទាន់បើក', 'Unpaid', '未发薪', '未出糧'],
+
+      // Dashboard & Payroll
+      ['ប្រាក់ខែសុទ្ធសរុប', 'Total Net Payroll', '净发薪资总额', '淨出糧總數'],
+      ['បុគ្គលិកសរុប', 'Total Staff', '员工总数', '員工總數'],
+      ['ចំណូលបន្ថែមសរុប', 'Total Extra Earnings', '额外收入总额', '額外收入總數'],
+      ['ការកាត់កងសរុប', 'Total Deductions', '扣款总额', '扣錢總數'],
+      ['ស្ថានភាពបើកប្រាក់ខែ', 'Payment Status', '发薪状态', '出糧狀態'],
+      ['បើករួចទាំងអស់', 'Mark All Paid', '全部标记已发', '全部標記已出糧'],
+      ['Undo បើកប្រាក់ខែ', 'Undo All Paid', '撤销全部已发', '還原全部已出糧'],
+      ['ស្តារវិញ', 'Restore Undo', '撤回恢复', '還原'],
+      ['តារាងប្រាក់ខែប្រចាំខែ', 'Monthly Payroll Table', '月度薪资明细表', '每月人工明細表'],
+      ['ឈ្មោះបុគ្គលិក', 'Employee Name', '员工姓名', '員工姓名'],
+      ['អត្តលេខ', 'Staff ID', '工号', '員工編號'],
+      ['តួនាទី', 'Role / Position', '职位', '職位'],
+      ['ប្រាក់ខែគោល', 'Base Salary', '基本工资', '底薪'],
+      ['ថ្ងៃធ្វើការ', 'Working Days', '工作天数', '返工日數'],
+      ['ប្រាក់ថែមម៉ោង', 'Overtime Pay', '加班费', 'OT 加班費'],
+      ['ប្រាក់រៀបបន្ទប់', 'Room Pay', '客房提成', '執房獎金'],
+      ['តារាងធ្វើម្ហូប', 'Cooking Pay', '做饭补贴', '煮飯補貼'],
+      ['ប្រាក់លើកទឹកចិត្ត', 'Bonus / Incentive', '奖金激励', '獎金'],
+      ['ឈប់សម្រាក', 'Leave Days', '请假天数', '請假日數'],
+      ['អវត្តមាន', 'Absence Days', '缺勤天数', '缺勤日數'],
+      ['ប្រាក់កាត់អវត្តមាន', 'Absence Deduction', '缺勤扣款', '缺勤扣糧'],
+      ['កាត់អវត្តមាន', 'Absence Ded.', '缺勤扣款', '缺勤扣糧'],
+      ['កាត់ផ្សេងៗ', 'Other Deductions', '其他扣款', '其他扣款'],
+      ['ខ្ចីប្រាក់ (Advance)', 'Salary Advance / Loan', '预支/借款', '借糧'],
+      ['ខ្ចីប្រាក់', 'Advance / Loan', '预支借款', '借糧'],
+      ['ប្រាក់បៀវត្សសុទ្ធត្រូវទទួល (NET SALARY)', 'NET SALARY PAYABLE', '实发净工资 (NET)', '實發淨人工 (NET)'],
+      ['ប្រាក់សុទ្ធ', 'Net Salary', '实发工资', '實發人工'],
+      ['ចំណូល (Earnings)', 'Earnings', '收入项 (Earnings)', '收入 (Earnings)'],
+      ['ការកាត់កង (Deductions)', 'Deductions', '扣款项 (Deductions)', '扣款 (Deductions)'],
+      ['សរុបចំណូល', 'Total Earnings', '收入合计', '收入總計'],
+      ['សរុបការកាត់កង', 'Total Deductions', '扣款合计', '扣款總計'],
+      ['ការពន្យល់ពីរបៀបគណនាប្រាក់ខែ (HR Calculation Explanation)', 'HR Salary Calculation Explanation', '薪资计算说明 (HR)', '人工計數說明 (HR)'],
+
+      // Payslip & Test Mode
+      ['ជ្រើសបុគ្គលិក៖', 'Select Employee:', '选择员工：', '揀選員工：'],
+      ['របៀបតេស្ត (TEST)', 'TEST Mode', '测试模式 (TEST)', '測試模式 (TEST)'],
+      ['ដាក់/កែហត្ថលេខាប្រធាន', 'Manager Signature', '总经理签名', '總經理簽名'],
+      ['ផ្ញើរូបតេស្ត (១ នាក់)', 'Send TEST Image (1)', '发送测试图 (单人)', '發測試糧單圖 (1人)'],
+      ['តេស្តគ្រប់គណនី (All)', 'Send TEST to All', '群发测试图 (全部)', '發測試圖俾全部人'],
+      ['ផ្ញើរូប Payslip តាម Telegram', 'Send Payslip Image (TG)', '发送工资单图片 (电报)', '經 Telegram 發糧單圖'],
+      ['ទាញយករូប PNG', 'Download PNG', '下载PNG图片', '下載PNG圖片'],
+      ['ព្រីន 80mm (Thermal)', 'Print 80mm Receipt', '打印80mm小票', '印80mm收據'],
+      ['ព្រីន A4', 'Print A4', '打印A4', '印A4'],
+      ['គ្រាន់តែជាការតេស្តប៉ុណ្ណោះ (TEST ONLY)', 'TEST PAYSLIP ONLY — NOT OFFICIAL', '仅供系统测试 (TEST ONLY)', '只供系統測試 (TEST ONLY)'],
+      ['ប័ណ្ណសាកល្បងប្រព័ន្ធ — មិនមែនជាការបើកប្រាក់ខែពិតប្រាកដទេ', 'System test preview — not an official payroll payout', '系统测试样单 — 非正式发薪凭证', '系統測試樣本 — 唔係正式出糧單'],
+      ['ហត្ថលេខាប្រធានគ្រប់គ្រង', 'General Manager Signature', '总经理签名', '總經理簽名'],
+      ['ហត្ថលេខាអ្នកទទួលប្រាក់', 'Recipient Signature', '领款人签名', '收款人簽名'],
+
+      // Daily Room Counting Tab
+      ['តារាងរាប់បន្ទប់ប្រចាំថ្ងៃ (ថ្ងៃទី ០១ ដល់ ៣១)', 'Daily Room Counting Table (Day 01–31)', '每日客房统计表 (1日至31日)', '每日執房統計表 (1號至31號)'],
+      ['រក្សាទុក & បូកចូលប្រាក់ខែ', 'Save & Sync to Payroll', '保存并同步到薪资', '儲存並同步到人工表'],
+      ['បន្ទប់សរុប', 'Total Rooms', '总房数', '總房數'],
+
+      // Standard HR (KPI & Raise)
+      ['វាយតម្លៃ KPI បុគ្គលិក (១០០ ពិន្ទុ)', 'Staff KPI Evaluation (100 pts)', '员工KPI考核 (100分)', '員工KPI評核 (100分)'],
+      ['សំណើដំឡើងប្រាក់ខែ', 'Salary Increment Request', '加薪申请单', '加人工申請表'],
+      ['ដាក់ / បញ្ចូលហត្ថលេខាប្រធាន', 'Insert Manager Signature', '插入总经理签名', '插入總經理簽名'],
+
+      // Attendance Tab
+      ['ស្កែនវត្តមានបុគ្គលិក', 'Employee Attendance', '员工考勤打卡', '員工返工打卡'],
+      ['ចូលធ្វើការ', 'Check-In', '上班打卡', '返工打卡'],
+      ['ចេញធ្វើការ', 'Check-Out', '下班打卡', '收工打卡'],
+      ['ទាន់ម៉ោង', 'On Time', '准时', '準時'],
+      ['មកយឺត', 'Late', '迟到', '遲到'],
+
+      // Name Card Studio
+      ['Name Card ផ្ទះសំណាក់ & QR Code Studio (Telegram + ទីតាំងផ្ទះសំណាក់)', 'Guesthouse Name Card & QR Studio (Telegram + Map)', '旅馆名片与二维码工作室 (Telegram + 地图)', '旅館卡片同二維碼工作室 (Telegram + 地圖)'],
+      ['បញ្ចូលលីង → បង្កើត QR ស្វ័យប្រវត្តិភ្លាមៗ · Customize ពណ៌/រចនាប័ទ្ម និងរូបភាពផ្ទាល់នៅទីនេះ · Font Khmer OS Siemreap', 'Paste links to auto-generate QR codes · Customize styles, fonts, colors & images directly here', '输入链接即刻自动生成二维码 · 直接自定义配色、样式、字体和图片', '貼上連結即刻自動整二維碼 · 直接自訂顏色、款式、字體同圖片'],
+      ['ឈ្មោះផ្ទះសំណាក់ (មុខកាត)', 'Guesthouse Name (Front)', '旅馆名称 (正面)', '旅館名 (正面)'],
+      ['ពាក្យស្លោក / Subtitle', 'Tagline / Subtitle', '标语 / 副标题', '口號 / 副標題'],
+      ['លេខទូរស័ព្ទទំនាក់ទំនង', 'Contact Phone', '联系电话', '聯絡電話'],
+      ['អ៊ីមែល', 'Email', '电子邮箱', '電郵'],
+      ['អាសយដ្ឋានផ្ទះសំណាក់', 'Guesthouse Address', '旅馆地址', '旅館地址'],
+      ['អក្សរជើងកាតឆ្វេង', 'Card Footer Left', '卡片左下文字', '卡片左下角文字'],
+      ['អក្សរជើងកាតស្តាំ', 'Card Footer Right', '卡片右下文字', '卡片右下角文字'],
+      ['ចំណងជើងខ្នងកាត (Back Title)', 'Back Title', '背面标题', '背面標題'],
+      ['អក្សរណែនាំខាងក្រោមខ្នងកាត (Back Footer Note)', 'Back Footer Note', '背面底部说明', '背面底部說明'],
+      ['បង្កើត QR ភ្លាមៗ', 'Generate QR Now', '立即生成二维码', '即刻整二維碼'],
+      ['ជ្រើសរចនាប័ទ្ម & ពណ៌កាត (១០ ម៉ូតប្រណីត)', 'Card Style & Palette (10 Luxury Themes)', '卡片风格与配色 (10款奢华主题)', '卡片款式同配色 (10款豪華主題)'],
+      ['ម៉ូតរៀបចំប្លង់កាត (Layout)', 'Card Layout', '卡片版式 (Layout)', '卡片排版 (Layout)'],
+      ['ប្រភេទ Font អក្សរលើកាត', 'Card Font Family', '卡片字体', '卡片字體'],
+      ['ទំហំអក្សរ', 'Text Scale', '文字大小', '文字大細'],
+      ['ពណ៌ចំណងជើង', 'Title Color', '标题颜色', '標題顏色'],
+      ['ពណ៌ស៊ុម', 'Border Color', '边框颜色', '邊框顏色'],
+      ['ដាក់រូបភាពផ្ទៃខាងក្រោយកាត', 'Upload Card Background', '上传卡片背景图', '上傳卡片背景圖'],
+      ['លុបផ្ទៃ', 'Clear BG', '清除背景', '清除背景'],
+      ['ប្តូរឡូហ្គោលើកាត', 'Custom Card Logo', '更换卡片Logo', '換卡片Logo'],
+      ['ឡូហ្គោដើម', 'Default Logo', '恢复默认Logo', '用返原Logo'],
+      ['រក្សាទុកការកំណត់កាត', 'Save Card Settings', '保存名片设置', '儲存卡片設定'],
+      ['ទាញយករូប HD PNG (មុខ-ខ្នង)', 'Download HD PNG (Front+Back)', '下载高清PNG (正反面)', '下載高清PNG (正反面)'],
+      ['ព្រីន ១ ឈុត (មុខ-ខ្នង)', 'Print 1 Set (Front+Back)', '打印1套 (正反面)', '印1套 (正反面)'],
+      ['ព្រីនសន្លឹក A4 (៨ សន្លឹកកាត់បាន)', 'Print A4 Sheet (8 Cards)', '打印A4纸 (8张可裁剪)', '印A4紙 (8張可裁剪)'],
+      ['មុខកាត (Front · 90mm × 54mm)', 'Front Side (90mm × 54mm)', '正面 (90mm × 54mm)', '正面 (90mm × 54mm)'],
+      ['ខ្នងកាត (Back · QR Telegram + QR ទីតាំងផ្ទះសំណាក់)', 'Back Side (Telegram QR + Map Location QR)', '背面 (Telegram二维码 + 地图定位二维码)', '背面 (Telegram二維碼 + 地圖位置二維碼)'],
+
+      // Settings, Backup & Common Buttons
+      ['ការកំណត់ប្រព័ន្ធ', 'System Settings', '系统设置', '系統設定'],
+      ['រក្សាទុកការកំណត់', 'Save Settings', '保存设置', '儲存設定'],
+      ['រក្សាទុក', 'Save', '保存', '儲存'],
+      ['បោះបង់', 'Cancel', '取消', '取消'],
+      ['បិទ', 'Close', '关闭', '關閉'],
+      ['លុប', 'Delete', '删除', '刪除'],
+      ['កែ', 'Edit', '编辑', '編輯'],
+      ['ព្រីន', 'Print', '打印', '列印'],
+      ['ទាញយក', 'Download', '下载', '下載'],
+      ['ស្វែងរក', 'Search', '搜索', '搜尋'],
+      ['ចម្លងលីង', 'Copy Link', '复制链接', '複製連結'],
+      ['ជោគជ័យ', 'Success', '成功', '成功'],
+      ['កំហុស', 'Error', '错误', '錯誤'],
+      ['ខែ', 'Month', '月份', '月份'],
+      ['ឆ្នាំ', 'Year', '年份', '年份'],
+      ['ថ្ងៃ', 'Days', '天', '日'],
+      ['នាក់', 'Staff', '人', '人'],
+      ['កំណត់សម្គាល់', 'Notes', '备注', '備註'],
+      ['កត់សម្គាល់', 'Note', '备注', '備註'],
+      ['ប្រព័ន្ធបម្រុងទុក (Backup & Restore)', 'Backup & Restore System', '数据备份与恢复系统', '資料備份同還原系統'],
+      ['ជូនពរថ្ងៃខួបកំណើត និងខួបការងារស្វ័យប្រវត្តិ', 'Auto Birthday & Work Anniversary', '自动生日与入职周年祝福', '自動生日同入職周年祝福'],
+      ['ថ្ងៃខែឆ្នាំកំណើត', 'Date of Birth', '出生日期', '出生日期'],
+      ['ថ្ងៃចូលធ្វើការ', 'Hire Start Date', '入职日期', '入職日期'],
+      ['ភេទ', 'Gender', '性别', '性別'],
+      ['ប្រុស', 'Male', '男', '男'],
+      ['ស្រី', 'Female', '女', '女']
+    ].sort((a, b) => b[0].length - a[0].length);
+
+    function translateTextGlobal(str, lang) {
+      if (!str || lang === 'km') return str;
+      const idx = lang === 'en' ? 1 : (lang === 'zh' ? 2 : (lang === 'yue' ? 3 : 0));
+      if (!idx) return str;
+      let out = String(str);
+      // Skip pure numbers, URLs, or ASCII-only strings with no Khmer characters
+      if (!/[\u1780-\u17FF]/.test(out)) return out;
+      for (let i = 0; i < I18N_RAW.length; i++) {
+        const km = I18N_RAW[i][0];
+        if (out.indexOf(km) !== -1) {
+          out = out.split(km).join(I18N_RAW[i][idx]);
+          if (!/[\u1780-\u17FF]/.test(out)) break;
+        }
+      }
+      return out;
+    }
+
+    let I18N_APPLYING = false;
+    function applyI18nToSubtree(root, lang) {
+      if (!root) return;
+      const skipTags = { SCRIPT:1, STYLE:1, TEXTAREA:1, CODE:1 };
+      const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+      let node;
+      while ((node = walk.nextNode())) {
+        if (node.nodeType === 3) {
+          const p = node.parentElement;
+          if (!p || skipTags[p.tagName] || p.id === 'globalLangSelect' || (p.closest && p.closest('#globalLangSelect'))) continue;
+          const cur = node.nodeValue || '';
+          if (!cur.trim()) continue;
+          if (node.__kmOrig === undefined) {
+            if (/[\u1780-\u17FF]/.test(cur)) node.__kmOrig = cur;
+            else continue;
+          }
+          const target = lang === 'km' ? node.__kmOrig : translateTextGlobal(node.__kmOrig, lang);
+          if (node.nodeValue !== target) node.nodeValue = target;
+        } else if (node.nodeType === 1) {
+          if (node.id === 'globalLangSelect') continue;
+          if (node.placeholder !== undefined && node.placeholder) {
+            if (node.__kmPlaceholder === undefined && /[\u1780-\u17FF]/.test(node.placeholder)) node.__kmPlaceholder = node.placeholder;
+            if (node.__kmPlaceholder !== undefined) {
+              const tp = lang === 'km' ? node.__kmPlaceholder : translateTextGlobal(node.__kmPlaceholder, lang);
+              if (node.placeholder !== tp) node.placeholder = tp;
+            }
+          }
+          if (node.title) {
+            if (node.__kmTitle === undefined && /[\u1780-\u17FF]/.test(node.title)) node.__kmTitle = node.title;
+            if (node.__kmTitle !== undefined) {
+              const tt = lang === 'km' ? node.__kmTitle : translateTextGlobal(node.__kmTitle, lang);
+              if (node.title !== tt) node.title = tt;
+            }
+          }
+        }
+      }
+    }
+
+    let I18N_OBSERVER = null;
+    function setGlobalLanguage(lang, silent = false) {
+      if (!['km','en','zh','yue'].includes(lang)) lang = 'km';
+      APP_LANG = lang;
+      localStorage.setItem('nissay_app_lang', lang);
+      document.documentElement.lang = lang === 'yue' ? 'zh-HK' : (lang === 'zh' ? 'zh-CN' : lang);
+      const sel = document.getElementById('globalLangSelect');
+      if (sel && sel.value !== lang) sel.value = lang;
+      I18N_APPLYING = true;
+      try {
+        applyI18nToSubtree(document.body, lang);
+        if (document.__kmDocTitle === undefined) document.__kmDocTitle = document.title;
+        document.title = lang === 'km' ? document.__kmDocTitle : translateTextGlobal(document.__kmDocTitle, lang);
+      } finally {
+        I18N_APPLYING = false;
+      }
+      if (!silent) {
+        const names = { km:'🇰🇭 ខ្មែរ (Khmer)', en:'🇬🇧 English', zh:'🇨🇳 中文 (普通话)', yue:'🇭🇰 廣東話 (粵語)' };
+        toast('🌐 ' + names[lang]);
+      }
+    }
+
+    function initGlobalI18nObserver() {
+      if (I18N_OBSERVER) return;
+      let rafId = 0;
+      I18N_OBSERVER = new MutationObserver(() => {
+        if (I18N_APPLYING || APP_LANG === 'km') return;
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          I18N_APPLYING = true;
+          try { applyI18nToSubtree(document.body, APP_LANG); }
+          finally { I18N_APPLYING = false; }
+        });
+      });
+      I18N_OBSERVER.observe(document.body, { childList: true, subtree: true, characterData: true });
+      const sel = document.getElementById('globalLangSelect');
+      if (sel) sel.value = APP_LANG;
+      if (APP_LANG !== 'km') setGlobalLanguage(APP_LANG, true);
+    }
+
     // Boot
     initLoginPinGate();
+    initGlobalI18nObserver();
     loadState().then(() => {
+      if (APP_LANG !== 'km') setGlobalLanguage(APP_LANG, true);
       checkPosStatus();
       setInterval(() => {
         if (!document.getElementById('tab-attendance').classList.contains('hidden')) refreshQrToken();
