@@ -6,7 +6,7 @@
   <title>ផ្ទះសំណាក់ និស្ស័យប៊ូទិក — Cloud HR & Payroll (GitHub Pages + Google Sheets)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Siemreap&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&family=Siemreap&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
   <style>
@@ -328,13 +328,14 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v9.5</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v9.6</span></div>
           </div>
         </div>
         <div class="row">
           <button id="pinLockBtn" class="btn-sm badge-warn" onclick="openPinModal(null)" title="ចាក់សោ / ដោះសោសិទ្ធិអ្នកបើកប្រាក់ខែ (PIN: 1111)">🔒 សិទ្ធិបើកប្រាក់ (PIN)</button>
           <button id="themeToggleBtn" class="btn-sm" onclick="toggleLightDark()" title="ប្តូរពណ៌ផ្ទៃ ខ្មៅ/ស">☀ ផ្ទៃស (Light)</button>
           <select id="monthSelect" onchange="switchMonth(this.value)" title="ជ្រើសរើសខែ"></select>
+          <button class="btn-sm" style="border-color:#fbbf24;color:#fde68a;background:rgba(212,175,55,.16);" onclick="openBusinessCardModal()" title="បង្កើត កែរូបភាព/Style និងព្រីន Name Card ផ្ទះសំណាក់មាន QR Telegram + QR ទីតាំង">🪪 Name Card (QR)</button>
           <button class="btn-primary" onclick="requireAdminPin(() => openCreateMonthModal(), 'បង្កើតខែថ្មី')">+ បង្កើតខែថ្មី</button>
           <span id="posBadge" class="badge">POS: កំពុងពិនិត្យ...</span>
         </div>
@@ -985,43 +986,138 @@
 
   <!-- MODAL: BUSINESS NAME CARD & LOCATION + TELEGRAM QR STUDIO -->
   <div id="businessCardModal" class="modal-backdrop hidden">
-    <div class="card modal" style="max-width:920px;width:96%;max-height:92vh;overflow:auto;">
+    <div class="card modal" style="max-width:960px;width:96%;max-height:92vh;overflow:auto;">
       <div class="row between no-print" style="margin-bottom:12px;">
         <div>
-          <h3 style="font-size:16px;">🪪 Name Card ផ្ទះសំណាក់ & QR Code (Telegram + ទីតាំងផ្ទះសំណាក់)</h3>
-          <div class="muted">ខ្នាតស្តង់ដារ 90mm × 54mm · Font Khmer OS Siemreap · អាចព្រីន ១ ឈុត ឬសន្លឹក A4 (៨ សន្លឹក) ឬទាញយក PNG</div>
+          <h3 style="font-size:16px;">🪪 Name Card ផ្ទះសំណាក់ & QR Code Studio (Telegram + ទីតាំងផ្ទះសំណាក់)</h3>
+          <div class="muted">បញ្ចូលលីង → បង្កើត QR ស្វ័យប្រវត្តិភ្លាមៗ · Customize ពណ៌/រចនាប័ទ្ម និងរូបភាពផ្ទាល់នៅទីនេះ · Font Khmer OS Siemreap</div>
         </div>
         <button class="btn-sm" onclick="closeModal('businessCardModal')">✕ បិទ</button>
       </div>
-      <div class="grid-2 no-print" style="margin-bottom:12px;gap:10px;">
+      <div class="grid-2 no-print" style="margin-bottom:10px;gap:8px;">
         <div>
-          <label class="muted" style="font-size:12px;">ឈ្មោះផ្ទះសំណាក់</label>
+          <label class="muted" style="font-size:11.5px;">ឈ្មោះផ្ទះសំណាក់ (មុខកាត)</label>
           <input id="bcBizName" type="text" oninput="renderBusinessCardPreview()" style="width:100%;" />
         </div>
         <div>
-          <label class="muted" style="font-size:12px;">ពាក្យស្លោក / Subtitle</label>
+          <label class="muted" style="font-size:11.5px;">ពាក្យស្លោក / Subtitle</label>
           <input id="bcTagline" type="text" oninput="renderBusinessCardPreview()" style="width:100%;" />
         </div>
         <div>
-          <label class="muted" style="font-size:12px;">លេខទូរស័ព្ទទំនាក់ទំនង</label>
+          <label class="muted" style="font-size:11.5px;">លេខទូរស័ព្ទទំនាក់ទំនង</label>
           <input id="bcPhone" type="text" oninput="renderBusinessCardPreview()" style="width:100%;" />
         </div>
         <div>
-          <label class="muted" style="font-size:12px;">អាសយដ្ឋានផ្ទះសំណាក់</label>
+          <label class="muted" style="font-size:11.5px;">អ៊ីមែល</label>
+          <input id="bcEmail" type="text" oninput="renderBusinessCardPreview()" style="width:100%;" />
+        </div>
+        <div style="grid-column:1/-1;">
+          <label class="muted" style="font-size:11.5px;">អាសយដ្ឋានផ្ទះសំណាក់</label>
           <input id="bcAddress" type="text" oninput="renderBusinessCardPreview()" style="width:100%;" />
         </div>
         <div>
-          <label class="muted" style="font-size:12px;">✈ លីង QR Code Telegram (ឧ. https://t.me/+85587888908 ឬ https://t.me/username)</label>
-          <input id="bcTgLink" type="text" oninput="renderBusinessCardPreview()" style="width:100%;" />
+          <label class="muted" style="font-size:11.5px;">អក្សរជើងកាតឆ្វេង (ឧ. ✨ សេវាកម្ម ២៤ ម៉ោង)</label>
+          <input id="bcFooterLeft" type="text" oninput="renderBusinessCardPreview()" style="width:100%;" />
         </div>
         <div>
-          <label class="muted" style="font-size:12px;">📍 លីង QR Code ទីតាំងផ្ទះសំណាក់ (Google Maps)</label>
-          <input id="bcMapLink" type="text" oninput="renderBusinessCardPreview()" style="width:100%;" />
+          <label class="muted" style="font-size:11.5px;">អក្សរជើងកាតស្តាំ (ឧ. NISAI BOUTIQUE)</label>
+          <input id="bcFooterRight" type="text" oninput="renderBusinessCardPreview()" style="width:100%;" />
+        </div>
+        <div>
+          <label class="muted" style="font-size:11.5px;">ចំណងជើងខ្នងកាត (Back Title)</label>
+          <input id="bcBackTitle" type="text" oninput="renderBusinessCardPreview()" style="width:100%;" />
+        </div>
+        <div>
+          <label class="muted" style="font-size:11.5px;">អក្សរណែនាំខាងក្រោមខ្នងកាត (Back Footer Note)</label>
+          <input id="bcBackNote" type="text" oninput="renderBusinessCardPreview()" style="width:100%;" />
         </div>
       </div>
+
+      <!-- DIRECT QR LINK INPUTS (AUTO-GENERATE QR INSTANTLY + OPTIONAL IMAGE UPLOAD) -->
+      <div class="subcard no-print" style="margin-bottom:10px;border-color:rgba(56,189,248,.45);background:rgba(14,165,233,.07);">
+        <div class="row between" style="margin-bottom:8px;">
+          <b style="font-size:13px;color:var(--info);">⚡ លីង QR Code (វាយ ឬ Paste លីង → បង្កើត QR ស្វ័យប្រវត្តិលើកាតភ្លាមៗ)</b>
+          <button class="btn-sm" onclick="renderBusinessCardPreview();toast('⚡ បានបង្កើត QR Code ថ្មីលើកាតរួចរាល់!')">⚡ បង្កើត QR ភ្លាមៗ</button>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div>
+            <label class="muted" style="font-size:11.5px;">✈ លីង Telegram (ឧ. https://t.me/+85587888908)</label>
+            <input id="bcTgLink" type="text" oninput="renderBusinessCardPreview()" placeholder="https://t.me/..." style="width:100%;" />
+            <input id="bcTgLabel" type="text" oninput="renderBusinessCardPreview()" placeholder="ឈ្មោះក្រោម QR Telegram" style="width:100%;margin-top:5px;font-size:12px;" />
+            <div class="row" style="margin-top:5px;gap:6px;">
+              <label class="btn-sm" style="cursor:pointer;font-size:11px;padding:3px 8px;">📷 ឬបញ្ចូលរូប QR Telegram ផ្ទាល់<input type="file" accept="image/*" style="display:none;" onchange="uploadBcCustomImg(event,'tgQrImg')" /></label>
+              <button class="btn-sm" style="font-size:11px;padding:3px 8px;" onclick="clearBcCustomImg('tgQrImg')">↺ ប្រើ QR ពីលីង</button>
+            </div>
+          </div>
+          <div>
+            <label class="muted" style="font-size:11.5px;">📍 លីងទីតាំងផ្ទះសំណាក់ Google Maps (ឧ. https://maps.app.goo.gl/...)</label>
+            <input id="bcMapLink" type="text" oninput="renderBusinessCardPreview()" placeholder="https://www.google.com/maps?q=..." style="width:100%;" />
+            <input id="bcMapLabel" type="text" oninput="renderBusinessCardPreview()" placeholder="ឈ្មោះក្រោម QR ទីតាំង" style="width:100%;margin-top:5px;font-size:12px;" />
+            <div class="row" style="margin-top:5px;gap:6px;">
+              <label class="btn-sm" style="cursor:pointer;font-size:11px;padding:3px 8px;">📷 ឬបញ្ចូលរូប QR ទីតាំងផ្ទាល់<input type="file" accept="image/*" style="display:none;" onchange="uploadBcCustomImg(event,'mapQrImg')" /></label>
+              <button class="btn-sm" style="font-size:11px;padding:3px 8px;" onclick="clearBcCustomImg('mapQrImg')">↺ ប្រើ QR ពីលីង</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STYLE, LAYOUT, FONT, COLOR & IMAGE CUSTOMIZATION DIRECTLY INSIDE NAME CARD STUDIO -->
+      <div class="subcard no-print" style="margin-bottom:12px;border-color:rgba(212,175,55,.45);background:rgba(212,175,55,.07);">
+        <div class="grid-2" style="gap:10px;margin-bottom:8px;">
+          <div>
+            <label class="muted" style="font-size:11.5px;">🎨 ជ្រើសរចនាប័ទ្ម & ពណ៌កាត (១០ ម៉ូតប្រណីត)</label>
+            <select id="bcStyle" onchange="onBcStyleChange()" style="width:100%;">
+              <option value="royal_navy">💙 ១. ខៀវរាជវង្ស & មាស (Royal Navy Gold)</option>
+              <option value="obsidian_gold">🖤 ២. ខ្មៅប្រណីត & មាស (Luxury Black Gold)</option>
+              <option value="emerald_gold">💚 ៣. បៃតងមរកត & មាស (Emerald Boutique)</option>
+              <option value="ivory_gold">🤍 ៤. សភ្លឺប្រណីត & មាស (Pure Ivory Gold)</option>
+              <option value="burgundy_gold">🍷 ៥. ក្រហមរាជវង្ស & មាស (Royal Burgundy)</option>
+              <option value="champagne_pearl">🥂 ៦. សំប៉ាញមាសស្រាល (Champagne Pearl)</option>
+              <option value="sapphire_crystal">💎 ៧. ត្បូងកណ្តៀងខៀវភ្លឺ (Sapphire Crystal)</option>
+              <option value="rose_velvet">🌸 ៨. ផ្កាឈូកមាសប្រណីត (Rose Velvet Gold)</option>
+              <option value="teak_boutique">🪵 ៩. ឈើប្រណីតប៊ូទិក (Warm Boutique Wood)</option>
+              <option value="marble_white">🏛 ១០. ថ្មម៉ាបសប្រណីត (Luxury White Marble)</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" style="font-size:11.5px;">📐 ម៉ូតរៀបចំប្លង់កាត (Layout)</label>
+            <select id="bcLayout" onchange="renderBusinessCardPreview()" style="width:100%;">
+              <option value="classic">ម៉ូតស្តង់ដារ (ឡូហ្គោឆ្វេង · ព័ត៌មានពេញ)</option>
+              <option value="centered">ម៉ូតកណ្តាលប្រណីត (Centered Luxury Crest)</option>
+              <option value="modern_split">ម៉ូតទំនើបចែកពីរ (Modern Split Gold Bar)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row between" style="gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <div style="min-width:190px;flex:1;">
+            <label class="muted" style="font-size:11.5px;">🔤 ប្រភេទ Font អក្សរលើកាត</label>
+            <select id="bcFont" onchange="renderBusinessCardPreview()" style="width:100%;">
+              <option value="'Khmer OS Siemreap','Siemreap',sans-serif">Khmer OS Siemreap (ស្តង់ដារ)</option>
+              <option value="'Khmer OS Muol Light','Moul','Khmer OS Siemreap','Siemreap',serif">Khmer OS Muol Light (អក្សរមូលប្រណីត)</option>
+              <option value="'Kantumruy Pro','Khmer OS Siemreap','Siemreap',sans-serif">Kantumruy Pro (ទំនើប)</option>
+              <option value="'Khmer OS Battambang','Khmer OS Siemreap','Siemreap',sans-serif">Khmer OS Battambang</option>
+            </select>
+          </div>
+          <div style="min-width:140px;">
+            <label class="muted" style="font-size:11.5px;">📏 ទំហំអក្សរ (<span id="bcScaleLbl">100%</span>)</label>
+            <input id="bcTextScale" type="range" min="85" max="125" value="100" oninput="document.getElementById('bcScaleLbl').textContent=this.value+'%';renderBusinessCardPreview()" style="width:100%;" />
+          </div>
+          <div class="row" style="gap:8px;align-items:center;">
+            <label class="muted" style="font-size:11.5px;">ពណ៌ចំណងជើង <input id="bcTitleColor" type="color" value="#fde68a" oninput="renderBusinessCardPreview()" style="width:30px;height:26px;padding:0;border:none;cursor:pointer;" /></label>
+            <label class="muted" style="font-size:11.5px;">ពណ៌ស៊ុម <input id="bcBorderColor" type="color" value="#d4af37" oninput="renderBusinessCardPreview()" style="width:30px;height:26px;padding:0;border:none;cursor:pointer;" /></label>
+          </div>
+        </div>
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <label class="btn-sm" style="cursor:pointer;">🖼 ដាក់រូបភាពផ្ទៃខាងក្រោយកាត<input type="file" accept="image/*" style="display:none;" onchange="uploadBcCustomImg(event,'bgImg')" /></label>
+          <button class="btn-sm" onclick="clearBcCustomImg('bgImg')" title="លុបរូបផ្ទៃខាងក្រោយកាត">✕ លុបផ្ទៃ</button>
+          <label class="btn-sm" style="cursor:pointer;">🏅 ប្តូរឡូហ្គោលើកាត<input type="file" accept="image/*" style="display:none;" onchange="uploadBcCustomImg(event,'customLogo')" /></label>
+          <button class="btn-sm" onclick="clearBcCustomImg('customLogo')" title="ប្រើឡូហ្គោមេរបស់ផ្ទះសំណាក់វិញ">↺ ឡូហ្គោដើម</button>
+        </div>
+      </div>
+
       <div class="row between no-print" style="margin-bottom:14px;gap:8px;flex-wrap:wrap;">
         <div class="row" style="gap:8px;flex-wrap:wrap;">
-          <button class="btn-sm btn-success" onclick="saveBusinessCardSettings()">💾 រក្សាទុកព័ត៌មានកាត</button>
+          <button class="btn-sm btn-success" onclick="saveBusinessCardSettings()">💾 រក្សាទុកការកំណត់កាត</button>
           <button class="btn-sm" style="border-color:#a855f7;color:#c084fc;" onclick="downloadBusinessCardPng()">🖼 ទាញយករូប HD PNG (មុខ-ខ្នង)</button>
         </div>
         <div class="row" style="gap:8px;flex-wrap:wrap;">
@@ -2850,6 +2946,29 @@
       }
     }
 
+    const BC_STYLES = {
+      royal_navy:       { bgCss:'linear-gradient(135deg,#0f1c3f 0%,#1e3a8a 55%,#14224a 100%)', c1:'#0f1c3f', c2:'#1e3a8a', c3:'#14224a', border:'#d4af37', title:'#fde68a', sub:'#dbeafe', text:'#f8fafc', muted:'#e2e8f0', accent:'#fbbf24', backBg:'#ffffff', backBg2:'#eef4ff', backTitle:'#1e3a8a', overlay:'rgba(15,28,63,0.72)' },
+      obsidian_gold:    { bgCss:'linear-gradient(135deg,#09090b 0%,#1f2937 55%,#111827 100%)', c1:'#09090b', c2:'#1f2937', c3:'#111827', border:'#f59e0b', title:'#fcd34d', sub:'#e5e7eb', text:'#ffffff', muted:'#d1d5db', accent:'#fbbf24', backBg:'#ffffff', backBg2:'#fefce8', backTitle:'#111827', overlay:'rgba(9,9,11,0.74)' },
+      emerald_gold:     { bgCss:'linear-gradient(135deg,#022c22 0%,#065f46 55%,#064e3b 100%)', c1:'#022c22', c2:'#065f46', c3:'#064e3b', border:'#d4af37', title:'#fde68a', sub:'#d1fae5', text:'#ecfdf5', muted:'#a7f3d0', accent:'#fbbf24', backBg:'#ffffff', backBg2:'#ecfdf5', backTitle:'#065f46', overlay:'rgba(2,44,34,0.74)' },
+      ivory_gold:       { bgCss:'linear-gradient(135deg,#fffdf7 0%,#fef9ee 55%,#f8f2e4 100%)', c1:'#fffdf7', c2:'#fef9ee', c3:'#f8f2e4', border:'#c99a2e', title:'#1e3a8a', sub:'#475569', text:'#0f172a', muted:'#334155', accent:'#b45309', backBg:'#ffffff', backBg2:'#fef9ee', backTitle:'#1e3a8a', overlay:'rgba(255,253,247,0.82)' },
+      burgundy_gold:    { bgCss:'linear-gradient(135deg,#3b0a18 0%,#7f1d1d 55%,#450a0a 100%)', c1:'#3b0a18', c2:'#7f1d1d', c3:'#450a0a', border:'#e5c158', title:'#fde68a', sub:'#fecdd3', text:'#fff1f2', muted:'#fda4af', accent:'#fbbf24', backBg:'#ffffff', backBg2:'#fff1f2', backTitle:'#7f1d1d', overlay:'rgba(59,10,24,0.74)' },
+      champagne_pearl:  { bgCss:'linear-gradient(135deg,#fdf6e3 0%,#f5e6c4 55%,#ede0c8 100%)', c1:'#fdf6e3', c2:'#f5e6c4', c3:'#ede0c8', border:'#b8860b', title:'#78350f', sub:'#57534e', text:'#1c1917', muted:'#44403c', accent:'#a16207', backBg:'#fffdf7', backBg2:'#fef3c7', backTitle:'#78350f', overlay:'rgba(253,246,227,0.84)' },
+      sapphire_crystal: { bgCss:'linear-gradient(135deg,#0c4a6e 0%,#0284c7 55%,#0369a1 100%)', c1:'#0c4a6e', c2:'#0284c7', c3:'#0369a1', border:'#fde047', title:'#fef08a', sub:'#e0f2fe', text:'#ffffff', muted:'#bae6fd', accent:'#fde047', backBg:'#ffffff', backBg2:'#e0f2fe', backTitle:'#0369a1', overlay:'rgba(12,74,110,0.72)' },
+      rose_velvet:      { bgCss:'linear-gradient(135deg,#4c0519 0%,#9f1239 55%,#881337 100%)', c1:'#4c0519', c2:'#9f1239', c3:'#881337', border:'#fbcfe8', title:'#fde68a', sub:'#fce7f3', text:'#fff1f2', muted:'#fbcfe8', accent:'#fde68a', backBg:'#ffffff', backBg2:'#fdf2f8', backTitle:'#9f1239', overlay:'rgba(76,5,25,0.74)' },
+      teak_boutique:    { bgCss:'linear-gradient(135deg,#27170e 0%,#5c341d 55%,#3b2010 100%)', c1:'#27170e', c2:'#5c341d', c3:'#3b2010', border:'#d9a043', title:'#fde68a', sub:'#f5e0c3', text:'#fffbeb', muted:'#e7d3b7', accent:'#f59e0b', backBg:'#fffdf9', backBg2:'#fef3c7', backTitle:'#5c341d', overlay:'rgba(39,23,14,0.76)' },
+      marble_white:     { bgCss:'linear-gradient(135deg,#ffffff 0%,#f1f5f9 55%,#e2e8f0 100%)', c1:'#ffffff', c2:'#f1f5f9', c3:'#e2e8f0', border:'#334155', title:'#0f172a', sub:'#475569', text:'#0f172a', muted:'#334155', accent:'#1d4ed8', backBg:'#ffffff', backBg2:'#f8fafc', backTitle:'#0f172a', overlay:'rgba(255,255,255,0.84)' }
+    };
+
+    let BC_CUSTOM_MEDIA = { bgImg: '', customLogo: '', tgQrImg: '', mapQrImg: '' };
+
+    function onBcStyleChange() {
+      const k = document.getElementById('bcStyle').value;
+      const st = BC_STYLES[k] || BC_STYLES.royal_navy;
+      if (document.getElementById('bcTitleColor')) document.getElementById('bcTitleColor').value = st.title;
+      if (document.getElementById('bcBorderColor')) document.getElementById('bcBorderColor').value = st.border;
+      renderBusinessCardPreview();
+    }
+
     function getBusinessCardData() {
       const c = (STATE && STATE.config) || {};
       const geo = c.geofence || {};
@@ -2858,94 +2977,234 @@
       const cleanPhone = String(c.phone || '087 888 908').replace(/\s+/g, '').replace(/^0/, '+855');
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem('nissay_business_card_v1') || '{}'); } catch (_) {}
+      const stDef = BC_STYLES[saved.style || 'royal_navy'] || BC_STYLES.royal_navy;
       return {
         bizName: saved.bizName || c.businessName || 'ផ្ទះសំណាក់និស្ស័យប៊ូទិក',
         tagline: saved.tagline || 'NISAI BOUTIQUE · ស្នាក់នៅស្អាត ផាសុកភាព និងសុវត្ថិភាព ២៤ម៉ោង',
         phone: saved.phone || c.phone || '087 888 908',
-        email: c.email || 'nisaiboutiquetpr@gmail.com',
+        email: saved.email || c.email || 'nisaiboutiquetpr@gmail.com',
         address: saved.address || c.address || 'ផ្លូវ ៥០ម៉ែត្រ ភូមិទួលសាលា សង្កាត់ចោមចៅទី២ ខណ្ឌពោធិ៍សែនជ័យ រាជធានីភ្នំពេញ',
+        footerLeft: saved.footerLeft || '✨ សេវាកម្មបម្រើអតិថិជន ២៤ ម៉ោង',
+        footerRight: saved.footerRight || 'NISAI BOUTIQUE',
+        backTitle: saved.backTitle || 'ស្កែន QR Code ទំនាក់ទំនង និងទីតាំង',
+        backNote: saved.backNote || 'សូមស្កែន QR ខាងលើ ដើម្បីឆាត Telegram កក់បន្ទប់ ឬបើកផែនទីមកផ្ទះសំណាក់ផ្ទាល់',
         tgLink: saved.tgLink || ('https://t.me/' + cleanPhone),
+        tgLabel: saved.tgLabel || '✈ Telegram ទំនាក់ទំនង',
         mapLink: saved.mapLink || (`https://www.google.com/maps?q=${lat},${lng}`),
+        mapLabel: saved.mapLabel || '📍 ទីតាំងផ្ទះសំណាក់',
+        style: saved.style || 'royal_navy',
+        layout: saved.layout || 'classic',
+        font: saved.font || "'Khmer OS Siemreap','Siemreap',sans-serif",
+        textScale: Number(saved.textScale || 100),
+        titleColor: saved.titleColor || stDef.title,
+        borderColor: saved.borderColor || stDef.border,
+        bgImg: saved.bgImg || '',
+        customLogo: saved.customLogo || '',
+        tgQrImg: saved.tgQrImg || '',
+        mapQrImg: saved.mapQrImg || '',
         logoUrl: c.logoUrl || ''
       };
     }
 
     function readBusinessCardInputs() {
       const base = getBusinessCardData();
-      const gv = (id, fb) => { const el = document.getElementById(id); return el && el.value.trim() ? el.value.trim() : fb; };
+      const gv = (id, fb) => { const el = document.getElementById(id); return (el && el.value !== undefined && el.value.trim() !== '') ? el.value.trim() : fb; };
+      const st = BC_STYLES[gv('bcStyle', base.style)] || BC_STYLES.royal_navy;
       return {
         bizName: gv('bcBizName', base.bizName),
         tagline: gv('bcTagline', base.tagline),
         phone: gv('bcPhone', base.phone),
-        email: base.email,
+        email: gv('bcEmail', base.email),
         address: gv('bcAddress', base.address),
+        footerLeft: gv('bcFooterLeft', base.footerLeft),
+        footerRight: gv('bcFooterRight', base.footerRight),
+        backTitle: gv('bcBackTitle', base.backTitle),
+        backNote: gv('bcBackNote', base.backNote),
         tgLink: gv('bcTgLink', base.tgLink),
+        tgLabel: gv('bcTgLabel', base.tgLabel),
         mapLink: gv('bcMapLink', base.mapLink),
-        logoUrl: base.logoUrl
+        mapLabel: gv('bcMapLabel', base.mapLabel),
+        style: gv('bcStyle', base.style),
+        layout: gv('bcLayout', base.layout),
+        font: gv('bcFont', base.font),
+        textScale: Number((document.getElementById('bcTextScale') && document.getElementById('bcTextScale').value) || base.textScale || 100),
+        titleColor: gv('bcTitleColor', st.title),
+        borderColor: gv('bcBorderColor', st.border),
+        bgImg: BC_CUSTOM_MEDIA.bgImg || '',
+        customLogo: BC_CUSTOM_MEDIA.customLogo || '',
+        tgQrImg: BC_CUSTOM_MEDIA.tgQrImg || '',
+        mapQrImg: BC_CUSTOM_MEDIA.mapQrImg || '',
+        logoUrl: BC_CUSTOM_MEDIA.customLogo || base.logoUrl
       };
+    }
+
+    function uploadBcCustomImg(ev, key) {
+      const file = ev.target && ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = key === 'bgImg' ? 1100 : 520;
+          const sc = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const cv = document.createElement('canvas');
+          cv.width = Math.round(img.width * sc);
+          cv.height = Math.round(img.height * sc);
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          BC_CUSTOM_MEDIA[key] = cv.toDataURL(key === 'bgImg' ? 'image/jpeg' : 'image/png', 0.88);
+          renderBusinessCardPreview();
+          toast('✓ បានបញ្ចូលរូបភាពលើ Name Card ជោគជ័យ!');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      ev.target.value = '';
+    }
+
+    function clearBcCustomImg(key) {
+      BC_CUSTOM_MEDIA[key] = '';
+      renderBusinessCardPreview();
+      toast('↺ បានកំណត់ត្រឡប់ទៅលំនាំដើមវិញ!');
     }
 
     function saveBusinessCardSettings() {
       const d = readBusinessCardInputs();
-      localStorage.setItem('nissay_business_card_v1', JSON.stringify(d));
+      try {
+        localStorage.setItem('nissay_business_card_v1', JSON.stringify(d));
+      } catch (_) {
+        // Fallback if custom images exceed localStorage quota: save text/style/links
+        localStorage.setItem('nissay_business_card_v1', JSON.stringify({ ...d, bgImg:'', customLogo:'', tgQrImg:'', mapQrImg:'' }));
+      }
       renderBusinessCardPreview();
-      toast('💾 បានរក្សាទុកព័ត៌មាន Name Card និង QR Code រួចរាល់!');
+      toast('💾 បានរក្សាទុកព័ត៌មាន Name Card, ពណ៌ និង QR Code រួចរាល់!');
     }
 
     function openBusinessCardModal() {
       const d = getBusinessCardData();
-      document.getElementById('bcBizName').value = d.bizName;
-      document.getElementById('bcTagline').value = d.tagline;
-      document.getElementById('bcPhone').value = d.phone;
-      document.getElementById('bcAddress').value = d.address;
-      document.getElementById('bcTgLink').value = d.tgLink;
-      document.getElementById('bcMapLink').value = d.mapLink;
+      BC_CUSTOM_MEDIA = { bgImg: d.bgImg || '', customLogo: d.customLogo || '', tgQrImg: d.tgQrImg || '', mapQrImg: d.mapQrImg || '' };
+      const sv = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      sv('bcBizName', d.bizName);
+      sv('bcTagline', d.tagline);
+      sv('bcPhone', d.phone);
+      sv('bcEmail', d.email);
+      sv('bcAddress', d.address);
+      sv('bcFooterLeft', d.footerLeft);
+      sv('bcFooterRight', d.footerRight);
+      sv('bcBackTitle', d.backTitle);
+      sv('bcBackNote', d.backNote);
+      sv('bcTgLink', d.tgLink);
+      sv('bcTgLabel', d.tgLabel);
+      sv('bcMapLink', d.mapLink);
+      sv('bcMapLabel', d.mapLabel);
+      sv('bcStyle', d.style || 'royal_navy');
+      sv('bcLayout', d.layout || 'classic');
+      sv('bcFont', d.font || "'Khmer OS Siemreap','Siemreap',sans-serif");
+      sv('bcTextScale', d.textScale || 100);
+      if (document.getElementById('bcScaleLbl')) document.getElementById('bcScaleLbl').textContent = (d.textScale || 100) + '%';
+      sv('bcTitleColor', d.titleColor);
+      sv('bcBorderColor', d.borderColor);
       renderBusinessCardPreview();
       document.getElementById('businessCardModal').classList.remove('hidden');
     }
 
     function buildBusinessCardHtmlPair(d) {
-      const qrTg = makeQrSvg(d.tgLink, 108);
-      const qrMap = makeQrSvg(d.mapLink, 108);
-      const front = `
-        <div class="bc-card" style="width:90mm;height:54mm;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(135deg,#0f1c3f 0%,#1e3a8a 55%,#14224a 100%);color:#fff;border:2px solid #d4af37;box-shadow:0 10px 26px rgba(0,0,0,.35);padding:4.2mm 4.8mm;display:flex;flex-direction:column;justify-content:space-between;font-family:'Khmer OS Siemreap','Siemreap',sans-serif;page-break-inside:avoid;">
-          <div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(212,175,55,.45);padding-bottom:2.8mm;">
-            ${d.logoUrl ? `<img src="${d.logoUrl}" alt="Logo" style="height:13.5mm;width:auto;max-width:20mm;object-fit:contain;background:transparent;flex-shrink:0;" />` : ''}
-            <div style="min-width:0;">
-              <div style="font-size:13px;font-weight:700;color:#fde68a;line-height:1.35;">${esc(d.bizName)}</div>
-              <div style="font-size:8.5px;color:#dbeafe;line-height:1.35;margin-top:1px;">${esc(d.tagline)}</div>
+      const st = BC_STYLES[d.style] || BC_STYLES.royal_navy;
+      const borderCol = d.borderColor || st.border;
+      const titleCol = d.titleColor || st.title;
+      const sc = (Number(d.textScale || 100)) / 100;
+      const cardFont = d.font || "'Khmer OS Siemreap','Siemreap',sans-serif";
+      const qrTgHtml = d.tgQrImg
+        ? `<img src="${d.tgQrImg}" alt="Telegram QR" style="width:24mm;height:24mm;object-fit:contain;display:block;" />`
+        : makeQrSvg(d.tgLink, 108).replace(/width="108" height="108"/, 'style="width:24mm;height:24mm;display:block;"');
+      const qrMapHtml = d.mapQrImg
+        ? `<img src="${d.mapQrImg}" alt="Location QR" style="width:24mm;height:24mm;object-fit:contain;display:block;" />`
+        : makeQrSvg(d.mapLink, 108).replace(/width="108" height="108"/, 'style="width:24mm;height:24mm;display:block;"');
+      const bgStyle = d.bgImg
+        ? `background-image:linear-gradient(${st.overlay},${st.overlay}),url('${d.bgImg}');background-size:cover;background-position:center;`
+        : `background:${st.bgCss};`;
+
+      let frontInner = '';
+      if (d.layout === 'centered') {
+        frontInner = `
+          <div style="text-align:center;">
+            ${d.logoUrl ? `<img src="${d.logoUrl}" alt="Logo" style="height:13mm;width:auto;max-width:22mm;object-fit:contain;background:transparent;margin:0 auto 1.2mm;display:block;" />` : ''}
+            <div style="font-size:${(13.2*sc).toFixed(1)}px;font-weight:700;color:${titleCol};line-height:1.3;">${esc(d.bizName)}</div>
+            <div style="font-size:${(8.2*sc).toFixed(1)}px;color:${st.sub};line-height:1.3;">${esc(d.tagline)}</div>
+          </div>
+          <div style="text-align:center;font-size:${(8.8*sc).toFixed(1)}px;line-height:1.5;color:${st.text};border-top:1px solid ${borderCol}66;padding-top:1.8mm;">
+            <div><span style="color:${st.accent};font-weight:700;">📞</span> <b>${esc(d.phone)}</b> &middot; <span style="color:${st.accent};">✉</span> ${esc(d.email)}</div>
+            <div style="font-size:${(8.0*sc).toFixed(1)}px;color:${st.muted};">📍 ${esc(d.address)}</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:${(7.5*sc).toFixed(1)}px;color:${titleCol};border-top:1px dashed ${borderCol}66;padding-top:1.2mm;">
+            <span>${esc(d.footerLeft)}</span><span>${esc(d.footerRight)}</span>
+          </div>
+        `;
+      } else if (d.layout === 'modern_split') {
+        frontInner = `
+          <div style="display:flex;height:100%;gap:3.2mm;align-items:center;">
+            <div style="width:26mm;flex-shrink:0;text-align:center;border-right:2px solid ${borderCol};padding-right:2.5mm;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;">
+              ${d.logoUrl ? `<img src="${d.logoUrl}" alt="Logo" style="height:17mm;width:auto;max-width:22mm;object-fit:contain;background:transparent;margin-bottom:2mm;" />` : ''}
+              <div style="font-size:${(8.0*sc).toFixed(1)}px;font-weight:700;color:${titleCol};letter-spacing:.5px;">${esc(d.footerRight)}</div>
+            </div>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+              <div>
+                <div style="font-size:${(12.6*sc).toFixed(1)}px;font-weight:700;color:${titleCol};line-height:1.3;">${esc(d.bizName)}</div>
+                <div style="font-size:${(8.0*sc).toFixed(1)}px;color:${st.sub};margin-top:1px;">${esc(d.tagline)}</div>
+              </div>
+              <div style="font-size:${(8.6*sc).toFixed(1)}px;line-height:1.5;color:${st.text};">
+                <div><span style="color:${st.accent};font-weight:700;">📞</span> <b>${esc(d.phone)}</b></div>
+                <div><span style="color:${st.accent};font-weight:700;">✉</span> ${esc(d.email)}</div>
+                <div style="font-size:${(7.8*sc).toFixed(1)}px;color:${st.muted};"><span style="color:${st.accent};">📍</span> ${esc(d.address)}</div>
+              </div>
+              <div style="font-size:${(7.4*sc).toFixed(1)}px;color:${titleCol};">${esc(d.footerLeft)}</div>
             </div>
           </div>
-          <div style="font-size:9.3px;line-height:1.55;color:#f8fafc;">
-            <div><span style="color:#fbbf24;font-weight:700;">📞 ទូរស័ព្ទ / Telegram៖</span> <b>${esc(d.phone)}</b></div>
-            <div><span style="color:#fbbf24;font-weight:700;">✉ អ៊ីមែល៖</span> ${esc(d.email)}</div>
-            <div style="font-size:8.5px;color:#e2e8f0;margin-top:1px;"><span style="color:#fbbf24;font-weight:700;">📍 អាសយដ្ឋាន៖</span> ${esc(d.address)}</div>
+        `;
+      } else {
+        frontInner = `
+          <div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid ${borderCol}77;padding-bottom:2.8mm;">
+            ${d.logoUrl ? `<img src="${d.logoUrl}" alt="Logo" style="height:13.5mm;width:auto;max-width:20mm;object-fit:contain;background:transparent;flex-shrink:0;" />` : ''}
+            <div style="min-width:0;">
+              <div style="font-size:${(13*sc).toFixed(1)}px;font-weight:700;color:${titleCol};line-height:1.35;">${esc(d.bizName)}</div>
+              <div style="font-size:${(8.5*sc).toFixed(1)}px;color:${st.sub};line-height:1.35;margin-top:1px;">${esc(d.tagline)}</div>
+            </div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:7.8px;color:#fde68a;border-top:1px dashed rgba(212,175,55,.4);padding-top:1.5mm;">
-            <span>✨ សេវាកម្មបម្រើអតិថិជន ២៤ ម៉ោង</span>
-            <span>NISAI BOUTIQUE</span>
+          <div style="font-size:${(9.3*sc).toFixed(1)}px;line-height:1.55;color:${st.text};">
+            <div><span style="color:${st.accent};font-weight:700;">📞 ទូរស័ព្ទ / Telegram៖</span> <b>${esc(d.phone)}</b></div>
+            <div><span style="color:${st.accent};font-weight:700;">✉ អ៊ីមែល៖</span> ${esc(d.email)}</div>
+            <div style="font-size:${(8.5*sc).toFixed(1)}px;color:${st.muted};margin-top:1px;"><span style="color:${st.accent};font-weight:700;">📍 អាសយដ្ឋាន៖</span> ${esc(d.address)}</div>
           </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:${(7.8*sc).toFixed(1)}px;color:${titleCol};border-top:1px dashed ${borderCol}77;padding-top:1.5mm;">
+            <span>${esc(d.footerLeft)}</span>
+            <span>${esc(d.footerRight)}</span>
+          </div>
+        `;
+      }
+
+      const front = `
+        <div class="bc-card" style="width:90mm;height:54mm;border-radius:10px;overflow:hidden;position:relative;${bgStyle}color:${st.text};border:2px solid ${borderCol};box-shadow:0 10px 26px rgba(0,0,0,.35);padding:4.2mm 4.8mm;display:flex;flex-direction:column;justify-content:space-between;font-family:${cardFont} !important;page-break-inside:avoid;">
+          ${frontInner}
         </div>
       `;
       const back = `
-        <div class="bc-card" style="width:90mm;height:54mm;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(160deg,#ffffff 0%,#f8fafc 60%,#eef4ff 100%);color:#0f172a;border:2px solid #d4af37;box-shadow:0 10px 26px rgba(0,0,0,.22);padding:3.2mm 4mm;display:flex;flex-direction:column;justify-content:space-between;font-family:'Khmer OS Siemreap','Siemreap',sans-serif;page-break-inside:avoid;">
-          <div style="text-align:center;font-size:10px;font-weight:700;color:#1e3a8a;border-bottom:1.5px solid #d4af37;padding-bottom:1.5mm;">
-            ${esc(d.bizName)} — ស្កែន QR Code ទំនាក់ទំនង និងទីតាំង
+        <div class="bc-card" style="width:90mm;height:54mm;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(160deg,${st.backBg} 0%,${st.backBg2} 100%);color:#0f172a;border:2px solid ${borderCol};box-shadow:0 10px 26px rgba(0,0,0,.22);padding:3.2mm 4mm;display:flex;flex-direction:column;justify-content:space-between;font-family:${cardFont} !important;page-break-inside:avoid;">
+          <div style="text-align:center;font-size:${(10*sc).toFixed(1)}px;font-weight:700;color:${st.backTitle};border-bottom:1.5px solid ${borderCol};padding-bottom:1.5mm;">
+            ${esc(d.bizName)} — ${esc(d.backTitle)}
           </div>
           <div style="display:flex;justify-content:space-around;align-items:center;gap:8px;margin:1mm 0;">
             <div style="text-align:center;background:#fff;border:1.5px solid #38bdf8;border-radius:8px;padding:2mm 2.6mm;box-shadow:0 3px 8px rgba(14,165,233,.12);">
-              <div style="width:24mm;height:24mm;margin:0 auto;display:flex;align-items:center;justify-content:center;">${qrTg.replace(/width="108" height="108"/, 'style="width:24mm;height:24mm;display:block;"')}</div>
-              <div style="font-size:8.6px;font-weight:700;color:#0369a1;margin-top:1.5mm;">✈ Telegram ទំនាក់ទំនង</div>
-              <div style="font-size:7.4px;color:#475569;">${esc(d.phone)}</div>
+              <div style="width:24mm;height:24mm;margin:0 auto;display:flex;align-items:center;justify-content:center;">${qrTgHtml}</div>
+              <div style="font-size:${(8.6*sc).toFixed(1)}px;font-weight:700;color:#0369a1;margin-top:1.5mm;">${esc(d.tgLabel)}</div>
+              <div style="font-size:${(7.4*sc).toFixed(1)}px;color:#475569;">${esc(d.phone)}</div>
             </div>
             <div style="text-align:center;background:#fff;border:1.5px solid #22c55e;border-radius:8px;padding:2mm 2.6mm;box-shadow:0 3px 8px rgba(34,197,94,.12);">
-              <div style="width:24mm;height:24mm;margin:0 auto;display:flex;align-items:center;justify-content:center;">${qrMap.replace(/width="108" height="108"/, 'style="width:24mm;height:24mm;display:block;"')}</div>
-              <div style="font-size:8.6px;font-weight:700;color:#15803d;margin-top:1.5mm;">📍 ទីតាំងផ្ទះសំណាក់</div>
-              <div style="font-size:7.4px;color:#475569;">Google Maps</div>
+              <div style="width:24mm;height:24mm;margin:0 auto;display:flex;align-items:center;justify-content:center;">${qrMapHtml}</div>
+              <div style="font-size:${(8.6*sc).toFixed(1)}px;font-weight:700;color:#15803d;margin-top:1.5mm;">${esc(d.mapLabel)}</div>
+              <div style="font-size:${(7.4*sc).toFixed(1)}px;color:#475569;">Google Maps</div>
             </div>
           </div>
-          <div style="text-align:center;font-size:7.5px;color:#334155;">
-            សូមស្កែន QR ខាងលើ ដើម្បីឆាត Telegram កក់បន្ទប់ ឬបើកផែនទីមកផ្ទះសំណាក់ផ្ទាល់
+          <div style="text-align:center;font-size:${(7.5*sc).toFixed(1)}px;color:#334155;">
+            ${esc(d.backNote)}
           </div>
         </div>
       `;
@@ -3007,10 +3266,19 @@
 
     async function downloadBusinessCardPng() {
       const d = readBusinessCardInputs();
+      const st = BC_STYLES[d.style] || BC_STYLES.royal_navy;
       toast('🖼 កំពុងបង្កើតរូបភាព Name Card HD PNG...');
       try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (_) {}
-      const logoImg = await loadImgCorsSafe(d.logoUrl || '');
-      const font = '"Khmer OS Siemreap", "Siemreap", "Kantumruy Pro", sans-serif';
+      const [logoImg, bgImgObj, tgQrObj, mapQrObj] = await Promise.all([
+        loadImgCorsSafe(d.logoUrl || ''),
+        loadImgCorsSafe(d.bgImg || ''),
+        loadImgCorsSafe(d.tgQrImg || ''),
+        loadImgCorsSafe(d.mapQrImg || '')
+      ]);
+      const font = d.font || '"Khmer OS Siemreap", "Siemreap", "Kantumruy Pro", sans-serif';
+      const sc = (Number(d.textScale || 100)) / 100;
+      const borderCol = d.borderColor || st.border;
+      const titleCol = d.titleColor || st.title;
       const CW = 1063, CH = 638, gap = 44, pad = 40;
       const canvas = document.createElement('canvas');
       canvas.width = CW + pad * 2;
@@ -3021,58 +3289,97 @@
 
       // FRONT CARD
       const fx = pad, fy = pad;
-      const fg = ctx.createLinearGradient(fx, fy, fx + CW, fy + CH);
-      fg.addColorStop(0, '#0f1c3f'); fg.addColorStop(0.55, '#1e3a8a'); fg.addColorStop(1, '#14224a');
+      ctx.save();
       drawRoundRect(ctx, fx, fy, CW, CH, 26);
-      ctx.fillStyle = fg; ctx.fill();
-      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 6; ctx.stroke();
-
-      let titleX = fx + 54;
-      if (logoImg) {
-        try {
-          const lh = 165, sc = Math.min(lh / logoImg.height, 220 / logoImg.width);
-          const lw = logoImg.width * sc, rh = logoImg.height * sc;
-          ctx.drawImage(logoImg, fx + 48, fy + 44, lw, rh);
-          titleX = fx + 48 + lw + 28;
-        } catch (_) {}
+      ctx.clip();
+      if (bgImgObj) {
+        const bgSc = Math.max(CW / bgImgObj.width, CH / bgImgObj.height);
+        const bw = bgImgObj.width * bgSc, bh = bgImgObj.height * bgSc;
+        ctx.drawImage(bgImgObj, fx + (CW - bw) / 2, fy + (CH - bh) / 2, bw, bh);
+        ctx.fillStyle = st.overlay;
+        ctx.fillRect(fx, fy, CW, CH);
+      } else {
+        const fg = ctx.createLinearGradient(fx, fy, fx + CW, fy + CH);
+        fg.addColorStop(0, st.c1); fg.addColorStop(0.55, st.c2); fg.addColorStop(1, st.c3);
+        ctx.fillStyle = fg; ctx.fillRect(fx, fy, CW, CH);
       }
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#fde68a';
-      ctx.font = `700 42px ${font}`;
-      ctx.fillText(d.bizName, titleX, fy + 118);
-      ctx.fillStyle = '#dbeafe';
-      ctx.font = `500 24px ${font}`;
-      const tagLines = wrapCanvasLines(ctx, d.tagline, fx + CW - titleX - 42).slice(0, 2);
-      tagLines.forEach((ln, i) => ctx.fillText(ln, titleX, fy + 166 + i * 32));
+      ctx.restore();
+      drawRoundRect(ctx, fx, fy, CW, CH, 26);
+      ctx.strokeStyle = borderCol; ctx.lineWidth = 6; ctx.stroke();
 
-      ctx.strokeStyle = 'rgba(212,175,55,0.5)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(fx + 48, fy + 244); ctx.lineTo(fx + CW - 48, fy + 244); ctx.stroke();
+      if (d.layout === 'centered') {
+        if (logoImg) {
+          try {
+            const lh = 148, ls = Math.min(lh / logoImg.height, 210 / logoImg.width);
+            const lw = logoImg.width * ls, rh = logoImg.height * ls;
+            ctx.drawImage(logoImg, fx + (CW - lw) / 2, fy + 34, lw, rh);
+          } catch (_) {}
+        }
+        ctx.textAlign = 'center';
+        ctx.fillStyle = titleCol; ctx.font = `700 ${Math.round(40*sc)}px ${font}`;
+        ctx.fillText(d.bizName, fx + CW / 2, fy + 232);
+        ctx.fillStyle = st.sub; ctx.font = `500 ${Math.round(23*sc)}px ${font}`;
+        ctx.fillText(d.tagline, fx + CW / 2, fy + 272);
+        ctx.strokeStyle = borderCol; ctx.globalAlpha = 0.55; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(fx + 80, fy + 300); ctx.lineTo(fx + CW - 80, fy + 300); ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = st.text; ctx.font = `700 ${Math.round(27*sc)}px ${font}`;
+        ctx.fillText(`📞 ${d.phone}   ·   ✉ ${d.email}`, fx + CW / 2, fy + 356);
+        ctx.fillStyle = st.muted; ctx.font = `500 ${Math.round(23*sc)}px ${font}`;
+        const aLines = wrapCanvasLines(ctx, `📍 ${d.address}`, CW - 110).slice(0, 2);
+        aLines.forEach((ln, i) => ctx.fillText(ln, fx + CW / 2, fy + 408 + i * 34));
+        ctx.textAlign = 'left'; ctx.fillStyle = titleCol; ctx.font = `600 ${Math.round(21*sc)}px ${font}`;
+        ctx.fillText(d.footerLeft, fx + 52, fy + CH - 38);
+        ctx.textAlign = 'right'; ctx.fillText(d.footerRight, fx + CW - 52, fy + CH - 38);
+      } else {
+        let titleX = fx + 54;
+        if (logoImg) {
+          try {
+            const lh = 165, ls = Math.min(lh / logoImg.height, 220 / logoImg.width);
+            const lw = logoImg.width * ls, rh = logoImg.height * ls;
+            ctx.drawImage(logoImg, fx + 48, fy + 44, lw, rh);
+            titleX = fx + 48 + lw + 28;
+          } catch (_) {}
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = titleCol;
+        ctx.font = `700 ${Math.round(42*sc)}px ${font}`;
+        ctx.fillText(d.bizName, titleX, fy + 118);
+        ctx.fillStyle = st.sub;
+        ctx.font = `500 ${Math.round(24*sc)}px ${font}`;
+        const tagLines = wrapCanvasLines(ctx, d.tagline, fx + CW - titleX - 42).slice(0, 2);
+        tagLines.forEach((ln, i) => ctx.fillText(ln, titleX, fy + 166 + i * 32));
 
-      ctx.fillStyle = '#f8fafc'; ctx.font = `700 29px ${font}`;
-      ctx.fillText(`📞 ទូរស័ព្ទ / Telegram៖  ${d.phone}`, fx + 52, fy + 312);
-      ctx.font = `500 26px ${font}`;
-      ctx.fillText(`✉ អ៊ីមែល៖  ${d.email}`, fx + 52, fy + 366);
-      ctx.fillStyle = '#e2e8f0'; ctx.font = `500 24px ${font}`;
-      const addrLines = wrapCanvasLines(ctx, `📍 អាសយដ្ឋាន៖ ${d.address}`, CW - 104).slice(0, 2);
-      addrLines.forEach((ln, i) => ctx.fillText(ln, fx + 52, fy + 422 + i * 36));
+        ctx.strokeStyle = borderCol; ctx.globalAlpha = 0.55; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(fx + 48, fy + 244); ctx.lineTo(fx + CW - 48, fy + 244); ctx.stroke();
+        ctx.globalAlpha = 1;
 
-      ctx.fillStyle = '#fde68a'; ctx.font = `600 22px ${font}`;
-      ctx.fillText('✨ សេវាកម្មបម្រើអតិថិជន ២៤ ម៉ោង', fx + 52, fy + CH - 42);
-      ctx.textAlign = 'right';
-      ctx.fillText('NISAI BOUTIQUE', fx + CW - 52, fy + CH - 42);
+        ctx.fillStyle = st.text; ctx.font = `700 ${Math.round(29*sc)}px ${font}`;
+        ctx.fillText(`📞 ទូរស័ព្ទ / Telegram៖  ${d.phone}`, fx + 52, fy + 312);
+        ctx.font = `500 ${Math.round(26*sc)}px ${font}`;
+        ctx.fillText(`✉ អ៊ីមែល៖  ${d.email}`, fx + 52, fy + 366);
+        ctx.fillStyle = st.muted; ctx.font = `500 ${Math.round(24*sc)}px ${font}`;
+        const addrLines = wrapCanvasLines(ctx, `📍 អាសយដ្ឋាន៖ ${d.address}`, CW - 104).slice(0, 2);
+        addrLines.forEach((ln, i) => ctx.fillText(ln, fx + 52, fy + 422 + i * 36));
+
+        ctx.fillStyle = titleCol; ctx.font = `600 ${Math.round(22*sc)}px ${font}`;
+        ctx.fillText(d.footerLeft, fx + 52, fy + CH - 42);
+        ctx.textAlign = 'right';
+        ctx.fillText(d.footerRight, fx + CW - 52, fy + CH - 42);
+      }
 
       // BACK CARD (DUAL QR CODES)
       const bx = pad, by = pad + CH + gap;
       const bg = ctx.createLinearGradient(bx, by, bx + CW, by + CH);
-      bg.addColorStop(0, '#ffffff'); bg.addColorStop(1, '#eef4ff');
+      bg.addColorStop(0, st.backBg); bg.addColorStop(1, st.backBg2);
       drawRoundRect(ctx, bx, by, CW, CH, 26);
       ctx.fillStyle = bg; ctx.fill();
-      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 6; ctx.stroke();
+      ctx.strokeStyle = borderCol; ctx.lineWidth = 6; ctx.stroke();
 
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#1e3a8a'; ctx.font = `700 32px ${font}`;
-      ctx.fillText(`${d.bizName} — ស្កែន QR Code ទំនាក់ទំនង និងទីតាំង`, bx + CW / 2, by + 64);
-      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 3;
+      ctx.fillStyle = st.backTitle; ctx.font = `700 ${Math.round(32*sc)}px ${font}`;
+      ctx.fillText(`${d.bizName} — ${d.backTitle}`, bx + CW / 2, by + 64);
+      ctx.strokeStyle = borderCol; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(bx + 54, by + 84); ctx.lineTo(bx + CW - 54, by + 84); ctx.stroke();
 
       const qrSize = 290;
@@ -3083,29 +3390,31 @@
       drawRoundRect(ctx, leftBx, boxY, boxW, boxH, 20);
       ctx.fillStyle = '#ffffff'; ctx.fill();
       ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4; ctx.stroke();
-      drawQrOnCanvas(ctx, d.tgLink, leftBx + (boxW - qrSize) / 2, boxY + 24, qrSize);
-      ctx.fillStyle = '#0369a1'; ctx.font = `700 26px ${font}`;
-      ctx.fillText('✈ Telegram ទំនាក់ទំនង', leftBx + boxW / 2, boxY + 356);
-      ctx.fillStyle = '#475569'; ctx.font = `600 22px ${font}`;
+      if (tgQrObj) ctx.drawImage(tgQrObj, leftBx + (boxW - qrSize) / 2, boxY + 24, qrSize, qrSize);
+      else drawQrOnCanvas(ctx, d.tgLink, leftBx + (boxW - qrSize) / 2, boxY + 24, qrSize);
+      ctx.fillStyle = '#0369a1'; ctx.font = `700 ${Math.round(26*sc)}px ${font}`;
+      ctx.fillText(d.tgLabel, leftBx + boxW / 2, boxY + 356);
+      ctx.fillStyle = '#475569'; ctx.font = `600 ${Math.round(22*sc)}px ${font}`;
       ctx.fillText(d.phone, leftBx + boxW / 2, boxY + 394);
 
       // Right QR Box (Location Maps)
       drawRoundRect(ctx, rightBx, boxY, boxW, boxH, 20);
       ctx.fillStyle = '#ffffff'; ctx.fill();
       ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 4; ctx.stroke();
-      drawQrOnCanvas(ctx, d.mapLink, rightBx + (boxW - qrSize) / 2, boxY + 24, qrSize);
-      ctx.fillStyle = '#15803d'; ctx.font = `700 26px ${font}`;
-      ctx.fillText('📍 ទីតាំងផ្ទះសំណាក់', rightBx + boxW / 2, boxY + 356);
-      ctx.fillStyle = '#475569'; ctx.font = `600 22px ${font}`;
+      if (mapQrObj) ctx.drawImage(mapQrObj, rightBx + (boxW - qrSize) / 2, boxY + 24, qrSize, qrSize);
+      else drawQrOnCanvas(ctx, d.mapLink, rightBx + (boxW - qrSize) / 2, boxY + 24, qrSize);
+      ctx.fillStyle = '#15803d'; ctx.font = `700 ${Math.round(26*sc)}px ${font}`;
+      ctx.fillText(d.mapLabel, rightBx + boxW / 2, boxY + 356);
+      ctx.fillStyle = '#475569'; ctx.font = `600 ${Math.round(22*sc)}px ${font}`;
       ctx.fillText('Google Maps', rightBx + boxW / 2, boxY + 394);
 
-      ctx.fillStyle = '#334155'; ctx.font = `600 22px ${font}`;
-      ctx.fillText('សូមស្កែន QR ខាងលើ ដើម្បីឆាត Telegram កក់បន្ទប់ ឬបើកផែនទីមកផ្ទះសំណាក់ផ្ទាល់', bx + CW / 2, by + CH - 34);
+      ctx.fillStyle = '#334155'; ctx.font = `600 ${Math.round(22*sc)}px ${font}`;
+      ctx.fillText(d.backNote, bx + CW / 2, by + CH - 34);
 
       try {
         const a = document.createElement('a');
         a.href = canvas.toDataURL('image/png');
-        a.download = 'Nissay_Boutique_NameCard_QR_Telegram_Location.png';
+        a.download = `Nissay_Boutique_NameCard_${d.style || 'royal_navy'}_QR.png`;
         a.click();
         toast('✓ បានទាញយករូបភាព Name Card HD PNG (មុខ + ខ្នង QR) ជោគជ័យ!');
       } catch (e) {
