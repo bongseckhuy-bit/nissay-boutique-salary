@@ -75,17 +75,49 @@
       body.print-80mm { width: 80mm !important; margin: 0 !important; padding: 0 !important; }
       body.print-80mm .thermal-80mm { border: none !important; width: 76mm !important; margin: 0 !important; padding: 2mm !important; }
     }
-    .sync-pipeline { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 14px; margin-bottom: 12px; border-radius: 14px; background: rgba(15,23,42,.92); border: 1px solid rgba(56,189,248,.35); overflow-x: auto; }
-    .sync-chain { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
-    .sync-node { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; border: 1px solid #334155; background: #1e293b; color: #94a3b8; white-space: nowrap; transition: all .25s ease; }
-    .sync-node.syncing { border-color: #38bdf8; color: #7dd3fc; background: rgba(56,189,248,.16); box-shadow: 0 0 14px rgba(56,189,248,.45); }
-    .sync-node.connected { border-color: rgba(34,197,94,.65); color: #86efac; background: rgba(34,197,94,.14); box-shadow: 0 0 10px rgba(34,197,94,.22); }
-    .sync-node.offline { border-color: rgba(245,158,11,.55); color: #fcd34d; background: rgba(245,158,11,.12); }
-    .sync-wire { width: 28px; height: 3px; background: #334155; border-radius: 999px; position: relative; overflow: hidden; flex-shrink: 0; }
-    .sync-wire.connected { background: rgba(34,197,94,.55); }
-    .sync-wire.connected::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #22c55e, #38bdf8, transparent); animation: syncPulse 2.2s linear infinite; }
-    .sync-wire.syncing { background: rgba(56,189,248,.45); }
-    .sync-wire.syncing::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #38bdf8, #22c55e, transparent); animation: syncPulse 0.65s linear infinite; }
+    .sync-pipeline {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; margin-bottom: 14px; border-radius: 18px;
+      background-color: rgba(13,19,33,0.95);
+      background-image: radial-gradient(rgba(148,163,184,0.22) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid rgba(56,189,248,.38);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.12);
+      overflow-x: auto;
+    }
+    body.theme-ivory .sync-pipeline { background-color: #f8fafc; background-image: radial-gradient(rgba(15,23,42,0.14) 1px, transparent 1px); border-color: #cbd5e1; box-shadow: 0 10px 24px rgba(15,23,42,0.08), inset 0 1px 0 #ffffff; }
+    .sync-chain { display: flex; align-items: center; gap: 0; flex-wrap: nowrap; }
+    .sync-node {
+      position: relative; display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 13px; border-radius: 13px; font-size: 12px; font-weight: 700;
+      border: 1.5px solid #334155;
+      background: linear-gradient(165deg, #1e293b 0%, #0f172a 100%);
+      color: #cbd5e1; white-space: nowrap;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.38), 0 8px 16px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.12);
+      transition: all .25s ease;
+    }
+    .sync-node::before, .sync-node::after {
+      content: ''; position: absolute; width: 9px; height: 9px; border-radius: 50%;
+      background: #0f172a; border: 2px solid #64748b; top: 50%; transform: translateY(-50%);
+    }
+    .sync-node::before { left: -5px; }
+    .sync-node::after { right: -5px; border-color: #ff6d5a; }
+    .sync-node:first-child::before { display: none; }
+    .sync-node:last-child::after { display: none; }
+    .sync-ico { width: 24px; height: 24px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+    .sync-node.syncing { border-color: #38bdf8; color: #7dd3fc; box-shadow: 0 4px 0 #0369a1, 0 0 18px rgba(56,189,248,.45); }
+    .sync-node.connected { border-color: rgba(34,197,94,.7); color: #e2fbe8; box-shadow: 0 4px 0 rgba(21,128,61,0.55), 0 8px 18px rgba(34,197,94,.18), inset 0 1px 0 rgba(255,255,255,0.15); }
+    .sync-node.connected::before, .sync-node.connected::after { border-color: #22c55e; background: #052e16; }
+    .sync-node.offline { border-color: rgba(245,158,11,.65); color: #fcd34d; box-shadow: 0 4px 0 rgba(180,83,9,0.5); }
+    body.theme-ivory .sync-node { background: linear-gradient(165deg, #ffffff 0%, #f1f5f9 100%); color: #0f172a; border-color: #cbd5e1; box-shadow: 0 3px 0 #cbd5e1, 0 6px 14px rgba(15,23,42,0.08); }
+    body.theme-ivory .sync-node.connected { background: linear-gradient(165deg, #ffffff 0%, #f0fdf4 100%); color: #166534; border-color: #22c55e; box-shadow: 0 3px 0 #86efac, 0 6px 14px rgba(34,197,94,0.16); }
+    .sync-wire { width: 42px; height: 26px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; overflow: visible; background: transparent; }
+    .sync-wire svg { width: 42px; height: 26px; overflow: visible; }
+    .sync-wire path { fill: none; stroke: #475569; stroke-width: 2.4; stroke-dasharray: 5 4; }
+    .sync-wire.connected path { stroke: #22c55e; animation: n8nFlow 1.4s linear infinite; }
+    .sync-wire.syncing path { stroke: #38bdf8; animation: n8nFlow 0.55s linear infinite; }
+    .sync-wire circle { fill: #22c55e; }
+    .sync-wire.syncing circle { fill: #38bdf8; }
     .live-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.7); animation: ledPulse 1.6s infinite; flex-shrink: 0; }
     .live-dot.blue { background: #38bdf8; box-shadow: 0 0 0 0 rgba(56,189,248,.75); animation: ledPulseBlue 0.85s infinite; }
     .live-dot.warn { background: #f59e0b; animation: none; }
@@ -260,32 +292,19 @@
     </div>
   </div>
   <div class="container">
-    <!-- CLOUD GITHUB PAGES CONNECTION BAR -->
-    <div id="cloudBar" class="card no-print" style="margin-bottom:12px;border-color:rgba(56,189,248,.45);background:linear-gradient(90deg,rgba(14,165,233,.12),rgba(255,109,90,.08));">
-      <div class="row between" style="gap:10px;">
-        <div class="row" style="gap:8px;">
-          <span id="cloudStatusDot" class="badge badge-info">☁️ GitHub Cloud Mode (Local Backup Ready)</span>
-          <span class="muted">ភ្ជាប់ Google Apps Script Web App URL ដើម្បី Sync ២៤/៧ ជាមួយ Google Sheet & Telegram</span>
-        </div>
-        <div class="row" style="flex:1;max-width:560px;justify-content:flex-end;">
-          <input id="cloudApiInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:220px;" />
-          <button class="btn-primary btn-sm" onclick="connectCloudApi()">☁️ ភ្ជាប់ Cloud</button>
-        </div>
-      </div>
-    </div>
-    <!-- LIVE CLOUD & GOOGLE SHEETS SYNC PIPELINE BAR -->
+    <!-- LIVE N8N-STYLE CLOUD & GOOGLE SHEETS SYNC PIPELINE BAR -->
     <div id="liveSyncBar" class="sync-pipeline no-print">
       <div class="sync-chain">
-        <span id="syncNodeApp" class="sync-node connected"><span id="syncMainDot" class="live-dot"></span> ប្រព័ន្ធប្រាក់ខែ</span>
-        <span id="syncWire1" class="sync-wire connected"></span>
-        <span id="syncNodeCloud" class="sync-node connected">☁️ Cloud API</span>
-        <span id="syncWire2" class="sync-wire connected"></span>
-        <span id="syncNodeSheet" class="sync-node connected">📊 Google Sheet (6 ខែ)</span>
-        <span id="syncWire3" class="sync-wire connected"></span>
-        <span id="syncNodeTg" class="sync-node connected">✈ Telegram 2 Bots</span>
+        <span id="syncNodeApp" class="sync-node connected"><span class="sync-ico" style="background:rgba(255,109,90,.2);color:#ff6d5a;">💼</span><span id="syncMainDot" class="live-dot"></span><span>ប្រព័ន្ធប្រាក់ខែ</span></span>
+        <span id="syncWire1" class="sync-wire connected"><svg viewBox="0 0 42 26"><path d="M 0 13 C 14 13, 28 13, 42 13"/><circle r="3.2"><animateMotion dur="1.6s" repeatCount="indefinite" path="M 0 13 L 42 13"/></circle></svg></span>
+        <span id="syncNodeCloud" class="sync-node connected"><span class="sync-ico" style="background:rgba(56,189,248,.2);color:#38bdf8;">☁️</span><span>Cloud API</span></span>
+        <span id="syncWire2" class="sync-wire connected"><svg viewBox="0 0 42 26"><path d="M 0 13 C 14 13, 28 13, 42 13"/><circle r="3.2"><animateMotion dur="1.6s" begin="0.4s" repeatCount="indefinite" path="M 0 13 L 42 13"/></circle></svg></span>
+        <span id="syncNodeSheet" class="sync-node connected"><span class="sync-ico" style="background:rgba(34,197,94,.2);color:#22c55e;">📊</span><span id="syncSheetTxt">Google Sheet (6 ខែ)</span></span>
+        <span id="syncWire3" class="sync-wire connected"><svg viewBox="0 0 42 26"><path d="M 0 13 C 14 13, 28 13, 42 13"/><circle r="3.2"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M 0 13 L 42 13"/></circle></svg></span>
+        <span id="syncNodeTg" class="sync-node connected"><span class="sync-ico" style="background:rgba(168,85,247,.2);color:#c084fc;">✈</span><span>Telegram 2 Bots</span></span>
       </div>
-      <div class="row" style="gap:8px;flex-wrap:nowrap;">
-        <span id="liveSyncLabel" style="font-size:12px;color:#86efac;font-weight:600;white-space:nowrap;">🟢 ភ្ជាប់រួចរាល់ · ត្រៀម Sync</span>
+      <div class="row" style="gap:10px;flex-wrap:nowrap;">
+        <span id="liveSyncLabel" style="font-size:12px;color:#86efac;font-weight:700;white-space:nowrap;">🟢 ភ្ជាប់រួចរាល់ · ត្រៀម Sync</span>
         <button class="btn-sm btn-primary" onclick="syncToCloudSheet()" style="white-space:nowrap;">🔄 Sync ឥឡូវ</button>
       </div>
     </div>
@@ -297,7 +316,7 @@
           <div id="headerLogoBox" class="avatar" style="width:48px;height:48px;font-size:18px;overflow:hidden;">NB</div>
           <div>
             <h1 style="font-size:18px;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 7px;font-size:11px;">🚀 ជំនាន់ v9.0</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 7px;font-size:11px;">🚀 ជំនាន់ v9.1</span></div>
           </div>
         </div>
         <div class="row">
@@ -714,6 +733,19 @@
 
     <!-- TAB 6: POS SYNC & SETTINGS -->
     <section id="tab-sync" class="hidden no-print" style="margin-top:14px;">
+    <!-- CLOUD GITHUB PAGES CONNECTION BAR -->
+    <div id="cloudBar" class="card no-print" style="margin-bottom:12px;border-color:rgba(56,189,248,.45);background:linear-gradient(90deg,rgba(14,165,233,.12),rgba(255,109,90,.08));">
+      <div class="row between" style="gap:10px;">
+        <div class="row" style="gap:8px;">
+          <span id="cloudStatusDot" class="badge badge-info">☁️ GitHub Cloud Mode (Local Backup Ready)</span>
+          <span class="muted">ភ្ជាប់ Google Apps Script Web App URL ដើម្បី Sync ២៤/៧ ជាមួយ Google Sheet & Telegram</span>
+        </div>
+        <div class="row" style="flex:1;max-width:560px;justify-content:flex-end;">
+          <input id="cloudApiInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:220px;" />
+          <button class="btn-primary btn-sm" onclick="connectCloudApi()">☁️ ភ្ជាប់ Cloud</button>
+        </div>
+      </div>
+    </div>
       <div class="grid-2">
         <div class="card">
           <h3 style="font-size:15px;margin-bottom:10px;">ភ្ជាប់ និង Sync ជាមួយ POS (`nissay-boutique-pos`)</h3>
@@ -1607,8 +1639,8 @@
         if (!data || !data.ok) throw new Error((data && data.error) || 'ទិន្នន័យមិនត្រឹមត្រូវ');
         STATE = data;
         CURRENT_MONTH = STATE.monthKey;
-        const shNode = document.getElementById('syncNodeSheet');
-        if (shNode && STATE.availableMonths) shNode.textContent = `📊 Google Sheet (${STATE.availableMonths.length} ខែ)`;
+        const shNode = document.getElementById('syncSheetTxt') || document.getElementById('syncNodeSheet');
+        if (shNode && STATE.availableMonths) shNode.textContent = `Google Sheet (${STATE.availableMonths.length} ខែ)`;
         const prefTheme = localStorage.getItem('nissay_ui_theme') || (STATE.config.themePreset === 'royal_gold' ? 'n8n_dark' : (STATE.config.themePreset || 'n8n_dark'));
         applyTheme(prefTheme);
         renderAll();
