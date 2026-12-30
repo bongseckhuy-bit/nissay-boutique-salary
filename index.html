@@ -11,29 +11,41 @@
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
   <style>
     :root {
-      /* Authentic n8n Studio Dark Theme */
-      --bg: #14171f;
-      --surface: rgba(30, 34, 46, 0.94);
-      --surface-2: rgba(22, 26, 36, 0.92);
-      --border: rgba(255, 109, 90, 0.24);
+      /* Executive Luxury n8n 3D Dark Theme */
+      --bg: #0b1120;
+      --surface: rgba(20, 28, 48, 0.94);
+      --surface-2: rgba(14, 21, 38, 0.92);
+      --border: rgba(99, 102, 241, 0.30);
       --text: #f8fafc;
       --muted: #94a3b8;
       --primary: #ff6d5a;
       --primary-fg: #ffffff;
-      --accent-gold: #f5b942;
+      --accent-gold: #fbbf24;
       --success: #22c55e;
       --warning: #f59e0b;
       --danger: #ef4444;
       --info: #38bdf8;
       --app-font: 'Khmer OS Siemreap', 'Siemreap', 'Kantumruy Pro', system-ui, sans-serif;
     }
-    body.theme-royal_gold { --bg:#0b1120; --surface:rgba(20,30,52,.94); --surface-2:rgba(15,23,42,.88); --border:rgba(212,175,55,.26); --text:#f8fafc; --muted:#94a3b8; --primary:#d4af37; --primary-fg:#0b1120; }
-    body.theme-emerald { --bg:#052e2b; --surface:rgba(6,78,59,.9); --surface-2:rgba(4,47,46,.86); --border:rgba(52,211,153,.28); --text:#ecfdf5; --muted:#a7f3d0; --primary:#10b981; --primary-fg:#022c22; }
-    body.theme-ivory { --bg:#eef2f9; --surface:linear-gradient(165deg,#ffffff 0%,#f8fafc 100%); --surface-2:#f1f5f9; --border:#d5dfee; --text:#0f172a; --muted:#475569; --primary:#ea580c; --primary-fg:#ffffff; background-image: radial-gradient(circle at 12% 10%, rgba(234,88,12,.09), transparent 36%), radial-gradient(circle at 88% 12%, rgba(14,165,233,.10), transparent 38%), radial-gradient(rgba(15,23,42,0.06) 1px, transparent 1px); }
-    body.theme-ivory .card { background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%); box-shadow: 0 12px 28px rgba(15,23,42,0.08), 0 3px 8px rgba(15,23,42,0.05), inset 0 1px 0 rgba(255,255,255,0.95); }
-    body.theme-ivory .subcard { background: linear-gradient(165deg, #ffffff 0%, #f1f5f9 100%); box-shadow: 0 6px 16px rgba(15,23,42,0.06), inset 0 1px 0 #ffffff; }
-    body.theme-ivory .tab-btn { background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); color: #334155; box-shadow: 0 3px 0 #cbd5e1, 0 6px 14px rgba(15,23,42,0.07); border-color: #cbd5e1; }
-    body.theme-ivory .tab-btn.active { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: #ffffff; box-shadow: 0 4px 0 #c2410c, 0 10px 22px rgba(234,88,12,0.32); }
+    body.theme-royal_gold { --bg:#0b1120; --surface:rgba(20,30,52,.94); --surface-2:rgba(15,23,42,.88); --border:rgba(212,175,55,.32); --text:#f8fafc; --muted:#94a3b8; --primary:#d4af37; --primary-fg:#0b1120; }
+    body.theme-emerald { --bg:#052e2b; --surface:rgba(6,78,59,.9); --surface-2:rgba(4,47,46,.86); --border:rgba(52,211,153,.32); --text:#ecfdf5; --muted:#a7f3d0; --primary:#10b981; --primary-fg:#022c22; }
+    body.theme-ivory {
+      --bg:#e9f0fa; --surface:linear-gradient(165deg,#ffffff 0%,#f4f8ff 100%); --surface-2:#f1f6fd; --border:#c7d8f2; --text:#0f172a; --muted:#475569; --primary:#4f46e5; --primary-fg:#ffffff;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(79,70,229,.14), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(14,165,233,.15), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(249,115,22,.10), transparent 40%),
+        radial-gradient(rgba(30,58,138,0.08) 1px, transparent 1px);
+    }
+    body.theme-ivory .card { background: linear-gradient(165deg, #ffffff 0%, #f5f9ff 100%); border-color: #c7d8f2; box-shadow: 0 14px 32px rgba(30,58,138,0.09), 0 4px 10px rgba(30,58,138,0.05), inset 0 1px 0 #ffffff; }
+    body.theme-ivory .subcard { background: linear-gradient(165deg, #ffffff 0%, #edf4ff 100%); border-color: #c7d8f2; box-shadow: 0 6px 18px rgba(30,58,138,0.07), inset 0 1px 0 #ffffff; }
+    body.theme-ivory .tab-btn { background: linear-gradient(180deg, #ffffff 0%, #eef4ff 100%); color: #1e293b; box-shadow: 0 4px 0 #bfd3f2, 0 7px 16px rgba(30,58,138,0.09); border-color: #bfd3f2; }
+    body.theme-ivory .tab-btn:hover { border-color: #6366f1; color: #3730a3; }
+    body.theme-ivory .tab-btn.active { background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%); color: #ffffff; border-color: rgba(255,255,255,.35); box-shadow: 0 4px 0 #312e81, 0 12px 24px rgba(79,70,229,0.34), inset 0 1px 0 rgba(255,255,255,.35); }
+    body.theme-ivory .btn-primary { background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%); box-shadow: 0 4px 0 #312e81, 0 10px 22px rgba(79,70,229,0.30), inset 0 1px 0 rgba(255,255,255,.32); }
+    body.theme-ivory h1 { color: #0f172a; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; justify-content: center; min-width: 68px; height: 74px; background: transparent; border: none; border-radius: 0; padding: 0; flex-shrink: 0; }
+    .brand-logo-wrap img { height: 74px; width: auto; max-width: 195px; object-fit: contain; background: transparent !important; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.22)); }
     body.theme-ivory .sync-pipeline { background: #ffffff; border-color: #cbd5e1; }
     body.theme-ivory .sync-node { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
     body.theme-ivory .sync-node.connected { background: #dcfce7; border-color: #22c55e; color: #166534; }
@@ -313,10 +325,10 @@
     <div class="card no-print">
       <div class="row between">
         <div class="row" style="gap:12px;">
-          <div id="headerLogoBox" class="avatar" style="width:48px;height:48px;font-size:18px;overflow:hidden;">NB</div>
+          <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
-            <h1 style="font-size:18px;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 7px;font-size:11px;">🚀 ជំនាន់ v9.1</span></div>
+            <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v9.2</span></div>
           </div>
         </div>
         <div class="row">
@@ -829,11 +841,15 @@
         </div>
         <div class="grid-3" style="margin-bottom:10px;">
           <div>
-            <label class="muted">🏷 ឡូហ្គោក្រុមហ៊ុន (បង្ហាញលើកាត, ប័ណ្ណប្រាក់ខែ, QR)</label>
+            <label class="muted">🏷 ឡូហ្គោក្រុមហ៊ុន (ធំច្បាស់ · ផ្ទៃថ្លា PNG ស្វ័យប្រវត្តិ · គ្មានផ្ទៃខាងក្រោយ)</label>
             <div class="row" style="margin-top:4px;">
               <input id="cfgLogoFile" type="file" accept="image/*" style="flex:1;min-width:120px;" onchange="uploadLogoImage(this)" />
               <button class="btn-sm btn-danger" onclick="clearLogoImage()">លុប Logo</button>
             </div>
+            <label class="row muted" style="font-size:11.5px;margin-top:5px;cursor:pointer;">
+              <input id="cfgLogoRemoveBg" type="checkbox" checked />
+              <span>✨ លុបផ្ទៃខាងក្រោយ (ខ្មៅ/ស) ចេញពី Logo ដោយស្វ័យប្រវត្តិពេលផ្ទុកឡើង (Transparent PNG)</span>
+            </label>
           </div>
           <div>
             <label class="muted">☀ ម៉ោងវេនថ្ងៃ (ចូល – ចេញ)</label>
@@ -1567,11 +1583,72 @@
       await fetch('/api/background/save', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ clear: true }) });
       STATE.config.bgImageUrl = ''; applyBgImage(''); toast('បានលុបរូបភាព Background!');
     }
+    function processLogoToTransparentPng(file, maxSize = 680, autoRemoveBg = true) {
+      return new Promise((resolve) => {
+        const rd = new FileReader();
+        rd.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const cv = document.createElement('canvas');
+            cv.width = Math.max(1, Math.round(img.width * scale));
+            cv.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = cv.getContext('2d');
+            ctx.clearRect(0, 0, cv.width, cv.height);
+            ctx.drawImage(img, 0, 0, cv.width, cv.height);
+            if (autoRemoveBg) {
+              try {
+                const imd = ctx.getImageData(0, 0, cv.width, cv.height);
+                const d = imd.data, w = cv.width, h = cv.height;
+                let transp = 0;
+                for (let i = 3; i < d.length; i += 4) if (d[i] < 200) transp++;
+                // Only strip outer solid background if image is opaque (not already transparent PNG)
+                if (transp < (w * h * 0.04)) {
+                  const corners = [0, (w - 1) * 4, (h - 1) * w * 4, ((h - 1) * w + (w - 1)) * 4];
+                  let br = 0, bg = 0, bb = 0;
+                  corners.forEach(idx => { br += d[idx]; bg += d[idx + 1]; bb += d[idx + 2]; });
+                  br /= 4; bg /= 4; bb /= 4;
+                  const isNearBg = (idx, tol = 46) =>
+                    Math.abs(d[idx] - br) <= tol && Math.abs(d[idx + 1] - bg) <= tol && Math.abs(d[idx + 2] - bb) <= tol;
+                  // Flood-fill from all 4 outer borders so interior logo colors are NEVER damaged!
+                  const visited = new Uint8Array(w * h);
+                  const queue = [];
+                  const push = (x, y) => {
+                    const p = y * w + x;
+                    if (visited[p]) return;
+                    if (isNearBg(p * 4, 48)) { visited[p] = 1; queue.push(p); }
+                  };
+                  for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+                  for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+                  let head = 0;
+                  while (head < queue.length) {
+                    const p = queue[head++];
+                    d[p * 4 + 3] = 0;
+                    const x = p % w, y = (p - x) / w;
+                    if (x > 0) push(x - 1, y);
+                    if (x < w - 1) push(x + 1, y);
+                    if (y > 0) push(x, y - 1);
+                    if (y < h - 1) push(x, y + 1);
+                  }
+                  ctx.putImageData(imd, 0, 0);
+                }
+              } catch {}
+            }
+            resolve(cv.toDataURL('image/png'));
+          };
+          img.src = rd.result;
+        };
+        rd.readAsDataURL(file);
+      });
+    }
+
     async function uploadLogoImage(input) {
       if (!input.files || !input.files[0]) return;
-      const logoBase64 = await resizeImageToDataUrl(input.files[0], 420);
+      const autoRm = !document.getElementById('cfgLogoRemoveBg') || document.getElementById('cfgLogoRemoveBg').checked;
+      toast('✨ កំពុងរៀបចំ Logo ផ្ទៃថ្លា (Transparent PNG)...');
+      const logoBase64 = await processLogoToTransparentPng(input.files[0], 680, autoRm);
       const r = await (await fetch('/api/logo/save', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ logoBase64 }) })).json();
-      if (r.ok) { STATE.config.logoUrl = r.logoUrl; renderAll(); toast('✓ បានដាក់ឡូហ្គោក្រុមហ៊ុនលើកាត ប័ណ្ណប្រាក់ខែ និង QR រួចរាល់!'); }
+      if (r.ok) { STATE.config.logoUrl = r.logoUrl; renderAll(); toast('✓ បានដាក់ឡូហ្គោធំផ្ទៃថ្លា (Transparent PNG) រួចរាល់!'); }
     }
     async function clearLogoImage() {
       await fetch('/api/logo/save', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ clear: true }) });
@@ -1665,7 +1742,13 @@
     function renderAll() {
       const hLogo = document.getElementById('headerLogoBox');
       if (hLogo) {
-        hLogo.innerHTML = STATE.config.logoUrl ? `<img src="${STATE.config.logoUrl}" alt="Logo" style="width:100%;height:100%;object-fit:cover;"/>` : 'NB';
+        if (STATE.config.logoUrl) {
+          hLogo.className = 'brand-logo-wrap';
+          hLogo.innerHTML = `<img src="${STATE.config.logoUrl}" alt="Logo"/>`;
+        } else {
+          hLogo.className = 'brand-logo-wrap';
+          hLogo.innerHTML = `<div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div>`;
+        }
       }
       // Month selector
       const sel = document.getElementById('monthSelect');
@@ -2271,7 +2354,7 @@
       }
       document.getElementById('payslipPaper').innerHTML = `
         <div style="background:#3c5e8f;color:#fff;padding:12px 16px;border-radius:8px;text-align:center;">
-          ${c.logoUrl ? `<img src="${c.logoUrl}" alt="Logo" style="height:46px;max-width:140px;object-fit:contain;margin-bottom:4px;border-radius:6px;background:#fff;padding:2px;"/>` : ''}
+          ${c.logoUrl ? `<img src="${c.logoUrl}" alt="Logo" style="height:72px;max-width:190px;object-fit:contain;margin-bottom:6px;background:transparent;"/>` : ''}
           <div style="font-size:18px;font-weight:700;">${esc(c.businessName)}</div>
           <div style="font-size:11.5px;opacity:.9;">ទូរស័ព្ទ / Telegram៖ ${esc(c.phone)} | អ៊ីមែល៖ ${esc(c.email)}</div>
           <div style="font-size:11px;opacity:.85;">អាសយដ្ឋាន៖ ${esc(c.address)}</div>
@@ -2435,7 +2518,7 @@
       document.getElementById('idCardBody').innerHTML = `
         <div class="idcard-frame">
           <div style="background:linear-gradient(90deg,#d4af37,#f5d76e);color:#0b1120;padding:12px 16px;text-align:center;">
-            ${c.logoUrl ? `<img src="${c.logoUrl}" alt="Logo" style="height:36px;max-width:110px;object-fit:contain;margin-bottom:4px;border-radius:6px;background:#fff;padding:2px;"/>` : ''}
+            ${c.logoUrl ? `<img src="${c.logoUrl}" alt="Logo" style="height:54px;max-width:150px;object-fit:contain;margin-bottom:5px;background:transparent;"/>` : ''}
             <div style="font-weight:700;font-size:15px;">${esc(c.businessName)}</div>
             <div style="font-size:10.5px;letter-spacing:1.2px;font-weight:600;">EMPLOYEE IDENTIFICATION CARD</div>
           </div>
@@ -3475,7 +3558,7 @@
 
       box.innerHTML = `
         <div style="background:#1e3a8a;color:#fff;padding:12px 16px;border-radius:8px;text-align:center;">
-          ${c.logoUrl ? `<img src="${c.logoUrl}" alt="Logo" style="height:44px;max-width:140px;object-fit:contain;margin-bottom:4px;border-radius:6px;background:#fff;padding:2px;"/>` : ''}
+          ${c.logoUrl ? `<img src="${c.logoUrl}" alt="Logo" style="height:72px;max-width:190px;object-fit:contain;margin-bottom:6px;background:transparent;"/>` : ''}
           <div style="font-size:18px;font-weight:700;">${esc(c.businessName)}</div>
           <div style="font-size:11.5px;opacity:.9;">${esc(c.address)} · ទូរស័ព្ទ៖ ${esc(c.phone)}</div>
         </div>
@@ -3815,7 +3898,7 @@
       const totDed  = Number(r.absenceDeduction||0)+Number(r.otherDeduction||0)+Number(r.loan||0);
       const box = document.getElementById('thermal80Paper');
       box.innerHTML = `
-        ${c.logoUrl ? `<div style="text-align:center;margin-bottom:4px;"><img src="${c.logoUrl}" style="height:36px;max-width:100px;object-fit:contain;"/></div>` : ''}
+        ${c.logoUrl ? `<div style="text-align:center;margin-bottom:6px;"><img src="${c.logoUrl}" style="height:54px;max-width:140px;object-fit:contain;background:transparent;"/></div>` : ''}
         <div style="text-align:center;font-weight:700;font-size:13px;">${esc(c.businessName)}</div>
         <div style="text-align:center;font-size:10px;">Tel: ${esc(c.phone)}</div>
         <div style="text-align:center;font-weight:700;margin-top:4px;">ប័ណ្ណបើកប្រាក់ខែ ${m.khMonth} ${m.year}</div>
