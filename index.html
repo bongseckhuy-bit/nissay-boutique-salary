@@ -328,7 +328,7 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v9.2</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v9.3</span></div>
           </div>
         </div>
         <div class="row">
@@ -891,15 +891,25 @@
         </div>
 
         <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
-        <h3 style="font-size:15px;margin-bottom:8px;">💾 ប្រព័ន្ធ Backup & Restore ទិន្នន័យពេញលេញ (ទាញយក & Import ចូលវិញ)</h3>
-        <div class="muted" style="margin-bottom:10px;">ទាញយកឯកសារ Backup JSON (រួមទាំងគ្រប់ខែ បុគ្គលិកទាំងអស់ និងកំណត់ត្រាវត្តមាន) ឬ Import ឯកសារ Backup ចាស់ចូលប្រព័ន្ធវិញបានគ្រប់ពេលដោយសុវត្ថិភាព។</div>
-        <div class="row" style="gap:10px;">
-          <button class="btn-success" onclick="exportFullBackupJson()">⬇ ទាញយក Backup JSON ទាំងអស់</button>
-          <label class="btn-primary" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:9px;cursor:pointer;">
-            ⬆ Import / Restore Backup JSON វិញ
-            <input id="importBackupInput" type="file" accept=".json,application/json" style="display:none;" onchange="importFullBackupJson(this)" />
-          </label>
+        <h3 style="font-size:15px;margin-bottom:8px;">💾 ប្រព័ន្ធ Backup & Restore ទិន្នន័យទាំងស្រុង (Local JSON + Google Drive Cloud)</h3>
+        <div class="muted" style="margin-bottom:10px;">រក្សាទុកទិន្នន័យទាំងអស់ ១០០% (ប្រាក់ខែគ្រប់ខែ · បុគ្គលិក · តារាងរាប់បន្ទប់ · វត្តមាន · KPI & ដំឡើងប្រាក់ខែ) និង Upload/Restore ចូលវិញបានគ្រប់ពេលដោយសុវត្ថិភាព (ទាមទារ PIN)។</div>
+        <div class="row" style="gap:10px;margin-bottom:8px;">
+          <button class="btn-success" onclick="exportFullBackupJson()">⬇ ទាញយក Backup JSON ទាំងស្រុង</button>
+          <button class="btn-primary" onclick="backupToGoogleDrive()">☁️ Backup ទុកក្នុង Google Drive ឥឡូវ</button>
+          <button class="btn-sm" style="border-color:rgba(245,158,11,.6);color:#fbbf24;" onclick="requireFreshPin(() => document.getElementById('importBackupInput').click(), 'Upload & Restore ឯកសារ Backup ចូលប្រព័ន្ធ (ទាមទារ PIN)')">⬆ Upload / Restore Backup វិញ (PIN)</button>
+          <input id="importBackupInput" type="file" accept=".json,application/json" style="display:none;" onchange="importFullBackupJson(this)" />
         </div>
+        <div id="driveBackupStatus" class="muted" style="font-size:12px;"></div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+        <h3 style="font-size:15px;margin-bottom:8px;">🎂 ប្រព័ន្ធជូនពរថ្ងៃខួបកំណើត & ខួបការងារស្វ័យប្រវត្តិចូលគ្រុប Telegram (Cloud ២៤/៧)</h3>
+        <div class="muted" style="margin-bottom:10px;">ពេលបុគ្គលិកដល់ <strong>ថ្ងៃខួបកំណើត (DOB)</strong> ឬ <strong>ខួបឆ្នាំចូលធ្វើការ (Start Date)</strong> Bot <code>@nisai_ai_employer_bot</code> នឹងផ្ញើសារជូនពរចូលគ្រុបបុគ្គលិកដោយស្វ័យប្រវត្តិរៀងរាល់ម៉ោង ០៧:០០ ព្រឹក (ដំណើរការលើ Cloud ២៤/៧ ទោះបិទកុំព្យូទ័រ!)។</div>
+        <div class="row" style="gap:10px;margin-bottom:10px;">
+          <button class="btn-primary" onclick="enableCloudCelebrationTrigger()">⚡ បើក Auto ២៤/៧ លើ Cloud (07:00 ព្រឹករាល់ថ្ងៃ)</button>
+          <button class="btn-success btn-sm" onclick="runCelebrationCheckNow()">🎂 ពិនិត្យ & ផ្ញើសារជូនពរថ្ងៃនេះ</button>
+          <span id="celebrationTriggerBadge" class="badge badge-info">ត្រៀមដំណើរការ ២៤/៧</span>
+        </div>
+        <div id="upcomingCelebrationsBox" class="table-wrap"></div>
       </div>
     </section>
   </div>
@@ -1490,6 +1500,9 @@
           const bk = body.backup;
           if (!bk || !bk.employees || !bk.months) return jsonResp({ ok:false, error:'ឯកសារ Backup មិនត្រឹមត្រូវទេ!' });
           db.employees = bk.employees; db.months = bk.months;
+          if (bk.roomLogs) db.roomLogs = bk.roomLogs;
+          if (Array.isArray(bk.hrKpiLogs)) db.hrKpiLogs = bk.hrKpiLogs;
+          if (Array.isArray(bk.hrRaises)) db.hrRaises = bk.hrRaises;
           if (Array.isArray(bk.attendanceLogs)) db.attendanceLogs = bk.attendanceLogs;
           if (Array.isArray(bk.posSyncHistory)) db.posSyncHistory = bk.posSyncHistory;
           if (bk.config) Object.assign(db.config, bk.config);
@@ -1767,6 +1780,7 @@
       renderAttendance();
       renderHrStdTab();
       renderSyncTab();
+      renderCelebrationsTable();
     }
 
     // ==================== N8N VISUAL WORKFLOW & KHMER GUIDE ====================
@@ -3873,6 +3887,57 @@
         input.value = '';
         toast('⚠ ឯកសារ Backup មានកំហុស JSON៖ ' + e.message);
       }
+    }
+
+    async function backupToGoogleDrive() {
+      const el = document.getElementById('driveBackupStatus');
+      if (el) el.textContent = '☁️ កំពុងរក្សាទុកឯកសារ Backup JSON ចូល Google Drive...';
+      try {
+        const res = await fetch('/api/backup/drive-save', { method:'POST', headers:{'Content-Type':'application/json'}, body:'{}' });
+        const d = await res.json();
+        if (!d.ok) { if (el) el.textContent = '⚠ ' + (d.error || 'មិនជោគជ័យ'); return toast('⚠ ' + (d.error || 'Error')); }
+        if (el) el.innerHTML = `✅ បាន Backup ទុកក្នុង Google Drive ជោគជ័យ៖ <a href="${esc(d.fileUrl)}" target="_blank" style="color:var(--info);font-weight:700;">${esc(d.fileName)}</a> (${d.months} ខែ · ${d.employees} បុគ្គលិក)`;
+        toast('✓ Backup ទុកក្នុង Google Drive ជោគជ័យ ១០០%!');
+      } catch (e) { if (el) el.textContent = '⚠ ' + e.message; toast('⚠ ' + e.message); }
+    }
+
+    async function enableCloudCelebrationTrigger() {
+      const b = document.getElementById('celebrationTriggerBadge');
+      try {
+        const res = await fetch('/api/hr/setup-daily-trigger', { method:'POST', headers:{'Content-Type':'application/json'}, body:'{}' });
+        const d = await res.json();
+        if (!d.ok) return toast('⚠ ' + (d.error || 'Error'));
+        if (b) { b.className = 'badge badge-ok'; b.textContent = '🟢 Auto ២៤/៧ កំពុងដំណើរការ (07:00 ព្រឹករាល់ថ្ងៃ)'; }
+        toast('✓ បានបើក Auto ជូនពរថ្ងៃខួបកំណើត & ខួបការងារ ២៤/៧ លើ Cloud ជោគជ័យ!');
+      } catch (e) { toast('⚠ ' + e.message); }
+    }
+
+    async function runCelebrationCheckNow() {
+      try {
+        const res = await fetch('/api/hr/check-celebrations', { method:'POST', headers:{'Content-Type':'application/json'}, body:'{}' });
+        const d = await res.json();
+        if (!d.ok) return toast('⚠ ' + (d.error || 'Error'));
+        toast(d.sentCount > 0 ? `🎂 បានផ្ញើសារជូនពរ ${d.sentCount} នាក់ចូលគ្រុប Telegram រួចរាល់!` : `✓ ថ្ងៃនេះ (${d.date}) មិនទាន់មានបុគ្គលិកចំថ្ងៃខួបកំណើត ឬខួបការងារទេ`);
+      } catch (e) { toast('⚠ ' + e.message); }
+    }
+
+    function renderCelebrationsTable() {
+      const box = document.getElementById('upcomingCelebrationsBox');
+      const b = document.getElementById('celebrationTriggerBadge');
+      if (b && STATE && STATE.config && STATE.config.autoCelebrationTrigger) {
+        b.className = 'badge badge-ok';
+        b.textContent = '🟢 Auto ២៤/៧ កំពុងដំណើរការ (07:00 ព្រឹករាល់ថ្ងៃ)';
+      }
+      if (!box || !STATE) return;
+      const active = (STATE.employees || []).filter(e => isWorkingStatus(e.status));
+      box.innerHTML = `<table><thead><tr><th>អត្តលេខ</th><th>ឈ្មោះបុគ្គលិក</th><th>🎂 ថ្ងៃខែឆ្នាំកំណើត (DOB)</th><th>🏆 ថ្ងៃចូលធ្វើការ</th><th>Telegram</th></tr></thead><tbody>` +
+        active.map(e => `<tr>
+          <td>${esc(e.empId)}</td>
+          <td><strong>${esc(e.name)}</strong></td>
+          <td>${e.dob ? `<span class="badge badge-ok">🎂 ${esc(e.dob)}</span>` : '<span class="muted">មិនទាន់ដាក់ (កែក្នុងផ្ទាំងទី ១)</span>'}</td>
+          <td>${e.startDate ? `<span class="badge badge-info">📅 ${esc(e.startDate)}</span>` : '<span class="muted">-</span>'}</td>
+          <td>${e.telegramUsername ? esc(e.telegramUsername) : '<span class="muted">-</span>'}</td>
+        </tr>`).join('') + `</tbody></table>`;
     }
 
     function exportPayrollCsv() {
