@@ -950,17 +950,41 @@
         </div>
       </div>
 
-      <!-- HR PRORATED NEW-HIRE CALCULATOR BOX -->
+      <!-- HR PRORATED PARTIAL-MONTH CALCULATOR BOX (ALL 3 CASES) -->
       <div class="subcard" style="margin-bottom:12px;border-color:rgba(212,175,55,.55);background:rgba(212,175,55,.08);">
         <div class="row between" style="margin-bottom:8px;">
           <label class="row" style="cursor:pointer;font-weight:600;color:var(--primary);">
             <input id="pmIsProrated" type="checkbox" onchange="toggleProrateFields();previewPayrollCalc();" />
-            បុគ្គលិកចូលថ្មី / ធ្វើការមិនពេញខែ (Prorated HR Standard + ពន្យល់លើប័ណ្ណ)
+            បុគ្គលិកធ្វើការមិនពេញខែ (៣ ករណី៖ ចូលកណ្តាលខែ / ចូលហើយឈប់ក្នុងខែ / ឈប់មុនចុងខែ)
           </label>
         </div>
-        <div id="prorateFields" class="grid-2 hidden" style="margin-top:8px;">
-          <div><label class="muted">ថ្ងៃចូលធ្វើការពិតប្រាកដ (Actual Start Date)</label><input id="pmStartDate" type="date" style="width:100%;" oninput="autoCalcWorkedDaysFromStart();previewPayrollCalc();" /></div>
-          <div><label class="muted">ចំនួនថ្ងៃធ្វើការជាក់ស្តែង (គណនាស្វ័យប្រវត្តិពីថ្ងៃចូល)</label><input id="pmWorkedDays" type="number" step="0.5" min="0" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+        <div id="prorateFields" class="hidden" style="margin-top:8px;">
+          <div style="margin-bottom:8px;">
+            <label class="muted" style="font-size:11.5px;">ជ្រើសប្រភេទករណីមិនពេញខែ (Partial-Month Case)</label>
+            <select id="pmProrateType" onchange="onProrateTypeChange();previewPayrollCalc();" style="width:100%;font-weight:700;">
+              <option value="mid_join">🟢 ១. ចូលពាក់កណ្តាលខែ → ធ្វើដល់ចុងខែ</option>
+              <option value="join_and_leave">🟡 ២. ចូលកណ្តាលខែ → ឈប់វិញក្នុងខែតែមួយ</option>
+              <option value="early_leave">🔴 ៣. ធ្វើពីដើមខែ → ឈប់មុនចុងខែ</option>
+            </select>
+          </div>
+          <div class="grid-4" style="gap:8px;">
+            <div>
+              <label class="muted" style="font-size:11px;">ថ្ងៃចាប់ផ្តើម (Start)</label>
+              <input id="pmStartDate" type="date" style="width:100%;" oninput="autoCalcWorkedDaysFromDates();previewPayrollCalc();" />
+            </div>
+            <div>
+              <label class="muted" style="font-size:11px;">ថ្ងៃចុងក្រោយ (End/ឈប់)</label>
+              <input id="pmEndDate" type="date" style="width:100%;" oninput="autoCalcWorkedDaysFromDates();previewPayrollCalc();" />
+            </div>
+            <div>
+              <label class="muted" style="font-size:11px;">ឈប់បន្ថែមក្នុងរយៈពេលនេះ (ថ្ងៃ)</label>
+              <input id="pmProrateOff" type="number" step="0.5" min="0" value="0" style="width:100%;" oninput="autoCalcWorkedDaysFromDates();previewPayrollCalc();" />
+            </div>
+            <div>
+              <label class="muted" style="font-size:11px;">ថ្ងៃធ្វើការជាក់ស្តែង (Worked)</label>
+              <input id="pmWorkedDays" type="number" step="0.5" min="0" style="width:100%;font-weight:700;" oninput="previewPayrollCalc()" />
+            </div>
+          </div>
         </div>
         <div id="pmExplanationPreview" class="muted" style="margin-top:8px;line-height:1.6;"></div>
       </div>
@@ -2542,32 +2566,64 @@
       document.getElementById('pmLoan').value = r.loan || 0;
       document.getElementById('pmNote').value = r.note || '';
       document.getElementById('pmIsProrated').checked = !!r.isProrated;
+      document.getElementById('pmProrateType').value = r.prorateType || 'mid_join';
       document.getElementById('pmStartDate').value = r.hireStartDate || '';
+      document.getElementById('pmEndDate').value = r.prorateEndDate || '';
+      document.getElementById('pmProrateOff').value = r.prorateOffDays || 0;
       document.getElementById('pmWorkedDays').value = r.workedDays != null ? r.workedDays : '';
       toggleProrateFields();
       previewPayrollCalc();
       document.getElementById('payrollModal').classList.remove('hidden');
     }
 
+    function getMonthBoundaryDates(mk) {
+      const mp = String(mk || '2026-12').split('-').map(Number);
+      const y = mp[0] || 2026, m = mp[1] || 12;
+      const last = new Date(y, m, 0).getDate();
+      const mm = String(m).padStart(2, '0');
+      return { first: `${y}-${mm}-01`, last: `${y}-${mm}-${String(last).padStart(2, '0')}`, lastDay: last, y, m };
+    }
+
+    function onProrateTypeChange() {
+      const tp = document.getElementById('pmProrateType').value;
+      const b = getMonthBoundaryDates(CURRENT_MONTH);
+      const sdEl = document.getElementById('pmStartDate');
+      const edEl = document.getElementById('pmEndDate');
+      if (tp === 'mid_join') {
+        if (!sdEl.value) sdEl.value = b.first;
+        edEl.value = b.last;
+      } else if (tp === 'early_leave') {
+        sdEl.value = b.first;
+        if (!edEl.value) edEl.value = `${b.y}-${String(b.m).padStart(2,'0')}-15`;
+      } else if (tp === 'join_and_leave') {
+        if (!sdEl.value) sdEl.value = `${b.y}-${String(b.m).padStart(2,'0')}-05`;
+        if (!edEl.value) edEl.value = `${b.y}-${String(b.m).padStart(2,'0')}-18`;
+      }
+      autoCalcWorkedDaysFromDates();
+    }
+
     function toggleProrateFields() {
       const on = document.getElementById('pmIsProrated').checked;
       document.getElementById('prorateFields').classList.toggle('hidden', !on);
-      if (on && document.getElementById('pmStartDate').value && document.getElementById('pmWorkedDays').value === '') {
-        autoCalcWorkedDaysFromStart();
+      if (on && !document.getElementById('pmStartDate').value && !document.getElementById('pmEndDate').value) {
+        onProrateTypeChange();
+      } else if (on && document.getElementById('pmWorkedDays').value === '') {
+        autoCalcWorkedDaysFromDates();
       }
     }
 
-    function autoCalcWorkedDaysFromStart() {
+    function autoCalcWorkedDaysFromDates() {
       const sd = document.getElementById('pmStartDate').value;
-      if (!sd || !CURRENT_MONTH) return;
-      const parts = sd.split('-').map(Number);
-      const mp = CURRENT_MONTH.split('-').map(Number);
-      if (parts.length !== 3 || mp.length !== 2) return;
-      const lastDay = new Date(mp[0], mp[1], 0).getDate();
-      if (parts[0] === mp[0] && parts[1] === mp[1]) {
-        const worked = Math.max(1, Math.min(Number(document.getElementById('pmDays').value || 28), lastDay - parts[2] + 1));
-        document.getElementById('pmWorkedDays').value = worked;
-      }
+      const ed = document.getElementById('pmEndDate').value;
+      if (!sd || !ed) return;
+      const d1 = new Date(sd + 'T00:00:00');
+      const d2 = new Date(ed + 'T00:00:00');
+      if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return;
+      const spanDays = Math.floor((d2.getTime() - d1.getTime()) / 86400000) + 1;
+      const offDays = Math.max(0, Number(document.getElementById('pmProrateOff').value || 0));
+      const maxWd = Math.max(1, Number(document.getElementById('pmDays').value || 28));
+      const worked = Math.max(0, Math.min(maxWd, spanDays - offDays));
+      document.getElementById('pmWorkedDays').value = worked;
     }
 
     function previewPayrollCalc() {
@@ -2586,11 +2642,17 @@
 
       if (isP && document.getElementById('pmWorkedDays').value !== '') {
         const worked = Math.min(days, Math.max(0, Number(document.getElementById('pmWorkedDays').value || 0)));
-        const unworked = days - worked;
+        const unworked = Math.round((days - worked) * 100) / 100;
         const proratedBase = Math.round(worked * daily * 100) / 100;
         absDed = Math.round((base - proratedBase) * 100) / 100;
-        const sd = document.getElementById('pmStartDate').value || 'ពាក់កណ្តាលខែ';
-        expl = `📌 <strong>ការពន្យល់ស្វ័យប្រវត្តិលើប័ណ្ណ៖</strong> ថ្ងៃចូលធ្វើការ ${sd} • ធ្វើការជាក់ស្តែង ${worked}/${days} ថ្ងៃ • ប្រាក់ខែ/ថ្ងៃ = ${fmtUsd(base)} ÷ ${days} = ${fmtUsd(daily)} • ប្រាក់ខែគោលតាមថ្ងៃធ្វើការ = ${worked} × ${fmtUsd(daily)} = <strong>${fmtUsd(proratedBase)}</strong> (កាត់ថ្ងៃមិនទាន់ចូល ${unworked} ថ្ងៃ = ${fmtUsd(absDed)})`;
+        const tp = document.getElementById('pmProrateType').value || 'mid_join';
+        const sd = document.getElementById('pmStartDate').value || 'ដើមខែ';
+        const ed = document.getElementById('pmEndDate').value || 'ចុងខែ';
+        const offD = Math.max(0, Number(document.getElementById('pmProrateOff').value || 0));
+        const caseLbl = tp === 'join_and_leave'
+          ? `ចូល និងឈប់ក្នុងខែតែមួយ (${sd} ដល់ ${ed})`
+          : (tp === 'early_leave' ? `ធ្វើពីដើមខែ ឈប់មុនចុងខែ (${sd} ដល់ ${ed})` : `ចូលពាក់កណ្តាលខែ ធ្វើដល់ចុងខែ (${sd} ដល់ ${ed})`);
+        expl = `📌 <strong>${caseLbl}</strong>${offD > 0 ? ` (ដកឈប់ ${offD} ថ្ងៃ)` : ''} • ធ្វើការជាក់ស្តែង <strong>${worked}/${days} ថ្ងៃ</strong> • ប្រាក់ខែ/ថ្ងៃ = ${fmtUsd(base)} ÷ ${days} = ${fmtUsd(daily)} • ប្រាក់ខែគោលទទួលបាន = ${worked} × ${fmtUsd(daily)} = <strong>${fmtUsd(proratedBase)}</strong> (កាត់ថ្ងៃមិនបានធ្វើការ ${unworked} ថ្ងៃ = ${fmtUsd(absDed)})`;
       } else {
         const lv = Math.max(0, Number(document.getElementById('pmLeave').value || 0));
         const ab = Math.max(0, Number(document.getElementById('pmAbs').value || 0));
@@ -2627,7 +2689,10 @@
         loan: Number(document.getElementById('pmLoan').value || 0),
         note: document.getElementById('pmNote').value,
         isProrated: isP,
+        prorateType: isP ? (document.getElementById('pmProrateType').value || 'mid_join') : '',
         hireStartDate: isP ? document.getElementById('pmStartDate').value : '',
+        prorateEndDate: isP ? document.getElementById('pmEndDate').value : '',
+        prorateOffDays: isP ? Number(document.getElementById('pmProrateOff').value || 0) : 0,
         workedDays: isP && document.getElementById('pmWorkedDays').value !== '' ? Number(document.getElementById('pmWorkedDays').value) : null
       };
       const res = await fetch('/api/payroll/save', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ monthKey: CURRENT_MONTH, record: rec }) });
