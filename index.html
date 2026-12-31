@@ -328,7 +328,7 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v9.7</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v9.8</span></div>
           </div>
         </div>
         <div class="row">
@@ -342,6 +342,7 @@
           <button id="themeToggleBtn" class="btn-sm" onclick="toggleLightDark()" title="ប្តូរពណ៌ផ្ទៃ ខ្មៅ/ស">☀ ផ្ទៃស (Light)</button>
           <select id="monthSelect" onchange="switchMonth(this.value)" title="ជ្រើសរើសខែ"></select>
           <button class="btn-sm" style="border-color:#d97706;color:#b45309;background:rgba(251,191,36,.22);font-weight:700;" onclick="openBusinessCardModal()" title="បង្កើត កែរូបភាព/Style និងព្រីន Name Card ផ្ទះសំណាក់មាន QR Telegram + QR ទីតាំង">🪪 Name Card (QR)</button>
+          <button class="btn-sm" style="border-color:#0d9488;color:#0f766e;background:rgba(20,184,166,.18);font-weight:700;" onclick="openKeycardModal()" title="ឌីហ្សាញ និងព្រីនកាតសោស្កែនចូលបន្ទប់សណ្ឋាគារ (Hotel Keycard CR80 · 300 DPI)">🔑 កាតសោបន្ទប់ (Keycard)</button>
           <button class="btn-primary" onclick="requireAdminPin(() => openCreateMonthModal(), 'បង្កើតខែថ្មី')">+ បង្កើតខែថ្មី</button>
           <span id="posBadge" class="badge">POS: កំពុងពិនិត្យ...</span>
         </div>
@@ -575,6 +576,7 @@
               <option value="">📋 បុគ្គលិកទាំងអស់</option>
             </select>
             <button class="btn-sm" style="border-color:#d97706;color:#b45309;background:rgba(251,191,36,.22);font-weight:700;" onclick="openBusinessCardModal()" title="បង្កើត និងព្រីន Name Card ផ្ទះសំណាក់មាន QR Code Telegram + QR Code ទីតាំងផ្ទះសំណាក់">🪪 Name Card ផ្ទះសំណាក់ (QR)</button>
+            <button class="btn-sm" style="border-color:#0d9488;color:#0f766e;background:rgba(20,184,166,.18);font-weight:700;" onclick="openKeycardModal()" title="ឌីហ្សាញកាតសោស្កែនចូលបន្ទប់សណ្ឋាគារ (Hotel Keycard CR80) សម្រាប់យកទៅព្រីន">🔑 ឌីហ្សាញកាតសោបន្ទប់</button>
             <button class="btn-sm" onclick="renumberEmployeesNow()" title="រៀបអត្តលេខបុគ្គលិកកំពុងធ្វើការតគ្នាពី EMP-001 ឡើងកុំឲ្យរំលងលេខ">🔢 រៀបអត្តលេខ (Renumber)</button>
             <button class="btn-success" onclick="openEmpModal(null, true)">🪪 ស្កែនអត្តសញ្ញាណប័ណ្ណ AI</button>
             <button class="btn-primary" onclick="openEmpModal(null)">+ បន្ថែមបុគ្គលិកថ្មី</button>
@@ -990,6 +992,173 @@
     </div>
   </div>
 
+  <!-- MODAL: HOTEL ROOM KEYCARD DESIGNER STUDIO (CR80 85.6x54mm · 300 DPI PRINT READY) -->
+  <div id="keycardModal" class="modal-backdrop hidden">
+    <div class="card modal" style="max-width:980px;width:96%;max-height:92vh;overflow:auto;">
+      <div class="row between no-print" style="margin-bottom:12px;">
+        <div>
+          <h3 style="font-size:16px;">🔑 ឌីហ្សាញកាតសោស្កែនចូលបន្ទប់សណ្ឋាគារ (Hotel Room Keycard Studio)</h3>
+          <div class="muted">ខ្នាតស្តង់ដារកាតសោសណ្ឋាគារ ISO CR80 (85.6mm × 54mm · ផ្តេក/បញ្ឈរ) · 300 DPI PNG សម្រាប់រោងពុម្ពកាត PVC/RFID · Font Khmer OS Siemreap</div>
+        </div>
+        <div class="row" style="gap:6px;">
+          <button class="btn-sm" onclick="closeModal('keycardModal');openBusinessCardModal()">🪪 ប្តូរទៅ Name Card</button>
+          <button class="btn-sm" onclick="closeModal('keycardModal')">✕ បិទ</button>
+        </div>
+      </div>
+
+      <!-- FRONT TEXT & ROOM OPTIONS -->
+      <div class="grid-2 no-print" style="margin-bottom:10px;gap:8px;">
+        <div>
+          <label class="muted" style="font-size:11.5px;">ឈ្មោះផ្ទះសំណាក់ / សណ្ឋាគារ (មុខកាត)</label>
+          <input id="kcBizName" type="text" oninput="renderKeycardPreview()" style="width:100%;" />
+        </div>
+        <div>
+          <label class="muted" style="font-size:11.5px;">ពាក្យស្វាគមន៍ / Subtitle</label>
+          <input id="kcWelcome" type="text" oninput="renderKeycardPreview()" style="width:100%;" />
+        </div>
+        <div>
+          <label class="muted" style="font-size:11.5px;">ទម្រង់បង្ហាញលេខបន្ទប់ (Room Number Mode)</label>
+          <select id="kcRoomMode" onchange="renderKeycardPreview()" style="width:100%;">
+            <option value="universal">🔒 កាតរួមសុវត្ថិភាព (មិនដាក់លេខបន្ទប់ · ស្តង់ដារសណ្ឋាគារ)</option>
+            <option value="specific">🚪 ដាក់លេខបន្ទប់ជាក់លាក់ (ឧ. ROOM 101)</option>
+            <option value="blank_box">✍ ដាក់ប្រអប់ទទេសម្រាប់សរសេរ/បិទលេខបន្ទប់</option>
+          </select>
+        </div>
+        <div>
+          <label class="muted" style="font-size:11.5px;">លេខបន្ទប់បង្ហាញ (ឧ. 101 ឬ VIP 201) & Batch A4 (ឧ. 101-108)</label>
+          <div class="row" style="gap:6px;">
+            <input id="kcRoomNo" type="text" oninput="renderKeycardPreview()" placeholder="101" style="width:45%;" />
+            <input id="kcBatchRooms" type="text" placeholder="Batch A4: 101-108" style="width:55%;" title="បញ្ចូលជួរលេខបន្ទប់សម្រាប់ព្រីនសន្លឹក A4 (ឧ. 101-108 ឬ 101,102,201)" />
+          </div>
+        </div>
+        <div>
+          <label class="muted" style="font-size:11.5px;">📞 ទូរស័ព្ទទទួលភ្ញៀវ (Reception 24/7)</label>
+          <input id="kcPhone" type="text" oninput="renderKeycardPreview()" style="width:100%;" />
+        </div>
+        <div>
+          <label class="muted" style="font-size:11.5px;">🕛 ម៉ោង Check-Out & តម្លៃបាត់កាត</label>
+          <div class="row" style="gap:6px;">
+            <input id="kcCheckout" type="text" oninput="renderKeycardPreview()" placeholder="Check-Out: 12:00 PM" style="width:55%;" />
+            <input id="kcLostFee" type="text" oninput="renderKeycardPreview()" placeholder="បាត់កាត $5" style="width:45%;" />
+          </div>
+        </div>
+        <div style="grid-column:1/-1;">
+          <label class="muted" style="font-size:11.5px;">📍 អាសយដ្ឋានផ្ទះសំណាក់ (បង្ហាញលើកាតសម្រាប់ភ្ញៀវប្រាប់ផ្លូវ)</label>
+          <input id="kcAddress" type="text" oninput="renderKeycardPreview()" style="width:100%;" />
+        </div>
+        <div style="grid-column:1/-1;">
+          <label class="muted" style="font-size:11.5px;">📋 បម្រាម / ការណែនាំនៅខ្នងកាត (បំបែកបន្ទាត់ដោយសញ្ញា | )</label>
+          <input id="kcRules" type="text" oninput="renderKeycardPreview()" style="width:100%;" />
+        </div>
+      </div>
+
+      <!-- WIFI & QR CODES ON BACK OF KEYCARD -->
+      <div class="subcard no-print" style="margin-bottom:10px;border-color:rgba(20,184,166,.5);background:rgba(20,184,166,.08);">
+        <div class="row between" style="margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+          <b style="font-size:13px;color:#2dd4bf;">📶 Wi-Fi & ⚡ QR Code ខ្នងកាតសោបន្ទប់ (ស្កែនចូល Wi-Fi / Telegram / ទីតាំង)</b>
+          <select id="kcQrPair" onchange="renderKeycardPreview()" style="font-size:12px;padding:4px 8px;">
+            <option value="wifi_tg">📶 QR Wi-Fi + ✈ QR Telegram ទទួលភ្ញៀវ</option>
+            <option value="wifi_map">📶 QR Wi-Fi + 📍 QR ទីតាំងផ្ទះសំណាក់</option>
+            <option value="tg_map">✈ QR Telegram + 📍 QR ទីតាំងផ្ទះសំណាក់</option>
+          </select>
+        </div>
+        <div class="grid-2" style="gap:8px;">
+          <div>
+            <label class="muted" style="font-size:11.5px;">📶 ឈ្មោះ Wi-Fi (SSID) & លេខសម្ងាត់ Wi-Fi (បង្កើត QR Wi-Fi ស្វ័យប្រវត្តិ)</label>
+            <div class="row" style="gap:6px;">
+              <input id="kcWifiName" type="text" oninput="renderKeycardPreview()" placeholder="Nissay_Boutique_WiFi" style="width:52%;" />
+              <input id="kcWifiPass" type="text" oninput="renderKeycardPreview()" placeholder="Password Wi-Fi" style="width:48%;" />
+            </div>
+          </div>
+          <div>
+            <label class="muted" style="font-size:11.5px;">✈ លីង Telegram ទទួលភ្ញៀវ & 📍 លីងទីតាំង Google Maps</label>
+            <div class="row" style="gap:6px;">
+              <input id="kcTgLink" type="text" oninput="renderKeycardPreview()" placeholder="https://t.me/+85587888908" style="width:50%;" />
+              <input id="kcMapLink" type="text" oninput="renderKeycardPreview()" placeholder="https://www.google.com/maps?q=..." style="width:50%;" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STYLE, ORIENTATION, LAYOUT, FONT, COLORS & IMAGES -->
+      <div class="subcard no-print" style="margin-bottom:12px;border-color:rgba(212,175,55,.45);background:rgba(212,175,55,.07);">
+        <div class="grid-2" style="gap:8px;margin-bottom:8px;">
+          <div>
+            <label class="muted" style="font-size:11.5px;">🎨 ម៉ូតពណ៌កាតសោសណ្ឋាគារ (១០ ម៉ូតប្រណីត)</label>
+            <select id="kcStyle" onchange="onKcStyleChange()" style="width:100%;">
+              <option value="obsidian_gold">🖤 ១. ខ្មៅប្រណីត & មាស (5-Star Black Gold)</option>
+              <option value="royal_navy">💙 ២. ខៀវរាជវង្ស & មាស (Royal Navy Gold)</option>
+              <option value="emerald_gold">💚 ៣. បៃតងមរកត & មាស (Emerald Boutique)</option>
+              <option value="ivory_gold">🤍 ៤. សភ្លឺប្រណីត & មាស (Pure Ivory Gold)</option>
+              <option value="burgundy_gold">🍷 ៥. ក្រហមរាជវង្ស & មាស (Royal Burgundy)</option>
+              <option value="champagne_pearl">🥂 ៦. សំប៉ាញមាសស្រាល (Champagne Pearl)</option>
+              <option value="sapphire_crystal">💎 ៧. ត្បូងកណ្តៀងខៀវភ្លឺ (Sapphire Crystal)</option>
+              <option value="rose_velvet">🌸 ៨. ផ្កាឈូកមាសប្រណីត (Rose Velvet Gold)</option>
+              <option value="teak_boutique">🪵 ៩. ឈើប្រណីតប៊ូទិក (Warm Boutique Wood)</option>
+              <option value="marble_white">🏛 ១០. ថ្មម៉ាបសប្រណីត (Luxury White Marble)</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" style="font-size:11.5px;">📐 ទិសកាត (Orientation) & ប្លង់ (Layout)</label>
+            <div class="row" style="gap:6px;">
+              <select id="kcOrient" onchange="renderKeycardPreview()" style="width:48%;">
+                <option value="landscape">↔ ផ្តេក (85.6 × 54mm)</option>
+                <option value="portrait">↕ បញ្ឈរ (54 × 85.6mm)</option>
+              </select>
+              <select id="kcLayout" onchange="renderKeycardPreview()" style="width:52%;">
+                <option value="boutique">ម៉ូតប៊ូទិកប្រណីត (Boutique Crest)</option>
+                <option value="minimal_vip">ម៉ូតសាមញ្ញ VIP (Minimalist Gold)</option>
+                <option value="wave_modern">ម៉ូតទំនើបមានគែមមាស (Modern Frame)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="row between" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div style="min-width:180px;flex:1;">
+            <label class="muted" style="font-size:11.5px;">🔤 Font អក្សរលើកាតសោ</label>
+            <select id="kcFont" onchange="renderKeycardPreview()" style="width:100%;">
+              <option value="'Khmer OS Siemreap','Siemreap',sans-serif">Khmer OS Siemreap (ស្តង់ដារ)</option>
+              <option value="'Khmer OS Muol Light','Moul','Khmer OS Siemreap','Siemreap',serif">Khmer OS Muol Light (អក្សរមូលប្រណីត)</option>
+              <option value="'Kantumruy Pro','Khmer OS Siemreap','Siemreap',sans-serif">Kantumruy Pro (ទំនើប)</option>
+            </select>
+          </div>
+          <div style="min-width:130px;">
+            <label class="muted" style="font-size:11.5px;">📏 ទំហំអក្សរ (<span id="kcScaleLbl">100%</span>)</label>
+            <input id="kcTextScale" type="range" min="85" max="120" value="100" oninput="document.getElementById('kcScaleLbl').textContent=this.value+'%';renderKeycardPreview()" style="width:100%;" />
+          </div>
+          <div class="row" style="gap:8px;align-items:center;">
+            <label class="muted" style="font-size:11.5px;">ពណ៌មាស/ចំណងជើង <input id="kcTitleColor" type="color" value="#fcd34d" oninput="renderKeycardPreview()" style="width:28px;height:24px;padding:0;border:none;cursor:pointer;" /></label>
+            <label class="muted" style="font-size:11.5px;">ពណ៌ស៊ុម <input id="kcBorderColor" type="color" value="#f59e0b" oninput="renderKeycardPreview()" style="width:28px;height:24px;padding:0;border:none;cursor:pointer;" /></label>
+            <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input id="kcShowRfid" type="checkbox" checked onchange="renderKeycardPreview()" /> 📡 សញ្ញាស្កែន RFID</label>
+          </div>
+        </div>
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <label class="btn-sm" style="cursor:pointer;">🖼 ដាក់រូបផ្ទៃខាងក្រោយកាត<input type="file" accept="image/*" style="display:none;" onchange="uploadKcCustomImg(event,'bgImg')" /></label>
+          <button class="btn-sm" onclick="clearKcCustomImg('bgImg')">✕ លុបផ្ទៃ</button>
+          <label class="btn-sm" style="cursor:pointer;">🏅 ប្តូរឡូហ្គោលើកាត<input type="file" accept="image/*" style="display:none;" onchange="uploadKcCustomImg(event,'customLogo')" /></label>
+          <button class="btn-sm" onclick="clearKcCustomImg('customLogo')">↺ ឡូហ្គោដើម</button>
+        </div>
+      </div>
+
+      <!-- EXPORT & PRINT ACTIONS (PVC PRINTER 300-DPI + A4 BATCH) -->
+      <div class="row between no-print" style="margin-bottom:14px;gap:8px;flex-wrap:wrap;">
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <button class="btn-sm btn-success" onclick="saveKeycardSettings()">💾 រក្សាទុកឌីហ្សាញ</button>
+          <button class="btn-sm" style="border-color:#0ea5e9;color:#38bdf8;" onclick="downloadKeycardPng('front')">⬇ មុខកាត 300-DPI PNG</button>
+          <button class="btn-sm" style="border-color:#14b8a6;color:#2dd4bf;" onclick="downloadKeycardPng('back')">⬇ ខ្នងកាត 300-DPI PNG</button>
+          <button class="btn-sm" style="border-color:#a855f7;color:#c084fc;" onclick="downloadKeycardPng('both')">🖼 មុខ+ខ្នង HD PNG</button>
+        </div>
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <button class="btn-sm" style="border-color:var(--info);color:var(--info);" onclick="printKeycardSingle()">🖨 ព្រីន ១ ឈុត</button>
+          <button class="btn-primary" onclick="printKeycardA4Sheet()">🖨 ព្រីនសន្លឹក A4 (កាត់/Batch)</button>
+        </div>
+      </div>
+
+      <div id="keycardPreview" style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:flex-start;padding:16px;background:rgba(15,23,42,.38);border-radius:14px;border:1px solid var(--border);"></div>
+      <div id="keycardA4Mount" class="hidden"></div>
+    </div>
+  </div>
+
   <!-- MODAL: BUSINESS NAME CARD & LOCATION + TELEGRAM QR STUDIO -->
   <div id="businessCardModal" class="modal-backdrop hidden">
     <div class="card modal" style="max-width:960px;width:96%;max-height:92vh;overflow:auto;">
@@ -998,7 +1167,10 @@
           <h3 style="font-size:16px;">🪪 Name Card ផ្ទះសំណាក់ & QR Code Studio (Telegram + ទីតាំងផ្ទះសំណាក់)</h3>
           <div class="muted">បញ្ចូលលីង → បង្កើត QR ស្វ័យប្រវត្តិភ្លាមៗ · Customize ពណ៌/រចនាប័ទ្ម និងរូបភាពផ្ទាល់នៅទីនេះ · Font Khmer OS Siemreap</div>
         </div>
-        <button class="btn-sm" onclick="closeModal('businessCardModal')">✕ បិទ</button>
+        <div class="row" style="gap:6px;">
+          <button class="btn-sm" onclick="closeModal('businessCardModal');openKeycardModal()">🔑 ប្តូរទៅកាតសោបន្ទប់</button>
+          <button class="btn-sm" onclick="closeModal('businessCardModal')">✕ បិទ</button>
+        </div>
       </div>
       <div class="grid-2 no-print" style="margin-bottom:10px;gap:8px;">
         <div>
@@ -1301,7 +1473,7 @@
     // =========================================================================
     // NISSAY BOUTIQUE GITHUB PAGES CLOUD ADAPTER (ZERO SECRETS + 24/7 APPS SCRIPT)
     // =========================================================================
-    window.__SEED_DB__ = {"config":{"googleSheetWebhookUrl":"https://script.google.com/macros/s/AKfycbyicugkpT6A_w6s-a60-F1ul9vLgzWjNdGnurTPlAtE9o9oCTtf0unldO62eXiRpyw1UA/exec","attendanceBotToken":"","geofence":{"label":"ផ្ទះសំណាក់និស្ស័យប៊ូទិក (ផ្លូវ ៥០ម៉ែត្រ)","radiusMeters":150,"lat":11.511841,"lng":104.871098,"enabled":true},"telegramBotUsername":"@nisai_salary_personal_bot","telegramBotToken":"","logoUrl":"","posUrl":"https://script.google.com/macros/s/AKfycbzuFdKQaoahU4Vvyf4F8BspK4SkyvJ6UvIDz69OaK5ocst-17L-R_OJWbLRCYaZjscbFg/exec","attendanceBotUsername":"@nisai_ai_employer_bot","masterCloudSheetUrl":"https://docs.google.com/spreadsheets/d/1jxOMCfL15GOkimyvQ_wePshVyyBB5mUnPC4QWPAKy1c/edit","freeLeaveDaysPerMonth":2,"attendanceGroupName":"បុគ្គលិក និស្ស័យប៊ូទិក","address":"ផ្លូវ ៥០ម៉ែត្រ ភូមិទួលសាលា សង្កាត់ចោមចៅទី២ ខណ្ឌពោធិ៍សែនជ័យ រាជធានីភ្នំពេញ","attendanceGroupChatId":"-1005937176564","defaultWorkingDays":28,"shifts":{"dayEnd":"19:00","nightStart":"19:00","nightEnd":"07:00","lateGraceMinutes":10,"dayStart":"07:00"},"businessName":"ផ្ទះសំណាក់និស្ស័យប៊ូទិក","attendanceAffectsPayroll":false,"businessNameEn":"NISAI BOUTIQUE","themePreset":"n8n_dark","telegramAutoNotify":true,"email":"nisaiboutiquetpr@gmail.com","googleDriveFolderUrl":"https://drive.google.com/drive/folders/14RrCMT3RPcjUsvHuT3UVtWE9eMY2DyKd","phone":"087 888 908"},"employees":[{"telegramChatId":"5493842194","boundDeviceId":"TG-5493842194","shift":"ថ្ងៃ","nameEn":"","name":"វឿន ស៊ាកហ៊ុយ","telegramUsername":"@SEAKHUY199","boundDeviceLabel":"Telegram @SEAKHUY199","address":"","dob":"","idCardPhoto":"","workStartTime":"07:00","empId":"EMP-001","baseSalary":800,"workEndTime":"19:00","gender":"ប្រុស","nationalId":"","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/151bes963uSBXT5ZHPGCB6PN2e99Y13F2","startDate":"2025-01-01","role":"ប្រធានគ្រប់គ្រងទូទៅ","phone":"087 888 908"},{"telegramChatId":"6902760775","boundDeviceId":"","shift":"ថ្ងៃ","nameEn":"","name":"សុក ម៉ាលីន","telegramUsername":"@sokmalin911","boundDeviceLabel":"","address":"","dob":"","idCardPhoto":"","workStartTime":"07:00","empId":"EMP-002","baseSalary":350,"workEndTime":"19:00","gender":"ស្រី","nationalId":"","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/1bjw1YoLft1y5KDBRu2insWNUelUIUgdx","startDate":"2025-02-01","role":"អនុប្រធានគ្រប់គ្រងទូទៅ","phone":""},{"telegramChatId":"1707821789","boundDeviceId":"","shift":"យប់","nameEn":"","name":"អាន សុផារ៉ាត់","telegramUsername":"@pharath1020","boundDeviceLabel":"","address":"","dob":"","workStartTime":"19:00","empId":"EMP-003","baseSalary":270,"workEndTime":"07:00","gender":"ស្រី","nationalId":"","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/10s06Aiz4AvS0bbjbaO4bXK05Dpit8S7S","startDate":"","role":"ផ្នែកគិតលុយ","phone":"+855 96 614 6269"},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","nameEn":"VICHET PANHAROTH","name":"វិចិត្រ បញ្ញារត្ន័","telegramUsername":"@panharoth99","boundDeviceLabel":"","address":"ភូមិរកាកោងត្បូង","dob":"2007-09-08","workStartTime":"07:00","empId":"EMP-004","baseSalary":220,"workEndTime":"19:00","gender":"ប្រុស","nationalId":"062398539","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/1LLO2eEbcjreGBV_4HOPNL4-63V3XIn4Y","startDate":"","role":"បំរើសេវាកម្មខាងក្រៅ","phone":"+855 96 834 3647"},{"telegramChatId":"1065338473","boundDeviceId":"TG-1065338473","shift":"ថ្ងៃ","nameEn":"AN SOPHARA","name":"អាន សុផារ៉ា","telegramUsername":"@Rakoch199","boundDeviceLabel":"Telegram @Rakoch199","address":"","dob":"2006-01-06","workStartTime":"07:00","empId":"EMP-005","baseSalary":270,"workEndTime":"19:00","gender":"ស្រី","nationalId":"062353206","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/1xPoWiQszBZHYZVHFknCoflOw_aCkIf0q","startDate":"2025-05-01","role":"ផ្នែកគិតលុយ","phone":"+855 71 370 4440"},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ឆន សុផាន់ណាក់","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"កំពុងធ្វើការ","empId":"EMP-006","startDate":"Sat Nov 21 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ទួន រដ្ធា","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"កំពុងធ្វើការ","empId":"EMP-007","startDate":"Sat Nov 21 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ជា ជឿន","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"កំពុងធ្វើការ","empId":"EMP-008","startDate":"Mon Nov 30 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"6717811774","boundDeviceId":"","shift":"យប់","workStartTime":"19:00","name":"ថោង ជវី","telegramUsername":"@Esura168","boundDeviceLabel":"","nameEn":"THONG CHAVY","empId":"EMP-009","baseSalary":220,"workEndTime":"07:00","gender":"ប្រុស","status":"កំពុងធ្វើការ","photo":"","startDate":"Thu Oct 22 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ផន បូរិន","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"ឈប់ហើយ","empId":"EMP-010","startDate":"Sat Mar 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-011","startDate":"Sat Mar 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"សឿយ ស្រីណាក់","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-012","startDate":"Wed Jul 01 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ពោធិ បញ្ញា","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"ឈប់ហើយ","empId":"EMP-013","startDate":"Thu Oct 08 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ម៉ាន់ មាស","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"ឈប់ហើយ","empId":"EMP-014","startDate":"Sat Mar 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ហឿន សុភក្រ័","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-015","startDate":"Tue Apr 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"គុយ ចាន់នី","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":270,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-016","startDate":"Thu May 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែកគិតលុយ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"លាង ស៊ូអុីង","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":270,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-017","startDate":"Thu May 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែកគិតលុយ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ឃាង លាងហាក់","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-018","startDate":"Sun Jun 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ទូច សុឃីម","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-019","startDate":"Tue Sep 15 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""}],"months":{"2026-11":{"year":"២០២៦","monthKey":"2026-11","records":[{"note":"","shift":"យប់","name":"ទួន រដ្ធា","leaveDays":0,"empId":"EMP-001","otherDeduction":0,"bonus":0,"roomPay":3.25,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":141.43,"dailyRate":7.8571,"cookPay":21.63,"absenceDays":20,"netSalary":103.45,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":true,"hireStartDate":"2026-11-21","otHours":"","loan":0,"workedDays":10},{"note":"","shift":"ថ្ងៃ","name":"ឆន សុផាន់ណាក់","leaveDays":1,"empId":"EMP-019","otherDeduction":0,"bonus":0,"roomPay":20.88,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":149.29,"dailyRate":7.8571,"cookPay":6.5,"absenceDays":20,"netSalary":98.09,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":true,"hireStartDate":"2026-11-21","otHours":"","loan":0,"workedDays":9},{"note":"","shift":"យប់","name":"សឿយ ស្រីណាក់","leaveDays":2,"empId":"EMP-017","otherDeduction":0,"bonus":0,"roomPay":41.75,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":66.79,"dailyRate":7.8571,"cookPay":0,"absenceDays":8.5,"netSalary":144.96,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":50,"workedDays":null},{"note":"","shift":"យប់","name":"ពោធិ បញ្ញា","leaveDays":2,"empId":"EMP-018","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":125.71,"dailyRate":7.8571,"cookPay":0,"absenceDays":16,"netSalary":94.29,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"យប់","name":"ថោង ជវី","leaveDays":2,"empId":"EMP-003","otherDeduction":0,"bonus":0,"roomPay":27.38,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":7,"absenceDays":0,"netSalary":254.38,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"យប់","name":"ជា ជឿន","leaveDays":0,"empId":"EMP-004","otherDeduction":0,"bonus":0,"roomPay":1.25,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":212.14,"dailyRate":7.8571,"cookPay":0,"absenceDays":29,"netSalary":9.11,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":true,"hireStartDate":"2026-11-30","otHours":"","loan":0,"workedDays":1},{"note":"","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":2,"empId":"EMP-002","otherDeduction":0,"bonus":30,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":9.64,"dailyRate":9.6429,"cookPay":0,"absenceDays":1,"netSalary":240.36,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":50,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":2,"empId":"EMP-016","otherDeduction":0,"bonus":0,"roomPay":71.5,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":47.14,"dailyRate":7.8571,"cookPay":12,"absenceDays":6,"netSalary":106.36,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":150,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":2,"empId":"EMP-005","otherDeduction":0,"bonus":80,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":12.5,"dailyRate":12.5,"cookPay":0,"absenceDays":1,"netSalary":237.5,"role":"អនុប្រធានគ្រប់គ្រងទូទៅ","baseSalary":350,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":180,"workedDays":null},{"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-006","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":0,"dailyRate":28.5714,"cookPay":0,"absenceDays":2,"netSalary":800,"role":"ប្រធានគ្រប់គ្រងទូទៅ","baseSalary":800,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"យប់","name":"វិចិត្រ បញ្ញារត្ន័","leaveDays":2,"empId":"EMP-007","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":150,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":70,"workedDays":null},{"note":"","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":2,"empId":"EMP-008","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":9.64,"dailyRate":9.6429,"cookPay":0,"absenceDays":1,"netSalary":260.36,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":2,"empId":"EMP-015","otherDeduction":0,"bonus":0,"roomPay":116,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":15.71,"dailyRate":7.8571,"cookPay":0,"absenceDays":2,"netSalary":220.29,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":100,"workedDays":null}],"sheetId":"1VY63p0CIumaB0IHVNfsh1AZULB4UlenxSIEU0XBnHEk","sheetUrl":"https://docs.google.com/spreadsheets/d/1VY63p0CIumaB0IHVNfsh1AZULB4UlenxSIEU0XBnHEk/edit","status":"closed","khMonth":"វិច្ឆិកា","workingDays":28},"2026-09":{"year":"២០២៦","monthKey":"2026-09","records":[{"note":"","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":0.5,"empId":"EMP-002","otherDeduction":0,"bonus":30,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":4.82,"dailyRate":9.6429,"cookPay":0,"absenceDays":2,"netSalary":245.18,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":50,"workedDays":null},{"note":"កែពីជួរម៉ោងថែម .27","shift":"យប់","name":"វិចិត្រ បញ្ញារត្ន័","leaveDays":1,"empId":"EMP-007","otherDeduction":5,"bonus":0,"roomPay":0,"otPay":3.27,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":7.86,"dailyRate":7.8571,"cookPay":12,"absenceDays":2,"netSalary":142.41,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":80,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"ទូច សុឃីម","leaveDays":13,"empId":"EMP-019","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":94.29,"dailyRate":7.8571,"cookPay":0,"absenceDays":1,"netSalary":125.71,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"យប់","name":"សឿយ ស្រីណាក់","leaveDays":1,"empId":"EMP-017","otherDeduction":5,"bonus":0,"roomPay":110.75,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":7.86,"dailyRate":7.8571,"cookPay":16,"absenceDays":2,"netSalary":283.89,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":50,"workedDays":null},{"note":"","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":1,"empId":"EMP-008","otherDeduction":5,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":9.64,"dailyRate":9.6429,"cookPay":0,"absenceDays":2,"netSalary":205.36,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":50,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":0,"empId":"EMP-005","otherDeduction":0,"bonus":100,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":0,"dailyRate":12.5,"cookPay":0,"absenceDays":2,"netSalary":380,"role":"អនុប្រធានគ្រប់គ្រងទូទៅ","baseSalary":350,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":70,"workedDays":null},{"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-006","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":0,"dailyRate":28.5714,"cookPay":0,"absenceDays":2,"netSalary":800,"role":"ប្រធានគ្រប់គ្រងទូទៅ","baseSalary":800,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":0,"empId":"EMP-015","otherDeduction":0,"bonus":0,"roomPay":172.75,"otPay":15.18,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":407.93,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":0,"empId":"EMP-016","otherDeduction":0,"bonus":0,"roomPay":108.25,"otPay":15.18,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":15.5,"absenceDays":0,"netSalary":358.93,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null}],"sheetId":"1he6FWJstq8JEpLaEdHvpHWsG4ANoYuDz2CIDoBmV4No","sheetUrl":"https://docs.google.com/spreadsheets/d/1he6FWJstq8JEpLaEdHvpHWsG4ANoYuDz2CIDoBmV4No/edit","status":"closed","khMonth":"កញ្ញា","workingDays":28},"2026-07":{"year":"២០២៦","monthKey":"2026-07","records":[{"note":"កែពីសង្ខេបចាស់ .64","shift":"ថ្ងៃ","name":"គុយ ចាន់នី","leaveDays":2,"empId":"EMP-017","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":167.59,"dailyRate":9.3103,"cookPay":0,"absenceDays":18,"netSalary":102.41,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"ពិនិត្យ៖ ផ្ទាំងដើមប្តូរជា សឿយ ស្រីណាក់ ","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":1,"empId":"EMP-002","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":11.0345,"cookPay":0,"absenceDays":0,"netSalary":320,"role":"ផ្នែកគិតលុយ","baseSalary":320,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"កែពីសង្ខេបចាស់ .64","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":1,"empId":"EMP-019","otherDeduction":0,"bonus":4.66,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":0,"netSalary":244.66,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":30,"workedDays":null},{"note":"កែពីសង្ខេបចាស់ .71","shift":"យប់","name":"ឃាង លាងហាក់","leaveDays":2,"empId":"EMP-004","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":106.21,"dailyRate":7.5862,"cookPay":0,"absenceDays":14,"netSalary":113.79,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"កែពីសង្ខេបចាស់ .28","shift":"ថ្ងៃ","name":"លាង ស៊ូអុីង","leaveDays":0,"empId":"EMP-001","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":0,"netSalary":270,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"ពិនិត្យ៖ ផ្ទាំងដើមប្តូរជា សឿយ ស្រីណាក់ ","shift":"យប់","name":"ហឿន សុភក្រ័","leaveDays":2,"empId":"EMP-007","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":11.0345,"cookPay":0,"absenceDays":0,"netSalary":320,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":320,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":2,"empId":"EMP-005","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":12.069,"cookPay":0,"absenceDays":0,"netSalary":270,"role":"ផ្នែកគិតលុយ","baseSalary":350,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":80,"workedDays":null},{"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-006","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":27.5862,"cookPay":0,"absenceDays":2,"netSalary":800,"role":"ប្រធានគ្រប់គ្រងទូទៅ","baseSalary":800,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"ធ្វើម្ហូប","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":2,"empId":"EMP-016","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":7.59,"dailyRate":7.5862,"cookPay":0,"absenceDays":1,"netSalary":112.41,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":100,"workedDays":null},{"note":"","shift":"យប់","name":"ម៉ាន់ មាស","leaveDays":2,"empId":"EMP-008","otherDeduction":0,"bonus":10,"roomPay":4.75,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":188.57,"dailyRate":7.8571,"cookPay":0,"absenceDays":24,"netSalary":46.18,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"សល់ day off 2","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":2,"empId":"EMP-015","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":0,"absenceDays":0,"netSalary":220,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null}],"sheetId":"17mMjhbKdJC2J3T8Q3y0ZhXFxLF8SniYGQQBpxFNzRy0","sheetUrl":"https://docs.google.com/spreadsheets/d/17mMjhbKdJC2J3T8Q3y0ZhXFxLF8SniYGQQBpxFNzRy0/edit","status":"closed","khMonth":"កក្កដា","workingDays":29},"2026-08":{"year":"២០២៦","monthKey":"2026-08","records":[{"note":"","shift":"យប់","name":"ឃាង លាងហាក់","leaveDays":0,"empId":"EMP-001","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":170,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":50,"workedDays":null},{"note":"លាឈប់","shift":"យប់","name":"វិចិត្រ បញ្ញារត្ន័","leaveDays":21,"empId":"EMP-019","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":159.31,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":60.69,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"លាឈប់","shift":"យប់","name":"អូន យូឌីន","leaveDays":20,"empId":"EMP-017","otherDeduction":0,"bonus":0,"roomPay":8.63,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":151.72,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":66.91,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":10,"workedDays":null},{"note":"","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":0,"empId":"EMP-004","otherDeduction":0,"bonus":20,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":2,"netSalary":210,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":80,"workedDays":null},{"note":"លាឈប់","shift":"ថ្ងៃ","name":"ស៊ុន សុធារ៉ា","leaveDays":24,"empId":"EMP-014","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":182.07,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":37.93,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"លាឈប់","shift":"ថ្ងៃ","name":"ហឿនគីមហ័ង","leaveDays":15,"empId":"EMP-018","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":98.62,"dailyRate":7.5862,"cookPay":0,"absenceDays":0,"netSalary":121.38,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"យប់","name":"សឿយ ស្រីណាក់","leaveDays":0,"empId":"EMP-003","otherDeduction":0,"bonus":0,"roomPay":98.63,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":8,"absenceDays":2,"netSalary":326.63,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":1.5,"empId":"EMP-016","otherDeduction":0,"bonus":0,"roomPay":134.13,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":11.38,"dailyRate":7.5862,"cookPay":20,"absenceDays":2,"netSalary":312.75,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":50,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":0,"empId":"EMP-005","otherDeduction":0,"bonus":30,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":12.069,"cookPay":0,"absenceDays":2,"netSalary":280,"role":"អនុប្រធានគ្រប់គ្រងទូទៅ","baseSalary":350,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":100,"workedDays":null},{"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-006","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":27.5862,"cookPay":0,"absenceDays":2,"netSalary":800,"role":"ប្រធានគ្រប់គ្រងទូទៅ","baseSalary":800,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":0,"empId":"EMP-015","otherDeduction":0,"bonus":0,"roomPay":111.63,"otPay":15.18,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":0,"absenceDays":0,"netSalary":346.81,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":0,"empId":"EMP-002","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":2,"netSalary":190,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":80,"workedDays":null},{"note":"លាឈប់","shift":"យប់","name":"ហឿន សុភក្រ័","leaveDays":25,"empId":"EMP-007","otherDeduction":0,"bonus":0,"roomPay":5.38,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":189.66,"dailyRate":7.5862,"cookPay":12,"absenceDays":2,"netSalary":47.72,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"លាឈប់","shift":"យប់","name":"ម៉ាន់ មាស","leaveDays":25,"empId":"EMP-008","otherDeduction":0,"bonus":0,"roomPay":14.25,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":189.66,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":44.59,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null}],"sheetId":"14MbOTkyTsjjwE98OG3HUD9BSkKvs5qGZUQXa3a2f6B4","sheetUrl":"https://docs.google.com/spreadsheets/d/14MbOTkyTsjjwE98OG3HUD9BSkKvs5qGZUQXa3a2f6B4/edit","status":"closed","khMonth":"សីហា","workingDays":29},"2026-10":{"year":"២០២៦","monthKey":"2026-10","records":[{"note":"បុគ្គលិកជួលក្រៅ","shift":"យប់","name":"ស្រី នីត","leaveDays":24,"empId":"EMP-001","otherDeduction":8,"bonus":22.77,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":182.07,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":52.7,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"ទូច សុឃីម","leaveDays":20,"empId":"EMP-019","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":151.72,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":68.28,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"យប់","name":"សឿយ ស្រីណាក់","leaveDays":1.5,"empId":"EMP-017","otherDeduction":0,"bonus":0,"roomPay":82.13,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":11.38,"dailyRate":7.5862,"cookPay":9,"absenceDays":2,"netSalary":239.75,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":60,"workedDays":null},{"note":"បុគ្គលិកជួលក្រៅ","shift":"យប់","name":"ផុន លក្ខ៍","leaveDays":25,"empId":"EMP-004","otherDeduction":0,"bonus":30.36,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":189.66,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":60.7,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"បុណ្យភ្ជុំ ៣ថ្ងៃ","shift":"យប់","name":"ពោធិ បញ្ញា","leaveDays":7,"empId":"EMP-014","otherDeduction":0,"bonus":22.77,"roomPay":36.13,"otPay":6.3,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":53.1,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":232.1,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"បុគ្គលិកជួលក្រៅ","shift":"យប់","name":"ថោង ជវី","leaveDays":21,"empId":"EMP-018","otherDeduction":0,"bonus":7.59,"roomPay":26.5,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":159.31,"dailyRate":7.5862,"cookPay":1,"absenceDays":2,"netSalary":95.78,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"បុគ្គលិកជួលក្រៅ","shift":"ថ្ងៃ","name":"អាន សោភណ្ឌ័រក្សា","leaveDays":24,"empId":"EMP-003","otherDeduction":0,"bonus":27.93,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":223.45,"dailyRate":9.3103,"cookPay":0,"absenceDays":2,"netSalary":74.48,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":3,"empId":"EMP-016","otherDeduction":0,"bonus":0,"roomPay":93.38,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":22.76,"dailyRate":7.5862,"cookPay":9,"absenceDays":2,"netSalary":299.62,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"បុណ្យភ្ជុំ ៣ថ្ងៃ","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":0,"empId":"EMP-005","otherDeduction":0,"bonus":100,"roomPay":50,"otPay":72.41,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":12.069,"cookPay":0,"absenceDays":2,"netSalary":372.41,"role":"អនុប្រធានគ្រប់គ្រងទូទៅ","baseSalary":350,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":200,"workedDays":null},{"note":"បុណ្យភ្ជុំ ៣ថ្ងៃ","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-006","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":27.5862,"cookPay":0,"absenceDays":2,"netSalary":800,"role":"ប្រធានគ្រប់គ្រងទូទៅ","baseSalary":800,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":0,"empId":"EMP-015","otherDeduction":0,"bonus":0,"roomPay":172.13,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":392.13,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":0,"empId":"EMP-002","otherDeduction":0,"bonus":18.62,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":0,"netSalary":288.62,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"យប់","name":"វិចិត្រ បញ្ញារត្ន័","leaveDays":0,"empId":"EMP-007","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":6.3,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":12,"absenceDays":2,"netSalary":168.3,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":70,"workedDays":null},{"note":"","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":0,"empId":"EMP-008","otherDeduction":0,"bonus":9.31,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":29,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":1,"netSalary":229.31,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":50,"workedDays":null}],"sheetId":"1HTP0XYTnejad-D80ILy6mbKgzLTdAu0J0TMJOL-y6FQ","sheetUrl":"https://docs.google.com/spreadsheets/d/1HTP0XYTnejad-D80ILy6mbKgzLTdAu0J0TMJOL-y6FQ/edit","status":"closed","khMonth":"តុលា","workingDays":29},"2026-06":{"year":"២០២៦","monthKey":"2026-06","records":[{"note":"សល់ day off 1","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":1,"empId":"EMP-019","otherDeduction":0,"bonus":9.64,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":0,"dailyRate":9.6429,"cookPay":0,"absenceDays":0,"netSalary":179.64,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":100,"workedDays":null},{"note":"សល់ day off 1","shift":"ថ្ងៃ","name":"គុយ ចាន់នី","leaveDays":1,"empId":"EMP-017","otherDeduction":0,"bonus":9.64,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":0,"dailyRate":9.6429,"cookPay":0,"absenceDays":0,"netSalary":209.64,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":70,"workedDays":null},{"note":"កាត់អវត្តមាន 12 ថ្ងៃ","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":2,"empId":"EMP-002","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":115.71,"dailyRate":9.6429,"cookPay":0,"absenceDays":12,"netSalary":154.29,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"សល់ 2 day off","shift":"ថ្ងៃ","name":"ភិន លីហ៊ួ","leaveDays":2,"empId":"EMP-003","otherDeduction":0,"bonus":15.72,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":70.71,"dailyRate":7.8571,"cookPay":0,"absenceDays":9,"netSalary":165.01,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"យប់","name":"ឃាង លាងហាក់","leaveDays":2,"empId":"EMP-004","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":149.29,"dailyRate":7.8571,"cookPay":0,"absenceDays":19,"netSalary":70.71,"role":"បំរើសេវាកម្មខាងក្រៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"សល់ day off 2+លើកទឹកចិត្ត","shift":"ថ្ងៃ","name":"លាង ស៊ូអុីង","leaveDays":0,"empId":"EMP-001","otherDeduction":0,"bonus":39.28,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":0,"dailyRate":9.6429,"cookPay":0,"absenceDays":0,"netSalary":259.28,"role":"ផ្នែកគិតលុយ","baseSalary":270,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":50,"workedDays":null},{"note":"ធ្វើម្ហូប","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":2,"empId":"EMP-016","otherDeduction":0,"bonus":0,"roomPay":23.5,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":7.86,"dailyRate":7.8571,"cookPay":23,"absenceDays":1,"netSalary":258.64,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":2,"empId":"EMP-005","otherDeduction":0,"bonus":30,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":12.5,"dailyRate":12.5,"cookPay":0,"absenceDays":1,"netSalary":282.5,"role":"ផ្នែកគិតលុយ","baseSalary":350,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":85,"workedDays":null},{"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-006","otherDeduction":0,"bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":0,"dailyRate":28.5714,"cookPay":0,"absenceDays":2,"netSalary":800,"role":"ប្រធានគ្រប់គ្រងទូទៅ","baseSalary":800,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"ធ្វើម្ហូប+សល់ day off","shift":"យប់","name":"ហឿន សុភក្រ័","leaveDays":2,"empId":"EMP-007","otherDeduction":0,"bonus":34.72,"roomPay":81.38,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":336.1,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null},{"note":"សល់ day off 2","shift":"យប់","name":"ម៉ាន់ មាស","leaveDays":2,"empId":"EMP-008","otherDeduction":0,"bonus":15.72,"roomPay":23.88,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":214.6,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ប្រុស","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":45,"workedDays":null},{"note":"សល់ day off 2","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":2,"empId":"EMP-015","otherDeduction":0,"bonus":15.72,"roomPay":223.5,"otPay":0,"paidStatus":"បានបើករួច","workingDays":28,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":459.22,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","baseSalary":220,"gender":"ស្រី","prorateExplanation":"","isProrated":false,"hireStartDate":"","otHours":"","loan":0,"workedDays":null}],"sheetId":"1wHxEPRXGmNtlglwXOBaxmycObII69r3-wtIulvI4uEA","sheetUrl":"https://docs.google.com/spreadsheets/d/1wHxEPRXGmNtlglwXOBaxmycObII69r3-wtIulvI4uEA/edit","status":"closed","khMonth":"មិថុនា","workingDays":28}},"attendanceLogs":[{"time":"19:36","action":"ចេញធ្វើការ (Check-Out)","id":"att_1798375007537","shift":"ថ្ងៃ","name":"អាន សុផារ៉ា","empId":"EMP-002","geoStatus":"រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","lateMinutes":0,"selfieUrl":"/selfies/tg_EMP-007_1798375006676.jpg","mode":"telegram_photo_ocr_gps","payrollLinked":false,"isLate":false,"schedule":"07:00–19:00","deviceStatus":"Photo 19:36 · រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","date":"2026-12-27","statusColor":"blue","deviceId":"TG-1065338473","statusLabel":"🔵 ✅ ចេញធ្វើការទាន់ម៉ោង! 🎉","role":"ផ្នែកគិតលុយ","timestamp":"2026-12-27 19:36:36"},{"time":"18:44","action":"ចូលធ្វើការ (Check-In)","id":"att_1798371878845","shift":"យប់","name":"អាន សុផារ៉ាត់","empId":"EMP-008","geoStatus":"រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","lateMinutes":0,"selfieUrl":"/selfies/tg_EMP-005_1798371878313.jpg","payrollLinked":false,"isLate":false,"statusColor":"blue","schedule":"19:00–07:00","role":"ផ្នែកគិតលុយ","date":"2026-12-27","mode":"telegram_photo_ocr_gps","deviceId":"TG-1707821789","statusLabel":"🔵 ✅ ទាន់ម៉ោង! 🎉","deviceStatus":"Photo 18:44 · រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","timestamp":"2026-12-27 18:44:27"},{"time":"17:22","action":"ចូលធ្វើការ (Check-In)","id":"att_1798366977415","shift":"ថ្ងៃ","name":"អាន សុផារ៉ា","empId":"EMP-002","geoStatus":"រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","lateMinutes":622,"selfieUrl":"/selfies/tg_EMP-007_1798366977009.jpg","payrollLinked":false,"isLate":true,"statusColor":"red","schedule":"07:00–19:00","role":"ផ្នែកគិតលុយ","date":"2026-12-27","mode":"telegram_photo_ocr_gps","deviceId":"TG-1065338473","statusLabel":"🔴 🚨 ព្រមាន៖ យឺត 10 ម៉ោង 22 នាទី","deviceStatus":"Photo 17:22 · រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","timestamp":"2026-12-27 17:22:46"},{"time":"17:12","action":"ចូលធ្វើការ (Check-In)","id":"att_1798366352116","shift":"ថ្ងៃ","name":"វឿន ស៊ាកហ៊ុយ","empId":"EMP-006","geoStatus":"រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","lateMinutes":612,"selfieUrl":"/selfies/tg_EMP-001_1798366350887.jpg","payrollLinked":false,"isLate":true,"statusColor":"red","schedule":"07:00–19:00","role":"ប្រធានគ្រប់គ្រងទូទៅ","date":"2026-12-27","mode":"telegram_photo_ocr_gps","deviceId":"TG-1087968824","statusLabel":"🔴 🚨 ព្រមាន៖ យឺត 10 ម៉ោង 12 នាទី","deviceStatus":"Photo 17:12 · រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","timestamp":"2026-12-27 17:12:26"},{"time":"16:43","action":"ចូលធ្វើការ (Check-In)","id":"att_1798364608676","shift":"ថ្ងៃ","name":"វឿន ស៊ាកហ៊ុយ","empId":"EMP-006","geoStatus":"រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","lateMinutes":583,"selfieUrl":"/selfies/tg_EMP-001_1798364607628.jpg","payrollLinked":false,"isLate":true,"statusColor":"red","schedule":"07:00–19:00","role":"ប្រធានគ្រប់គ្រងទូទៅ","date":"2026-12-27","mode":"telegram_photo_ocr_gps","deviceId":"TG-1087968824","statusLabel":"🔴 🚨 ព្រមាន៖ យឺត 9 ម៉ោង 43 នាទី","deviceStatus":"Photo 16:43 · រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","timestamp":"2026-12-27 16:43:23"},{"time":"16:24","action":"ចូលធ្វើការ (Check-In)","id":"att_1798363477262","shift":"ថ្ងៃ","name":"វឿន ស៊ាកហ៊ុយ","empId":"EMP-006","geoStatus":"រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","lateMinutes":0,"selfieUrl":"/selfies/tg_EMP-001_1798363476085.jpg","mode":"telegram_photo_ocr_gps","payrollLinked":false,"isLate":false,"schedule":"07:00–19:00","deviceStatus":"Photo 16:24 · រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","date":"2026-12-27","statusColor":"blue","deviceId":"TG-1087968824","statusLabel":"🔵 ទាន់ម៉ោង / មកមុនម៉ោង","role":"ប្រធានគ្រប់គ្រងទូទៅ","timestamp":"2026-12-27 16:24:28"},{"time":"16:01","action":"ចូលធ្វើការ (Check-In)","id":"att_1798362090497","shift":"យប់","name":"អាន សុផារ៉ា","empId":"EMP-002","distanceM":2,"geoStatus":"GPS ក្នុងតំបន់ (2m)","lateMinutes":0,"selfieUrl":"","payrollLinked":false,"isLate":false,"statusColor":"blue","role":"ផ្នែកគិតលុយ","date":"2026-12-27","mode":"telegram_gps","deviceId":"TG-1065338473","statusLabel":"🔵 ទាន់ម៉ោង / មកមុនម៉ោង","deviceStatus":"Telegram GPS ✓ (2m)","timestamp":"2026-12-27 16:01:30"},{"time":"15:59","action":"ចូលធ្វើការ (Check-In)","id":"att_1798361990715","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","empId":"EMP-006","distanceM":0,"geoStatus":"GPS ក្នុងតំបន់ (0m)","lateMinutes":0,"selfieUrl":"","payrollLinked":false,"isLate":false,"statusColor":"blue","role":"ប្រធានគ្រប់គ្រងទូទៅ","date":"2026-12-27","mode":"telegram_gps","deviceId":"TG-5493842194","statusLabel":"🔵 ទាន់ម៉ោង / មកមុនម៉ោង","deviceStatus":"Telegram GPS ✓ (0m)","timestamp":"2026-12-27 15:59:50"}],"posSyncHistory":[]};
+    window.__SEED_DB__ = {"config":{"googleSheetWebhookUrl":"https://script.google.com/macros/s/AKfycbyicugkpT6A_w6s-a60-F1ul9vLgzWjNdGnurTPlAtE9o9oCTtf0unldO62eXiRpyw1UA/exec","attendanceBotToken":"","geofence":{"label":"ផ្ទះសំណាក់និស្ស័យប៊ូទិក (ផ្លូវ ៥០ម៉ែត្រ)","radiusMeters":150,"enabled":true,"lat":11.511841,"lng":104.871098},"telegramBotUsername":"@nisai_salary_personal_bot","telegramBotToken":"","logoUrl":"","posUrl":"https://script.google.com/macros/s/AKfycbzuFdKQaoahU4Vvyf4F8BspK4SkyvJ6UvIDz69OaK5ocst-17L-R_OJWbLRCYaZjscbFg/exec","attendanceBotUsername":"@nisai_ai_employer_bot","masterCloudSheetUrl":"https://docs.google.com/spreadsheets/d/1jxOMCfL15GOkimyvQ_wePshVyyBB5mUnPC4QWPAKy1c/edit","freeLeaveDaysPerMonth":2,"attendanceGroupName":"បុគ្គលិក និស្ស័យប៊ូទិក","address":"ផ្លូវ ៥០ម៉ែត្រ ភូមិទួលសាលា សង្កាត់ចោមចៅទី២ ខណ្ឌពោធិ៍សែនជ័យ រាជធានីភ្នំពេញ","attendanceGroupChatId":"-1005937176564","defaultWorkingDays":28,"shifts":{"dayEnd":"19:00","nightStart":"19:00","nightEnd":"07:00","lateGraceMinutes":10,"dayStart":"07:00"},"businessName":"ផ្ទះសំណាក់និស្ស័យប៊ូទិក","attendanceAffectsPayroll":false,"businessNameEn":"NISAI BOUTIQUE","themePreset":"n8n_dark","telegramAutoNotify":true,"email":"nisaiboutiquetpr@gmail.com","googleDriveFolderUrl":"https://drive.google.com/drive/folders/14RrCMT3RPcjUsvHuT3UVtWE9eMY2DyKd","phone":"087 888 908"},"employees":[{"telegramChatId":"5493842194","boundDeviceId":"TG-5493842194","shift":"ថ្ងៃ","nameEn":"","name":"វឿន ស៊ាកហ៊ុយ","telegramUsername":"@SEAKHUY199","phone":"087 888 908","boundDeviceLabel":"Telegram @SEAKHUY199","address":"","photo":"https://lh3.googleusercontent.com/d/151bes963uSBXT5ZHPGCB6PN2e99Y13F2","idCardPhoto":"","workStartTime":"07:00","baseSalary":800,"workEndTime":"19:00","gender":"ប្រុស","nationalId":"","status":"កំពុងធ្វើការ","empId":"EMP-001","startDate":"2025-01-01","role":"ប្រធានគ្រប់គ្រងទូទៅ","dob":""},{"telegramChatId":"6902760775","boundDeviceId":"","shift":"ថ្ងៃ","nameEn":"","name":"សុក ម៉ាលីន","telegramUsername":"@sokmalin911","phone":"","boundDeviceLabel":"","address":"","photo":"https://lh3.googleusercontent.com/d/1bjw1YoLft1y5KDBRu2insWNUelUIUgdx","idCardPhoto":"","workStartTime":"07:00","baseSalary":350,"workEndTime":"19:00","gender":"ស្រី","nationalId":"","status":"កំពុងធ្វើការ","empId":"EMP-002","startDate":"2025-02-01","role":"អនុប្រធានគ្រប់គ្រងទូទៅ","dob":""},{"telegramChatId":"1707821789","boundDeviceId":"","shift":"យប់","nameEn":"","name":"អាន សុផារ៉ាត់","telegramUsername":"@pharath1020","phone":"+855 96 614 6269","boundDeviceLabel":"","address":"","photo":"https://lh3.googleusercontent.com/d/10s06Aiz4AvS0bbjbaO4bXK05Dpit8S7S","workStartTime":"19:00","baseSalary":270,"workEndTime":"07:00","gender":"ស្រី","nationalId":"","status":"កំពុងធ្វើការ","empId":"EMP-003","startDate":"","role":"ផ្នែកគិតលុយ","dob":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","nameEn":"VICHET PANHAROTH","name":"វិចិត្រ បញ្ញារត្ន័","telegramUsername":"@panharoth99","phone":"+855 96 834 3647","boundDeviceLabel":"","address":"ភូមិរកាកោងត្បូង","photo":"https://lh3.googleusercontent.com/d/1LLO2eEbcjreGBV_4HOPNL4-63V3XIn4Y","workStartTime":"07:00","baseSalary":220,"workEndTime":"19:00","gender":"ប្រុស","nationalId":"062398539","status":"កំពុងធ្វើការ","empId":"EMP-004","startDate":"","role":"បំរើសេវាកម្មខាងក្រៅ","dob":"2007-09-08"},{"telegramChatId":"1065338473","boundDeviceId":"TG-1065338473","shift":"ថ្ងៃ","nameEn":"AN SOPHARA","name":"អាន សុផារ៉ា","telegramUsername":"@Rakoch199","phone":"+855 71 370 4440","boundDeviceLabel":"Telegram @Rakoch199","address":"","photo":"https://lh3.googleusercontent.com/d/1xPoWiQszBZHYZVHFknCoflOw_aCkIf0q","workStartTime":"07:00","baseSalary":270,"workEndTime":"19:00","gender":"ស្រី","nationalId":"062353206","status":"កំពុងធ្វើការ","empId":"EMP-005","startDate":"2025-05-01","role":"ផ្នែកគិតលុយ","dob":"2006-01-06"},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ឆន សុផាន់ណាក់","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"កំពុងធ្វើការ","empId":"EMP-006","startDate":"Sat Nov 21 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ទួន រដ្ធា","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"កំពុងធ្វើការ","empId":"EMP-007","startDate":"Sat Nov 21 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ជា ជឿន","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"កំពុងធ្វើការ","empId":"EMP-008","startDate":"Mon Nov 30 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"6717811774","boundDeviceId":"","shift":"យប់","workStartTime":"19:00","name":"ថោង ជវី","telegramUsername":"@Esura168","boundDeviceLabel":"","nameEn":"THONG CHAVY","photo":"","baseSalary":220,"workEndTime":"07:00","gender":"ប្រុស","status":"កំពុងធ្វើការ","empId":"EMP-009","startDate":"Thu Oct 22 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ផន បូរិន","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"ឈប់ហើយ","empId":"EMP-010","startDate":"Sat Mar 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-011","startDate":"Sat Mar 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"សឿយ ស្រីណាក់","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-012","startDate":"Wed Jul 01 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ពោធិ បញ្ញា","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"ឈប់ហើយ","empId":"EMP-013","startDate":"Thu Oct 08 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ម៉ាន់ មាស","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"ឈប់ហើយ","empId":"EMP-014","startDate":"Sat Mar 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ហឿន សុភក្រ័","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-015","startDate":"Tue Apr 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"គុយ ចាន់នី","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":270,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-016","startDate":"Thu May 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែកគិតលុយ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"លាង ស៊ូអុីង","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":270,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-017","startDate":"Thu May 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែកគិតលុយ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ឃាង លាងហាក់","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-018","startDate":"Sun Jun 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ទូច សុឃីម","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-019","startDate":"Tue Sep 15 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""}],"months":{"2026-11":{"year":"២០២៦","monthKey":"2026-11","records":[{"workedDays":10,"note":"","shift":"យប់","name":"ទួន រដ្ធា","leaveDays":0,"empId":"EMP-001","bonus":0,"roomPay":3.25,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":141.43,"dailyRate":7.8571,"cookPay":21.63,"absenceDays":20,"netSalary":103.45,"baseSalary":220,"isProrated":true,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"2026-11-21","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":9,"note":"","shift":"ថ្ងៃ","name":"ឆន សុផាន់ណាក់","leaveDays":1,"empId":"EMP-019","bonus":0,"roomPay":20.88,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":149.29,"dailyRate":7.8571,"cookPay":6.5,"absenceDays":20,"netSalary":98.09,"baseSalary":220,"isProrated":true,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"2026-11-21","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"សឿយ ស្រីណាក់","leaveDays":2,"empId":"EMP-017","bonus":0,"roomPay":41.75,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":66.79,"dailyRate":7.8571,"cookPay":0,"absenceDays":8.5,"netSalary":144.96,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"ពោធិ បញ្ញា","leaveDays":2,"empId":"EMP-018","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":125.71,"dailyRate":7.8571,"cookPay":0,"absenceDays":16,"netSalary":94.29,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"ថោង ជវី","leaveDays":2,"empId":"EMP-003","bonus":0,"roomPay":27.38,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":7,"absenceDays":0,"netSalary":254.38,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":1,"note":"","shift":"យប់","name":"ជា ជឿន","leaveDays":0,"empId":"EMP-004","bonus":0,"roomPay":1.25,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":212.14,"dailyRate":7.8571,"cookPay":0,"absenceDays":29,"netSalary":9.11,"baseSalary":220,"isProrated":true,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"2026-11-30","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":2,"empId":"EMP-002","bonus":30,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":9.64,"dailyRate":9.6429,"cookPay":0,"absenceDays":1,"netSalary":240.36,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":2,"empId":"EMP-016","bonus":0,"roomPay":71.5,"otPay":0,"paidStatus":"បានបើករួច","loan":150,"absenceDeduction":47.14,"dailyRate":7.8571,"cookPay":12,"absenceDays":6,"netSalary":106.36,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":2,"empId":"EMP-005","bonus":80,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":180,"absenceDeduction":12.5,"dailyRate":12.5,"cookPay":0,"absenceDays":1,"netSalary":237.5,"baseSalary":350,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"អនុប្រធានគ្រប់គ្រងទូទៅ"},{"workedDays":null,"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-006","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":28.5714,"cookPay":0,"absenceDays":2,"netSalary":800,"baseSalary":800,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ប្រធានគ្រប់គ្រងទូទៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"វិចិត្រ បញ្ញារត្ន័","leaveDays":2,"empId":"EMP-007","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":70,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":150,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":2,"empId":"EMP-008","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":9.64,"dailyRate":9.6429,"cookPay":0,"absenceDays":1,"netSalary":260.36,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":2,"empId":"EMP-015","bonus":0,"roomPay":116,"otPay":0,"paidStatus":"បានបើករួច","loan":100,"absenceDeduction":15.71,"dailyRate":7.8571,"cookPay":0,"absenceDays":2,"netSalary":220.29,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"}],"sheetUrl":"https://docs.google.com/spreadsheets/d/1VY63p0CIumaB0IHVNfsh1AZULB4UlenxSIEU0XBnHEk/edit","status":"closed","sheetId":"1VY63p0CIumaB0IHVNfsh1AZULB4UlenxSIEU0XBnHEk","khMonth":"វិច្ឆិកា","workingDays":28},"2026-09":{"year":"២០២៦","monthKey":"2026-09","records":[{"workedDays":null,"note":"","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":0.5,"empId":"EMP-002","bonus":30,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":4.82,"dailyRate":9.6429,"cookPay":0,"absenceDays":2,"netSalary":245.18,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"កែពីជួរម៉ោងថែម .27","shift":"យប់","name":"វិចិត្រ បញ្ញារត្ន័","leaveDays":1,"empId":"EMP-007","bonus":0,"roomPay":0,"otPay":3.27,"paidStatus":"បានបើករួច","loan":80,"absenceDeduction":7.86,"dailyRate":7.8571,"cookPay":12,"absenceDays":2,"netSalary":142.41,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":5,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"ទូច សុឃីម","leaveDays":13,"empId":"EMP-019","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":94.29,"dailyRate":7.8571,"cookPay":0,"absenceDays":1,"netSalary":125.71,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"សឿយ ស្រីណាក់","leaveDays":1,"empId":"EMP-017","bonus":0,"roomPay":110.75,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":7.86,"dailyRate":7.8571,"cookPay":16,"absenceDays":2,"netSalary":283.89,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":5,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":1,"empId":"EMP-008","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":9.64,"dailyRate":9.6429,"cookPay":0,"absenceDays":2,"netSalary":205.36,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":5,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":0,"empId":"EMP-005","bonus":100,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":70,"absenceDeduction":0,"dailyRate":12.5,"cookPay":0,"absenceDays":2,"netSalary":380,"baseSalary":350,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"អនុប្រធានគ្រប់គ្រងទូទៅ"},{"workedDays":null,"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-006","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":28.5714,"cookPay":0,"absenceDays":2,"netSalary":800,"baseSalary":800,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ប្រធានគ្រប់គ្រងទូទៅ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":0,"empId":"EMP-015","bonus":0,"roomPay":172.75,"otPay":15.18,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":407.93,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":0,"empId":"EMP-016","bonus":0,"roomPay":108.25,"otPay":15.18,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":15.5,"absenceDays":0,"netSalary":358.93,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"}],"sheetUrl":"https://docs.google.com/spreadsheets/d/1he6FWJstq8JEpLaEdHvpHWsG4ANoYuDz2CIDoBmV4No/edit","status":"closed","sheetId":"1he6FWJstq8JEpLaEdHvpHWsG4ANoYuDz2CIDoBmV4No","khMonth":"កញ្ញា","workingDays":28},"2026-07":{"year":"២០២៦","monthKey":"2026-07","records":[{"workedDays":null,"note":"កែពីសង្ខេបចាស់ .64","shift":"ថ្ងៃ","name":"គុយ ចាន់នី","leaveDays":2,"empId":"EMP-017","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":167.59,"dailyRate":9.3103,"cookPay":0,"absenceDays":18,"netSalary":102.41,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"ពិនិត្យ៖ ផ្ទាំងដើមប្តូរជា សឿយ ស្រីណាក់ ","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":1,"empId":"EMP-002","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":11.0345,"cookPay":0,"absenceDays":0,"netSalary":320,"baseSalary":320,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"កែពីសង្ខេបចាស់ .64","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":1,"empId":"EMP-019","bonus":4.66,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":30,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":0,"netSalary":244.66,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"កែពីសង្ខេបចាស់ .71","shift":"យប់","name":"ឃាង លាងហាក់","leaveDays":2,"empId":"EMP-004","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":106.21,"dailyRate":7.5862,"cookPay":0,"absenceDays":14,"netSalary":113.79,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"កែពីសង្ខេបចាស់ .28","shift":"ថ្ងៃ","name":"លាង ស៊ូអុីង","leaveDays":0,"empId":"EMP-001","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":0,"netSalary":270,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"ពិនិត្យ៖ ផ្ទាំងដើមប្តូរជា សឿយ ស្រីណាក់ ","shift":"យប់","name":"ហឿន សុភក្រ័","leaveDays":2,"empId":"EMP-007","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":11.0345,"cookPay":0,"absenceDays":0,"netSalary":320,"baseSalary":320,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":2,"empId":"EMP-005","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":80,"absenceDeduction":0,"dailyRate":12.069,"cookPay":0,"absenceDays":0,"netSalary":270,"baseSalary":350,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-006","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":27.5862,"cookPay":0,"absenceDays":2,"netSalary":800,"baseSalary":800,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ប្រធានគ្រប់គ្រងទូទៅ"},{"workedDays":null,"note":"ធ្វើម្ហូប","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":2,"empId":"EMP-016","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":100,"absenceDeduction":7.59,"dailyRate":7.5862,"cookPay":0,"absenceDays":1,"netSalary":112.41,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"ម៉ាន់ មាស","leaveDays":2,"empId":"EMP-008","bonus":10,"roomPay":4.75,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":188.57,"dailyRate":7.8571,"cookPay":0,"absenceDays":24,"netSalary":46.18,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"សល់ day off 2","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":2,"empId":"EMP-015","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":0,"absenceDays":0,"netSalary":220,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"}],"sheetUrl":"https://docs.google.com/spreadsheets/d/17mMjhbKdJC2J3T8Q3y0ZhXFxLF8SniYGQQBpxFNzRy0/edit","status":"closed","sheetId":"17mMjhbKdJC2J3T8Q3y0ZhXFxLF8SniYGQQBpxFNzRy0","khMonth":"កក្កដា","workingDays":29},"2026-08":{"year":"២០២៦","monthKey":"2026-08","records":[{"workedDays":null,"note":"","shift":"យប់","name":"ឃាង លាងហាក់","leaveDays":0,"empId":"EMP-001","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":170,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"លាឈប់","shift":"យប់","name":"វិចិត្រ បញ្ញារត្ន័","leaveDays":21,"empId":"EMP-019","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":159.31,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":60.69,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"លាឈប់","shift":"យប់","name":"អូន យូឌីន","leaveDays":20,"empId":"EMP-017","bonus":0,"roomPay":8.63,"otPay":0,"paidStatus":"បានបើករួច","loan":10,"absenceDeduction":151.72,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":66.91,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":0,"empId":"EMP-004","bonus":20,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":80,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":2,"netSalary":210,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"លាឈប់","shift":"ថ្ងៃ","name":"ស៊ុន សុធារ៉ា","leaveDays":24,"empId":"EMP-014","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":182.07,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":37.93,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"លាឈប់","shift":"ថ្ងៃ","name":"ហឿនគីមហ័ង","leaveDays":15,"empId":"EMP-018","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":98.62,"dailyRate":7.5862,"cookPay":0,"absenceDays":0,"netSalary":121.38,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"សឿយ ស្រីណាក់","leaveDays":0,"empId":"EMP-003","bonus":0,"roomPay":98.63,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":8,"absenceDays":2,"netSalary":326.63,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":1.5,"empId":"EMP-016","bonus":0,"roomPay":134.13,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":11.38,"dailyRate":7.5862,"cookPay":20,"absenceDays":2,"netSalary":312.75,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":0,"empId":"EMP-005","bonus":30,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":100,"absenceDeduction":0,"dailyRate":12.069,"cookPay":0,"absenceDays":2,"netSalary":280,"baseSalary":350,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"អនុប្រធានគ្រប់គ្រងទូទៅ"},{"workedDays":null,"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-006","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":27.5862,"cookPay":0,"absenceDays":2,"netSalary":800,"baseSalary":800,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ប្រធានគ្រប់គ្រងទូទៅ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":0,"empId":"EMP-015","bonus":0,"roomPay":111.63,"otPay":15.18,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":0,"absenceDays":0,"netSalary":346.81,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":0,"empId":"EMP-002","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":80,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":2,"netSalary":190,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"លាឈប់","shift":"យប់","name":"ហឿន សុភក្រ័","leaveDays":25,"empId":"EMP-007","bonus":0,"roomPay":5.38,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":189.66,"dailyRate":7.5862,"cookPay":12,"absenceDays":2,"netSalary":47.72,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"លាឈប់","shift":"យប់","name":"ម៉ាន់ មាស","leaveDays":25,"empId":"EMP-008","bonus":0,"roomPay":14.25,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":189.66,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":44.59,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"}],"sheetUrl":"https://docs.google.com/spreadsheets/d/14MbOTkyTsjjwE98OG3HUD9BSkKvs5qGZUQXa3a2f6B4/edit","status":"closed","sheetId":"14MbOTkyTsjjwE98OG3HUD9BSkKvs5qGZUQXa3a2f6B4","khMonth":"សីហា","workingDays":29},"2026-10":{"year":"២០២៦","monthKey":"2026-10","records":[{"workedDays":null,"note":"បុគ្គលិកជួលក្រៅ","shift":"យប់","name":"ស្រី នីត","leaveDays":24,"empId":"EMP-001","bonus":22.77,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":182.07,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":52.7,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":8,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"ទូច សុឃីម","leaveDays":20,"empId":"EMP-019","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":151.72,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":68.28,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"សឿយ ស្រីណាក់","leaveDays":1.5,"empId":"EMP-017","bonus":0,"roomPay":82.13,"otPay":0,"paidStatus":"បានបើករួច","loan":60,"absenceDeduction":11.38,"dailyRate":7.5862,"cookPay":9,"absenceDays":2,"netSalary":239.75,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"បុគ្គលិកជួលក្រៅ","shift":"យប់","name":"ផុន លក្ខ៍","leaveDays":25,"empId":"EMP-004","bonus":30.36,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":189.66,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":60.7,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"បុណ្យភ្ជុំ ៣ថ្ងៃ","shift":"យប់","name":"ពោធិ បញ្ញា","leaveDays":7,"empId":"EMP-014","bonus":22.77,"roomPay":36.13,"otPay":6.3,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":53.1,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":232.1,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"បុគ្គលិកជួលក្រៅ","shift":"យប់","name":"ថោង ជវី","leaveDays":21,"empId":"EMP-018","bonus":7.59,"roomPay":26.5,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":159.31,"dailyRate":7.5862,"cookPay":1,"absenceDays":2,"netSalary":95.78,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"បុគ្គលិកជួលក្រៅ","shift":"ថ្ងៃ","name":"អាន សោភណ្ឌ័រក្សា","leaveDays":24,"empId":"EMP-003","bonus":27.93,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":223.45,"dailyRate":9.3103,"cookPay":0,"absenceDays":2,"netSalary":74.48,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":3,"empId":"EMP-016","bonus":0,"roomPay":93.38,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":22.76,"dailyRate":7.5862,"cookPay":9,"absenceDays":2,"netSalary":299.62,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"បុណ្យភ្ជុំ ៣ថ្ងៃ","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":0,"empId":"EMP-005","bonus":100,"roomPay":50,"otPay":72.41,"paidStatus":"បានបើករួច","loan":200,"absenceDeduction":0,"dailyRate":12.069,"cookPay":0,"absenceDays":2,"netSalary":372.41,"baseSalary":350,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"អនុប្រធានគ្រប់គ្រងទូទៅ"},{"workedDays":null,"note":"បុណ្យភ្ជុំ ៣ថ្ងៃ","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-006","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":27.5862,"cookPay":0,"absenceDays":2,"netSalary":800,"baseSalary":800,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ប្រធានគ្រប់គ្រងទូទៅ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":0,"empId":"EMP-015","bonus":0,"roomPay":172.13,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":0,"absenceDays":2,"netSalary":392.13,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":0,"empId":"EMP-002","bonus":18.62,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":0,"netSalary":288.62,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"","shift":"យប់","name":"វិចិត្រ បញ្ញារត្ន័","leaveDays":0,"empId":"EMP-007","bonus":0,"roomPay":0,"otPay":6.3,"paidStatus":"បានបើករួច","loan":70,"absenceDeduction":0,"dailyRate":7.5862,"cookPay":12,"absenceDays":2,"netSalary":168.3,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":0,"empId":"EMP-008","bonus":9.31,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":0,"dailyRate":9.3103,"cookPay":0,"absenceDays":1,"netSalary":229.31,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":29,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"}],"sheetUrl":"https://docs.google.com/spreadsheets/d/1HTP0XYTnejad-D80ILy6mbKgzLTdAu0J0TMJOL-y6FQ/edit","status":"closed","sheetId":"1HTP0XYTnejad-D80ILy6mbKgzLTdAu0J0TMJOL-y6FQ","khMonth":"តុលា","workingDays":29},"2026-06":{"year":"២០២៦","monthKey":"2026-06","records":[{"workedDays":null,"note":"សល់ day off 1","shift":"យប់","name":"អាន សុផារ៉ា","leaveDays":1,"empId":"EMP-019","bonus":9.64,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":100,"absenceDeduction":0,"dailyRate":9.6429,"cookPay":0,"absenceDays":0,"netSalary":179.64,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"សល់ day off 1","shift":"ថ្ងៃ","name":"គុយ ចាន់នី","leaveDays":1,"empId":"EMP-017","bonus":9.64,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":70,"absenceDeduction":0,"dailyRate":9.6429,"cookPay":0,"absenceDays":0,"netSalary":209.64,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"កាត់អវត្តមាន 12 ថ្ងៃ","shift":"យប់","name":"អាន សុផារ៉ាត់","leaveDays":2,"empId":"EMP-002","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":115.71,"dailyRate":9.6429,"cookPay":0,"absenceDays":12,"netSalary":154.29,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"សល់ 2 day off","shift":"ថ្ងៃ","name":"ភិន លីហ៊ួ","leaveDays":2,"empId":"EMP-003","bonus":15.72,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":70.71,"dailyRate":7.8571,"cookPay":0,"absenceDays":9,"netSalary":165.01,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"","shift":"យប់","name":"ឃាង លាងហាក់","leaveDays":2,"empId":"EMP-004","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":149.29,"dailyRate":7.8571,"cookPay":0,"absenceDays":19,"netSalary":70.71,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"បំរើសេវាកម្មខាងក្រៅ"},{"workedDays":null,"note":"សល់ day off 2+លើកទឹកចិត្ត","shift":"ថ្ងៃ","name":"លាង ស៊ូអុីង","leaveDays":0,"empId":"EMP-001","bonus":39.28,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":50,"absenceDeduction":0,"dailyRate":9.6429,"cookPay":0,"absenceDays":0,"netSalary":259.28,"baseSalary":270,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"ធ្វើម្ហូប","shift":"ថ្ងៃ","name":"ផន បូរិន","leaveDays":2,"empId":"EMP-016","bonus":0,"roomPay":23.5,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":7.86,"dailyRate":7.8571,"cookPay":23,"absenceDays":1,"netSalary":258.64,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"","shift":"ថ្ងៃ","name":"សុក ម៉ាលីន","leaveDays":2,"empId":"EMP-005","bonus":30,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":85,"absenceDeduction":12.5,"dailyRate":12.5,"cookPay":0,"absenceDays":1,"netSalary":282.5,"baseSalary":350,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែកគិតលុយ"},{"workedDays":null,"note":"","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","leaveDays":0,"empId":"EMP-006","bonus":0,"roomPay":0,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":28.5714,"cookPay":0,"absenceDays":2,"netSalary":800,"baseSalary":800,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ប្រធានគ្រប់គ្រងទូទៅ"},{"workedDays":null,"note":"ធ្វើម្ហូប+សល់ day off","shift":"យប់","name":"ហឿន សុភក្រ័","leaveDays":2,"empId":"EMP-007","bonus":34.72,"roomPay":81.38,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":336.1,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"សល់ day off 2","shift":"យប់","name":"ម៉ាន់ មាស","leaveDays":2,"empId":"EMP-008","bonus":15.72,"roomPay":23.88,"otPay":0,"paidStatus":"បានបើករួច","loan":45,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":214.6,"baseSalary":220,"isProrated":false,"gender":"ប្រុស","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"},{"workedDays":null,"note":"សល់ day off 2","shift":"ថ្ងៃ","name":"ចាន់ ដែន","leaveDays":2,"empId":"EMP-015","bonus":15.72,"roomPay":223.5,"otPay":0,"paidStatus":"បានបើករួច","loan":0,"absenceDeduction":0,"dailyRate":7.8571,"cookPay":0,"absenceDays":0,"netSalary":459.22,"baseSalary":220,"isProrated":false,"gender":"ស្រី","prorateExplanation":"","workingDays":28,"hireStartDate":"","otHours":"","otherDeduction":0,"role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ"}],"sheetUrl":"https://docs.google.com/spreadsheets/d/1wHxEPRXGmNtlglwXOBaxmycObII69r3-wtIulvI4uEA/edit","status":"closed","sheetId":"1wHxEPRXGmNtlglwXOBaxmycObII69r3-wtIulvI4uEA","khMonth":"មិថុនា","workingDays":28}},"attendanceLogs":[{"time":"19:36","action":"ចេញធ្វើការ (Check-Out)","id":"att_1798375007537","shift":"ថ្ងៃ","name":"អាន សុផារ៉ា","empId":"EMP-002","geoStatus":"រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","lateMinutes":0,"selfieUrl":"/selfies/tg_EMP-007_1798375006676.jpg","payrollLinked":false,"isLate":false,"statusColor":"blue","schedule":"07:00–19:00","role":"ផ្នែកគិតលុយ","date":"2026-12-27","mode":"telegram_photo_ocr_gps","deviceId":"TG-1065338473","statusLabel":"🔵 ✅ ចេញធ្វើការទាន់ម៉ោង! 🎉","deviceStatus":"Photo 19:36 · រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","timestamp":"2026-12-27 19:36:36"},{"time":"18:44","action":"ចូលធ្វើការ (Check-In)","id":"att_1798371878845","shift":"យប់","name":"អាន សុផារ៉ាត់","empId":"EMP-008","geoStatus":"រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","lateMinutes":0,"selfieUrl":"/selfies/tg_EMP-005_1798371878313.jpg","mode":"telegram_photo_ocr_gps","payrollLinked":false,"isLate":false,"schedule":"19:00–07:00","deviceStatus":"Photo 18:44 · រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","date":"2026-12-27","statusColor":"blue","deviceId":"TG-1707821789","statusLabel":"🔵 ✅ ទាន់ម៉ោង! 🎉","role":"ផ្នែកគិតលុយ","timestamp":"2026-12-27 18:44:27"},{"time":"17:22","action":"ចូលធ្វើការ (Check-In)","id":"att_1798366977415","shift":"ថ្ងៃ","name":"អាន សុផារ៉ា","empId":"EMP-002","geoStatus":"រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","lateMinutes":622,"selfieUrl":"/selfies/tg_EMP-007_1798366977009.jpg","mode":"telegram_photo_ocr_gps","payrollLinked":false,"isLate":true,"schedule":"07:00–19:00","deviceStatus":"Photo 17:22 · រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","date":"2026-12-27","statusColor":"red","deviceId":"TG-1065338473","statusLabel":"🔴 🚨 ព្រមាន៖ យឺត 10 ម៉ោង 22 នាទី","role":"ផ្នែកគិតលុយ","timestamp":"2026-12-27 17:22:46"},{"time":"17:12","action":"ចូលធ្វើការ (Check-In)","id":"att_1798366352116","shift":"ថ្ងៃ","name":"វឿន ស៊ាកហ៊ុយ","empId":"EMP-006","geoStatus":"រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","lateMinutes":612,"selfieUrl":"/selfies/tg_EMP-001_1798366350887.jpg","mode":"telegram_photo_ocr_gps","payrollLinked":false,"isLate":true,"schedule":"07:00–19:00","deviceStatus":"Photo 17:12 · រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","date":"2026-12-27","statusColor":"red","deviceId":"TG-1087968824","statusLabel":"🔴 🚨 ព្រមាន៖ យឺត 10 ម៉ោង 12 នាទី","role":"ប្រធានគ្រប់គ្រងទូទៅ","timestamp":"2026-12-27 17:12:26"},{"time":"16:43","action":"ចូលធ្វើការ (Check-In)","id":"att_1798364608676","shift":"ថ្ងៃ","name":"វឿន ស៊ាកហ៊ុយ","empId":"EMP-006","geoStatus":"រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","lateMinutes":583,"selfieUrl":"/selfies/tg_EMP-001_1798364607628.jpg","mode":"telegram_photo_ocr_gps","payrollLinked":false,"isLate":true,"schedule":"07:00–19:00","deviceStatus":"Photo 16:43 · រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","date":"2026-12-27","statusColor":"red","deviceId":"TG-1087968824","statusLabel":"🔴 🚨 ព្រមាន៖ យឺត 9 ម៉ោង 43 នាទី","role":"ប្រធានគ្រប់គ្រងទូទៅ","timestamp":"2026-12-27 16:43:23"},{"time":"16:24","action":"ចូលធ្វើការ (Check-In)","id":"att_1798363477262","shift":"ថ្ងៃ","name":"វឿន ស៊ាកហ៊ុយ","empId":"EMP-006","geoStatus":"រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","lateMinutes":0,"selfieUrl":"/selfies/tg_EMP-001_1798363476085.jpg","payrollLinked":false,"isLate":false,"statusColor":"blue","schedule":"07:00–19:00","role":"ប្រធានគ្រប់គ្រងទូទៅ","date":"2026-12-27","mode":"telegram_photo_ocr_gps","deviceId":"TG-1087968824","statusLabel":"🔵 ទាន់ម៉ោង / មកមុនម៉ោង","deviceStatus":"Photo 16:24 · រូបថតផ្ទាល់ Telegram (សូមបើក GPS លើ Timestamp Camera បន្ថែម)","timestamp":"2026-12-27 16:24:28"},{"time":"16:01","action":"ចូលធ្វើការ (Check-In)","id":"att_1798362090497","shift":"យប់","name":"អាន សុផារ៉ា","empId":"EMP-002","distanceM":2,"geoStatus":"GPS ក្នុងតំបន់ (2m)","lateMinutes":0,"selfieUrl":"","mode":"telegram_gps","payrollLinked":false,"isLate":false,"deviceStatus":"Telegram GPS ✓ (2m)","date":"2026-12-27","statusColor":"blue","deviceId":"TG-1065338473","statusLabel":"🔵 ទាន់ម៉ោង / មកមុនម៉ោង","role":"ផ្នែកគិតលុយ","timestamp":"2026-12-27 16:01:30"},{"time":"15:59","action":"ចូលធ្វើការ (Check-In)","id":"att_1798361990715","shift":"គ្រប់វេន","name":"វឿន ស៊ាកហ៊ុយ","empId":"EMP-006","distanceM":0,"geoStatus":"GPS ក្នុងតំបន់ (0m)","lateMinutes":0,"selfieUrl":"","mode":"telegram_gps","payrollLinked":false,"isLate":false,"deviceStatus":"Telegram GPS ✓ (0m)","date":"2026-12-27","statusColor":"blue","deviceId":"TG-5493842194","statusLabel":"🔵 ទាន់ម៉ោង / មកមុនម៉ោង","role":"ប្រធានគ្រប់គ្រងទូទៅ","timestamp":"2026-12-27 15:59:50"}],"posSyncHistory":[]};
     (function(){
       const STORE_KEY = 'nissay_hr_cloud_db_v1';
       const URL_KEY   = 'nissay_hr_apps_script_url';
@@ -3432,6 +3604,533 @@
       }
     }
 
+    // =========================================================================
+    // HOTEL ROOM KEYCARD DESIGNER STUDIO (ISO CR80 85.6x54mm · 300 DPI PRINT)
+    // =========================================================================
+    let KC_CUSTOM_MEDIA = { bgImg: '', customLogo: '' };
+
+    function onKcStyleChange() {
+      const k = document.getElementById('kcStyle').value;
+      const st = BC_STYLES[k] || BC_STYLES.obsidian_gold;
+      if (document.getElementById('kcTitleColor')) document.getElementById('kcTitleColor').value = st.title;
+      if (document.getElementById('kcBorderColor')) document.getElementById('kcBorderColor').value = st.border;
+      renderKeycardPreview();
+    }
+
+    function getKeycardData() {
+      const c = (STATE && STATE.config) || {};
+      const geo = c.geofence || {};
+      const lat = geo.lat || 11.511841;
+      const lng = geo.lng || 104.871098;
+      const cleanPhone = String(c.phone || '087 888 908').replace(/\s+/g, '').replace(/^0/, '+855');
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem('nissay_room_keycard_v1') || '{}'); } catch (_) {}
+      const stDef = BC_STYLES[saved.style || 'obsidian_gold'] || BC_STYLES.obsidian_gold;
+      return {
+        bizName: saved.bizName || c.businessName || 'ផ្ទះសំណាក់និស្ស័យប៊ូទិក',
+        welcome: saved.welcome || 'WELCOME · សូមស្វាគមន៍មកកាន់បន្ទប់ស្នាក់នៅ',
+        roomMode: saved.roomMode || 'universal',
+        roomNo: saved.roomNo || '101',
+        batchRooms: saved.batchRooms || '101-108',
+        phone: saved.phone || c.phone || '087 888 908',
+        address: saved.address || c.address || 'ផ្លូវ ៥០ម៉ែត្រ ភូមិទួលសាលា សង្កាត់ចោមចៅទី២ ខណ្ឌពោធិ៍សែនជ័យ រាជធានីភ្នំពេញ',
+        checkout: saved.checkout || 'Check-Out: 12:00 PM',
+        lostFee: saved.lostFee || 'បាត់កាតគិតថ្លៃ $5',
+        rules: saved.rules || 'សូមដាក់កាតក្នុងប្រអប់ភ្លើងពេលចូលបន្ទប់ (Insert card for power) | សូមប្រគល់កាតជូនផ្នែកទទួលភ្ញៀវពេល Check-Out',
+        qrPair: saved.qrPair || 'wifi_tg',
+        wifiName: saved.wifiName || 'Nissay_Boutique_WiFi',
+        wifiPass: saved.wifiPass || '087888908',
+        tgLink: saved.tgLink || ('https://t.me/' + cleanPhone),
+        mapLink: saved.mapLink || (`https://www.google.com/maps?q=${lat},${lng}`),
+        style: saved.style || 'obsidian_gold',
+        orient: saved.orient || 'landscape',
+        layout: saved.layout || 'boutique',
+        font: saved.font || "'Khmer OS Siemreap','Siemreap',sans-serif",
+        textScale: Number(saved.textScale || 100),
+        titleColor: saved.titleColor || stDef.title,
+        borderColor: saved.borderColor || stDef.border,
+        showRfid: saved.showRfid !== false,
+        bgImg: saved.bgImg || '',
+        customLogo: saved.customLogo || '',
+        logoUrl: c.logoUrl || ''
+      };
+    }
+
+    function readKeycardInputs() {
+      const base = getKeycardData();
+      const gv = (id, fb) => { const el = document.getElementById(id); return (el && el.value !== undefined && el.value.trim() !== '') ? el.value.trim() : fb; };
+      const st = BC_STYLES[gv('kcStyle', base.style)] || BC_STYLES.obsidian_gold;
+      return {
+        bizName: gv('kcBizName', base.bizName),
+        welcome: gv('kcWelcome', base.welcome),
+        roomMode: gv('kcRoomMode', base.roomMode),
+        roomNo: gv('kcRoomNo', base.roomNo),
+        batchRooms: gv('kcBatchRooms', base.batchRooms),
+        phone: gv('kcPhone', base.phone),
+        address: gv('kcAddress', base.address),
+        checkout: gv('kcCheckout', base.checkout),
+        lostFee: gv('kcLostFee', base.lostFee),
+        rules: gv('kcRules', base.rules),
+        qrPair: gv('kcQrPair', base.qrPair),
+        wifiName: gv('kcWifiName', base.wifiName),
+        wifiPass: gv('kcWifiPass', base.wifiPass),
+        tgLink: gv('kcTgLink', base.tgLink),
+        mapLink: gv('kcMapLink', base.mapLink),
+        style: gv('kcStyle', base.style),
+        orient: gv('kcOrient', base.orient),
+        layout: gv('kcLayout', base.layout),
+        font: gv('kcFont', base.font),
+        textScale: Number((document.getElementById('kcTextScale') && document.getElementById('kcTextScale').value) || base.textScale || 100),
+        titleColor: gv('kcTitleColor', st.title),
+        borderColor: gv('kcBorderColor', st.border),
+        showRfid: document.getElementById('kcShowRfid') ? document.getElementById('kcShowRfid').checked : base.showRfid,
+        bgImg: KC_CUSTOM_MEDIA.bgImg || '',
+        customLogo: KC_CUSTOM_MEDIA.customLogo || '',
+        logoUrl: KC_CUSTOM_MEDIA.customLogo || base.logoUrl
+      };
+    }
+
+    function uploadKcCustomImg(ev, key) {
+      const file = ev.target && ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = key === 'bgImg' ? 1100 : 520;
+          const sc = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const cv = document.createElement('canvas');
+          cv.width = Math.round(img.width * sc);
+          cv.height = Math.round(img.height * sc);
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          KC_CUSTOM_MEDIA[key] = cv.toDataURL(key === 'bgImg' ? 'image/jpeg' : 'image/png', 0.88);
+          renderKeycardPreview();
+          toast('✓ បានបញ្ចូលរូបភាពលើកាតសោបន្ទប់ជោគជ័យ!');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      ev.target.value = '';
+    }
+
+    function clearKcCustomImg(key) {
+      KC_CUSTOM_MEDIA[key] = '';
+      renderKeycardPreview();
+      toast('↺ បានកំណត់ត្រឡប់ទៅលំនាំដើមវិញ!');
+    }
+
+    function saveKeycardSettings() {
+      const d = readKeycardInputs();
+      try {
+        localStorage.setItem('nissay_room_keycard_v1', JSON.stringify(d));
+      } catch (_) {
+        localStorage.setItem('nissay_room_keycard_v1', JSON.stringify({ ...d, bgImg:'', customLogo:'' }));
+      }
+      renderKeycardPreview();
+      toast('💾 បានរក្សាទុកឌីហ្សាញកាតសោបន្ទប់រួចរាល់!');
+    }
+
+    function openKeycardModal() {
+      const d = getKeycardData();
+      KC_CUSTOM_MEDIA = { bgImg: d.bgImg || '', customLogo: d.customLogo || '' };
+      const sv = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      sv('kcBizName', d.bizName);
+      sv('kcWelcome', d.welcome);
+      sv('kcRoomMode', d.roomMode);
+      sv('kcRoomNo', d.roomNo);
+      sv('kcBatchRooms', d.batchRooms);
+      sv('kcPhone', d.phone);
+      sv('kcAddress', d.address);
+      sv('kcCheckout', d.checkout);
+      sv('kcLostFee', d.lostFee);
+      sv('kcRules', d.rules);
+      sv('kcQrPair', d.qrPair);
+      sv('kcWifiName', d.wifiName);
+      sv('kcWifiPass', d.wifiPass);
+      sv('kcTgLink', d.tgLink);
+      sv('kcMapLink', d.mapLink);
+      sv('kcStyle', d.style);
+      sv('kcOrient', d.orient);
+      sv('kcLayout', d.layout);
+      sv('kcFont', d.font);
+      sv('kcTextScale', d.textScale || 100);
+      if (document.getElementById('kcScaleLbl')) document.getElementById('kcScaleLbl').textContent = (d.textScale || 100) + '%';
+      sv('kcTitleColor', d.titleColor);
+      sv('kcBorderColor', d.borderColor);
+      if (document.getElementById('kcShowRfid')) document.getElementById('kcShowRfid').checked = d.showRfid !== false;
+      renderKeycardPreview();
+      document.getElementById('keycardModal').classList.remove('hidden');
+    }
+
+    function getKeycardQrItems(d) {
+      const wifiPayload = `WIFI:T:WPA;S:${String(d.wifiName || '').replace(/([;,:])/g, '\\$1')};P:${String(d.wifiPass || '').replace(/([;,:])/g, '\\$1')};;`;
+      const wifiItem = { data: wifiPayload, title: '📶 ស្កែនភ្ជាប់ Wi-Fi', sub: d.wifiName, color: '#0284c7', border: '#38bdf8' };
+      const tgItem   = { data: d.tgLink, title: '✈ Telegram ទទួលភ្ញៀវ', sub: d.phone, color: '#0369a1', border: '#38bdf8' };
+      const mapItem  = { data: d.mapLink, title: '📍 ទីតាំងផ្ទះសំណាក់', sub: 'Google Maps', color: '#15803d', border: '#22c55e' };
+      if (d.qrPair === 'wifi_map') return [wifiItem, mapItem];
+      if (d.qrPair === 'tg_map') return [tgItem, mapItem];
+      return [wifiItem, tgItem];
+    }
+
+    function makeRfidSvg(color = '#fbbf24', size = 22) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="12" r="2" fill="${color}"/><path d="M10 8.5C11.7 10.4 11.7 13.6 10 15.5" stroke="${color}" stroke-width="2" stroke-linecap="round"/><path d="M13.5 5.8C16.6 9.2 16.6 14.8 13.5 18.2" stroke="${color}" stroke-width="2" stroke-linecap="round"/><path d="M17 3.2C21.3 8.1 21.3 15.9 17 20.8" stroke="${color}" stroke-width="2" stroke-linecap="round"/></svg>`;
+    }
+
+    function buildKeycardHtmlPair(d, roomOverride = null) {
+      const st = BC_STYLES[d.style] || BC_STYLES.obsidian_gold;
+      const borderCol = d.borderColor || st.border;
+      const titleCol = d.titleColor || st.title;
+      const sc = (Number(d.textScale || 100)) / 100;
+      const cardFont = d.font || "'Khmer OS Siemreap','Siemreap',sans-serif";
+      const isPort = d.orient === 'portrait';
+      const Wmm = isPort ? '54mm' : '85.6mm';
+      const Hmm = isPort ? '85.6mm' : '54mm';
+      const bgStyle = d.bgImg
+        ? `background-image:linear-gradient(${st.overlay},${st.overlay}),url('${d.bgImg}');background-size:cover;background-position:center;`
+        : `background:${st.bgCss};`;
+
+      const activeRoom = roomOverride !== null ? roomOverride : d.roomNo;
+      let roomBadgeHtml = '';
+      if (roomOverride !== null || d.roomMode === 'specific') {
+        roomBadgeHtml = `<div style="display:inline-block;padding:${isPort ? '2mm 5mm' : '1.4mm 4.5mm'};border-radius:999px;border:1.5px solid ${borderCol};background:rgba(0,0,0,.28);color:${titleCol};font-weight:700;font-size:${(13.5*sc).toFixed(1)}px;letter-spacing:1px;">ROOM ${esc(activeRoom)}</div>`;
+      } else if (d.roomMode === 'blank_box') {
+        roomBadgeHtml = `<div style="display:inline-flex;align-items:center;gap:6px;padding:1.4mm 3.5mm;border-radius:8px;border:1.5px dashed ${borderCol};background:rgba(255,255,255,.92);color:#0f172a;font-weight:700;font-size:${(10.5*sc).toFixed(1)}px;">ROOM: <span style="display:inline-block;width:16mm;border-bottom:1px solid #334155;">&nbsp;</span></div>`;
+      } else {
+        roomBadgeHtml = `<div style="display:inline-block;padding:1.2mm 4mm;border-radius:999px;border:1px solid ${borderCol}aa;background:rgba(0,0,0,.22);color:${titleCol};font-weight:700;font-size:${(9.5*sc).toFixed(1)}px;letter-spacing:1.2px;">🔑 VIP ROOM KEYCARD</div>`;
+      }
+
+      const rfidHtml = d.showRfid
+        ? `<div style="display:inline-flex;align-items:center;gap:4px;font-size:${(7.5*sc).toFixed(1)}px;color:${titleCol};opacity:.95;">${makeRfidSvg(titleCol, isPort ? 18 : 20)}<span>TAP TO UNLOCK</span></div>`
+        : '';
+
+      const innerFrameStyle = d.layout === 'wave_modern'
+        ? `position:absolute;inset:2.2mm;border:1px solid ${borderCol}88;border-radius:7px;pointer-events:none;`
+        : (d.layout === 'minimal_vip' ? `position:absolute;inset:0;border-top:3.5mm solid ${borderCol};pointer-events:none;` : `position:absolute;inset:2mm;border:1px double ${borderCol}55;border-radius:8px;pointer-events:none;`);
+
+      const front = `
+        <div class="kc-card" style="width:${Wmm};height:${Hmm};border-radius:3.2mm;overflow:hidden;position:relative;${bgStyle}color:${st.text};border:2px solid ${borderCol};box-shadow:0 12px 28px rgba(0,0,0,.38);padding:${isPort ? '5mm 4mm' : '4mm 5mm'};display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;font-family:${cardFont} !important;page-break-inside:avoid;">
+          <div style="${innerFrameStyle}"></div>
+          <div style="width:100%;display:flex;justify-content:${isPort ? 'center' : 'space-between'};align-items:center;z-index:1;">
+            <span style="font-size:${(7.5*sc).toFixed(1)}px;color:${st.sub};letter-spacing:1px;font-weight:700;">NISAI BOUTIQUE</span>
+            ${!isPort ? rfidHtml : ''}
+          </div>
+          <div style="z-index:1;display:flex;flex-direction:column;align-items:center;gap:${isPort ? '2.4mm' : '1.4mm'};">
+            ${d.logoUrl ? `<img src="${d.logoUrl}" alt="Logo" style="height:${isPort ? '22mm' : '16.5mm'};width:auto;max-width:34mm;object-fit:contain;background:transparent;" />` : ''}
+            <div style="font-size:${((isPort ? 12.2 : 13.8)*sc).toFixed(1)}px;font-weight:700;color:${titleCol};line-height:1.3;">${esc(d.bizName)}</div>
+            <div style="font-size:${((isPort ? 7.8 : 8.4)*sc).toFixed(1)}px;color:${st.sub};line-height:1.3;">${esc(d.welcome)}</div>
+            <div style="margin-top:1mm;">${roomBadgeHtml}</div>
+          </div>
+          <div style="width:100%;z-index:1;display:flex;flex-direction:${isPort ? 'column' : 'row'};justify-content:space-between;align-items:center;gap:2px;font-size:${(7.6*sc).toFixed(1)}px;color:${st.muted};border-top:1px dashed ${borderCol}66;padding-top:1.5mm;">
+            ${isPort ? rfidHtml : `<span>📞 Reception: <b style="color:${st.text};">${esc(d.phone)}</b></span>`}
+            <span>${esc(d.checkout)}</span>
+          </div>
+        </div>
+      `;
+
+      const [q1, q2] = getKeycardQrItems(d);
+      const qrMm = isPort ? '18.5mm' : '19.5mm';
+      const q1Svg = makeQrSvg(q1.data, 96).replace(/width="96" height="96"/, `style="width:${qrMm};height:${qrMm};display:block;"`);
+      const q2Svg = makeQrSvg(q2.data, 96).replace(/width="96" height="96"/, `style="width:${qrMm};height:${qrMm};display:block;"`);
+      const rulesArr = String(d.rules || '').split('|').map(x => x.trim()).filter(Boolean);
+
+      const back = `
+        <div class="kc-card" style="width:${Wmm};height:${Hmm};border-radius:3.2mm;overflow:hidden;position:relative;background:linear-gradient(160deg,${st.backBg} 0%,${st.backBg2} 100%);color:#0f172a;border:2px solid ${borderCol};box-shadow:0 12px 28px rgba(0,0,0,.22);padding:${isPort ? '3.5mm 3mm' : '3mm 4mm'};display:flex;flex-direction:column;justify-content:space-between;font-family:${cardFont} !important;page-break-inside:avoid;">
+          <div style="text-align:center;border-bottom:1.5px solid ${borderCol};padding-bottom:1.2mm;">
+            <div style="font-size:${((isPort ? 9.2 : 10)*sc).toFixed(1)}px;font-weight:700;color:${st.backTitle};">${esc(d.bizName)} · កាតសោបន្ទប់</div>
+            <div style="font-size:${(7.3*sc).toFixed(1)}px;color:#334155;">📶 Wi-Fi: <b>${esc(d.wifiName)}</b> · 🔑 Pass: <b>${esc(d.wifiPass)}</b></div>
+          </div>
+          <div style="display:flex;justify-content:space-around;align-items:center;gap:6px;margin:1mm 0;">
+            <div style="text-align:center;background:#fff;border:1.3px solid ${q1.border};border-radius:7px;padding:1.4mm 2mm;">
+              <div style="margin:0 auto;display:flex;justify-content:center;">${q1Svg}</div>
+              <div style="font-size:${(7.3*sc).toFixed(1)}px;font-weight:700;color:${q1.color};margin-top:1mm;">${esc(q1.title)}</div>
+            </div>
+            <div style="text-align:center;background:#fff;border:1.3px solid ${q2.border};border-radius:7px;padding:1.4mm 2mm;">
+              <div style="margin:0 auto;display:flex;justify-content:center;">${q2Svg}</div>
+              <div style="font-size:${(7.3*sc).toFixed(1)}px;font-weight:700;color:${q2.color};margin-top:1mm;">${esc(q2.title)}</div>
+            </div>
+          </div>
+          <div style="font-size:${((isPort ? 6.8 : 7.0)*sc).toFixed(1)}px;line-height:1.4;color:#334155;background:rgba(15,23,42,.04);border-radius:6px;padding:1.4mm 2mm;">
+            ${rulesArr.map(r => `<div>• ${esc(r)}</div>`).join('')}
+            ${d.address ? `<div style="margin-top:0.8mm;color:#0f172a;"><b>📍</b> ${esc(d.address)}</div>` : ''}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:${(7.1*sc).toFixed(1)}px;font-weight:700;color:${st.backTitle};border-top:1px dashed ${borderCol};padding-top:1mm;">
+            <span>📞 ${esc(d.phone)}</span>
+            <span style="color:#b91c1c;">⚠ ${esc(d.lostFee)}</span>
+          </div>
+        </div>
+      `;
+      return { front, back };
+    }
+
+    function renderKeycardPreview() {
+      const d = readKeycardInputs();
+      const pair = buildKeycardHtmlPair(d);
+      const dimTxt = d.orient === 'portrait' ? '54mm × 85.6mm · CR80 បញ្ឈរ' : '85.6mm × 54mm · CR80 ផ្តេក';
+      document.getElementById('keycardPreview').innerHTML = `
+        <div style="text-align:center;">
+          <div class="muted no-print" style="font-size:11.5px;margin-bottom:6px;font-weight:700;">មុខកាតសោបន្ទប់ (Front · ${dimTxt})</div>
+          ${pair.front}
+        </div>
+        <div style="text-align:center;">
+          <div class="muted no-print" style="font-size:11.5px;margin-bottom:6px;font-weight:700;">ខ្នងកាតសោបន្ទប់ (Back · Wi-Fi + QR + បម្រាម)</div>
+          ${pair.back}
+        </div>
+      `;
+    }
+
+    function parseBatchRoomList(str, fallbackRoom) {
+      const s = String(str || '').trim();
+      if (!s) return [fallbackRoom || '101'];
+      const out = [];
+      s.split(',').forEach(part => {
+        const p = part.trim();
+        const rng = p.match(/^([A-Za-z\- ]*)(\d+)\s*-\s*(\d+)$/);
+        if (rng) {
+          const pref = rng[1], a = parseInt(rng[2], 10), b = parseInt(rng[3], 10);
+          const step = a <= b ? 1 : -1;
+          for (let n = a; step > 0 ? n <= b : n >= b; n += step) {
+            out.push(pref + String(n));
+            if (out.length >= 24) break;
+          }
+        } else if (p) {
+          out.push(p);
+        }
+      });
+      return out.length ? out.slice(0, 24) : [fallbackRoom || '101'];
+    }
+
+    function printKeycardSingle() {
+      renderKeycardPreview();
+      printSection('keycardPreview');
+    }
+
+    function printKeycardA4Sheet() {
+      const d = readKeycardInputs();
+      const useBatch = d.roomMode === 'specific' && d.batchRooms && d.batchRooms.trim();
+      const list = useBatch ? parseBatchRoomList(d.batchRooms, d.roomNo) : [null, null, null, null];
+      const rows = list.map(rm => {
+        const pair = buildKeycardHtmlPair(d, rm);
+        return `
+          <div style="display:flex;justify-content:center;gap:6mm;margin-bottom:5mm;page-break-inside:avoid;">
+            <div style="padding:1mm;border:1px dashed #94a3b8;border-radius:4mm;">${pair.front}</div>
+            <div style="padding:1mm;border:1px dashed #94a3b8;border-radius:4mm;">${pair.back}</div>
+          </div>
+        `;
+      }).join('');
+      const mount = document.getElementById('keycardA4Mount');
+      mount.innerHTML = `<div style="background:#fff;padding:6mm;">${rows}</div>`;
+      printSection('keycardA4Mount');
+    }
+
+    function drawRfidOnCanvas(ctx, x, y, color, scale = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(6, 12, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = color; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+      [6, 11, 16].forEach(rad => {
+        ctx.beginPath();
+        ctx.arc(6, 12, rad, -0.65, 0.65);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    async function renderKeycardCanvas(side, d) {
+      // Exact CR80 300-DPI Print Dimensions: 1011 x 638 px (Landscape) or 638 x 1011 px (Portrait)
+      const st = BC_STYLES[d.style] || BC_STYLES.obsidian_gold;
+      const borderCol = d.borderColor || st.border;
+      const titleCol = d.titleColor || st.title;
+      const sc = (Number(d.textScale || 100)) / 100;
+      const font = d.font || '"Khmer OS Siemreap", "Siemreap", "Kantumruy Pro", sans-serif';
+      const isPort = d.orient === 'portrait';
+      const CW = isPort ? 638 : 1011;
+      const CH = isPort ? 1011 : 638;
+
+      const [logoImg, bgImgObj] = await Promise.all([
+        loadImgCorsSafe(d.logoUrl || ''),
+        loadImgCorsSafe(d.bgImg || '')
+      ]);
+
+      const cv = document.createElement('canvas');
+      cv.width = CW; cv.height = CH;
+      const ctx = cv.getContext('2d');
+
+      if (side === 'front') {
+        ctx.save();
+        drawRoundRect(ctx, 0, 0, CW, CH, 38);
+        ctx.clip();
+        if (bgImgObj) {
+          const bgSc = Math.max(CW / bgImgObj.width, CH / bgImgObj.height);
+          const bw = bgImgObj.width * bgSc, bh = bgImgObj.height * bgSc;
+          ctx.drawImage(bgImgObj, (CW - bw) / 2, (CH - bh) / 2, bw, bh);
+          ctx.fillStyle = st.overlay; ctx.fillRect(0, 0, CW, CH);
+        } else {
+          const fg = ctx.createLinearGradient(0, 0, CW, CH);
+          fg.addColorStop(0, st.c1); fg.addColorStop(0.55, st.c2); fg.addColorStop(1, st.c3);
+          ctx.fillStyle = fg; ctx.fillRect(0, 0, CW, CH);
+        }
+        if (d.layout === 'minimal_vip') {
+          ctx.fillStyle = borderCol; ctx.fillRect(0, 0, CW, 36);
+        }
+        ctx.restore();
+        drawRoundRect(ctx, 4, 4, CW - 8, CH - 8, 36);
+        ctx.strokeStyle = borderCol; ctx.lineWidth = 8; ctx.stroke();
+        drawRoundRect(ctx, 24, 24, CW - 48, CH - 48, 26);
+        ctx.strokeStyle = borderCol; ctx.globalAlpha = 0.45; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        ctx.fillStyle = st.sub; ctx.font = `700 ${Math.round(21*sc)}px ${font}`;
+        ctx.textAlign = isPort ? 'center' : 'left';
+        ctx.fillText('NISAI BOUTIQUE', isPort ? CW / 2 : 54, isPort ? 86 : 74);
+
+        if (d.showRfid && !isPort) {
+          drawRfidOnCanvas(ctx, CW - 265, 48, titleCol, 1.45);
+          ctx.textAlign = 'right'; ctx.fillStyle = titleCol; ctx.font = `700 ${Math.round(20*sc)}px ${font}`;
+          ctx.fillText('TAP TO UNLOCK', CW - 54, 74);
+        }
+
+        const midY = isPort ? 340 : 195;
+        if (logoImg) {
+          try {
+            const lh = isPort ? 240 : 185, ls = Math.min(lh / logoImg.height, 320 / logoImg.width);
+            const lw = logoImg.width * ls, rh = logoImg.height * ls;
+            ctx.drawImage(logoImg, (CW - lw) / 2, isPort ? 130 : 96, lw, rh);
+          } catch (_) {}
+        }
+        ctx.textAlign = 'center';
+        ctx.fillStyle = titleCol; ctx.font = `700 ${Math.round((isPort ? 40 : 44)*sc)}px ${font}`;
+        ctx.fillText(d.bizName, CW / 2, isPort ? 430 : 338);
+        ctx.fillStyle = st.sub; ctx.font = `500 ${Math.round((isPort ? 22 : 25)*sc)}px ${font}`;
+        ctx.fillText(d.welcome, CW / 2, isPort ? 476 : 382);
+
+        // Room badge
+        const badgeY = isPort ? 530 : 420;
+        const badgeW = isPort ? 360 : 380, badgeH = 74;
+        drawRoundRect(ctx, (CW - badgeW) / 2, badgeY, badgeW, badgeH, 37);
+        ctx.fillStyle = d.roomMode === 'blank_box' ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.30)';
+        ctx.fill();
+        ctx.strokeStyle = borderCol; ctx.lineWidth = 3.5; ctx.stroke();
+        ctx.fillStyle = d.roomMode === 'blank_box' ? '#0f172a' : titleCol;
+        ctx.font = `700 ${Math.round(32*sc)}px ${font}`;
+        const badgeLabel = d.roomMode === 'specific' ? `ROOM ${d.roomNo}` : (d.roomMode === 'blank_box' ? 'ROOM: ________' : '🔑 VIP ROOM KEYCARD');
+        ctx.fillText(badgeLabel, CW / 2, badgeY + 49);
+
+        if (d.showRfid && isPort) {
+          drawRfidOnCanvas(ctx, CW / 2 - 110, CH - 180, titleCol, 1.5);
+          ctx.textAlign = 'left'; ctx.fillStyle = titleCol; ctx.font = `700 ${Math.round(22*sc)}px ${font}`;
+          ctx.fillText('TAP TO UNLOCK', CW / 2 - 64, CH - 152);
+        }
+
+        ctx.strokeStyle = borderCol; ctx.globalAlpha = 0.5; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(52, CH - 92); ctx.lineTo(CW - 52, CH - 92); ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = st.text; ctx.font = `600 ${Math.round(22*sc)}px ${font}`;
+        if (isPort) {
+          ctx.textAlign = 'center';
+          ctx.fillText(`📞 ${d.phone}  ·  ${d.checkout}`, CW / 2, CH - 48);
+        } else {
+          ctx.textAlign = 'left'; ctx.fillText(`📞 Reception: ${d.phone}`, 54, CH - 46);
+          ctx.textAlign = 'right'; ctx.fillText(d.checkout, CW - 54, CH - 46);
+        }
+      } else {
+        // BACK OF KEYCARD
+        const bg = ctx.createLinearGradient(0, 0, CW, CH);
+        bg.addColorStop(0, st.backBg); bg.addColorStop(1, st.backBg2);
+        drawRoundRect(ctx, 0, 0, CW, CH, 38);
+        ctx.fillStyle = bg; ctx.fill();
+        drawRoundRect(ctx, 4, 4, CW - 8, CH - 8, 36);
+        ctx.strokeStyle = borderCol; ctx.lineWidth = 8; ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = st.backTitle; ctx.font = `700 ${Math.round((isPort ? 28 : 31)*sc)}px ${font}`;
+        ctx.fillText(`${d.bizName} · កាតសោបន្ទប់`, CW / 2, isPort ? 66 : 58);
+        ctx.fillStyle = '#334155'; ctx.font = `700 ${Math.round((isPort ? 21 : 23)*sc)}px ${font}`;
+        ctx.fillText(`📶 Wi-Fi: ${d.wifiName}   ·   🔑 Pass: ${d.wifiPass}`, CW / 2, isPort ? 106 : 94);
+        ctx.strokeStyle = borderCol; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(46, isPort ? 126 : 112); ctx.lineTo(CW - 46, isPort ? 126 : 112); ctx.stroke();
+
+        const [q1, q2] = getKeycardQrItems(d);
+        const qrSize = isPort ? 215 : 225;
+        const boxW = isPort ? 260 : 340, boxH = isPort ? 305 : 295;
+        const boxY = isPort ? 160 : 134;
+        const leftX = isPort ? 44 : 116;
+        const rightX = CW - leftX - boxW;
+
+        [[q1, leftX], [q2, rightX]].forEach(([item, bx]) => {
+          drawRoundRect(ctx, bx, boxY, boxW, boxH, 18);
+          ctx.fillStyle = '#ffffff'; ctx.fill();
+          ctx.strokeStyle = item.border; ctx.lineWidth = 4; ctx.stroke();
+          drawQrOnCanvas(ctx, item.data, bx + (boxW - qrSize) / 2, boxY + 18, qrSize);
+          ctx.fillStyle = item.color; ctx.font = `700 ${Math.round((isPort ? 20 : 22)*sc)}px ${font}`;
+          ctx.fillText(item.title, bx + boxW / 2, boxY + qrSize + 52);
+        });
+
+        // Rules Box
+        const rulesY = boxY + boxH + (isPort ? 36 : 22);
+        const rulesH = isPort ? 330 : 106;
+        drawRoundRect(ctx, 44, rulesY, CW - 88, rulesH, 14);
+        ctx.fillStyle = 'rgba(15,23,42,0.05)'; ctx.fill();
+        ctx.textAlign = 'left'; ctx.fillStyle = '#334155'; ctx.font = `600 ${Math.round((isPort ? 20 : 19)*sc)}px ${font}`;
+        const rulesArr = String(d.rules || '').split('|').map(x => x.trim()).filter(Boolean);
+        if (d.address) rulesArr.push('📍 ' + d.address);
+        let ry = rulesY + 34;
+        rulesArr.forEach(rl => {
+          const lines = wrapCanvasLines(ctx, '• ' + rl, CW - 130);
+          lines.forEach(ln => {
+            if (ry < rulesY + rulesH - 12) { ctx.fillText(ln, 64, ry); ry += (isPort ? 34 : 28); }
+          });
+        });
+
+        ctx.strokeStyle = borderCol; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(46, CH - 66); ctx.lineTo(CW - 46, CH - 66); ctx.stroke();
+        ctx.font = `700 ${Math.round(22*sc)}px ${font}`;
+        ctx.textAlign = 'left'; ctx.fillStyle = st.backTitle; ctx.fillText(`📞 ${d.phone}`, 50, CH - 28);
+        ctx.textAlign = 'right'; ctx.fillStyle = '#b91c1c'; ctx.fillText(`⚠ ${d.lostFee}`, CW - 50, CH - 28);
+      }
+      return cv;
+    }
+
+    async function downloadKeycardPng(mode = 'both') {
+      const d = readKeycardInputs();
+      toast('🔑 កំពុងបង្កើតរូបភាពកាតសោបន្ទប់ 300-DPI PNG...');
+      try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (_) {}
+      try {
+        let outCanvas;
+        if (mode === 'front' || mode === 'back') {
+          outCanvas = await renderKeycardCanvas(mode, d);
+        } else {
+          const [cf, cb] = await Promise.all([renderKeycardCanvas('front', d), renderKeycardCanvas('back', d)]);
+          const pad = 40, gap = 44;
+          outCanvas = document.createElement('canvas');
+          if (d.orient === 'portrait') {
+            outCanvas.width = cf.width * 2 + gap + pad * 2;
+            outCanvas.height = cf.height + pad * 2;
+            const c = outCanvas.getContext('2d');
+            c.fillStyle = '#f1f5f9'; c.fillRect(0, 0, outCanvas.width, outCanvas.height);
+            c.drawImage(cf, pad, pad);
+            c.drawImage(cb, pad + cf.width + gap, pad);
+          } else {
+            outCanvas.width = cf.width + pad * 2;
+            outCanvas.height = cf.height * 2 + gap + pad * 2;
+            const c = outCanvas.getContext('2d');
+            c.fillStyle = '#f1f5f9'; c.fillRect(0, 0, outCanvas.width, outCanvas.height);
+            c.drawImage(cf, pad, pad);
+            c.drawImage(cb, pad, pad + cf.height + gap);
+          }
+        }
+        const a = document.createElement('a');
+        a.href = outCanvas.toDataURL('image/png');
+        const suffix = d.roomMode === 'specific' ? `_Room${d.roomNo}` : '_Universal';
+        a.download = `Nissay_Hotel_Keycard_CR80_300DPI${suffix}_${mode}.png`;
+        a.click();
+        toast(`✓ បានទាញយករូបភាពកាតសោបន្ទប់ 300-DPI (${mode.toUpperCase()}) ជោគជ័យ!`);
+      } catch (e) {
+        toast('⚠ មិនអាចទាញយករូបភាពកាតសោបានទេ៖ ' + e.message);
+      }
+    }
+
     async function syncTelegramChats() {
       const res = await fetch('/api/telegram/sync-chats', { method:'POST' });
       const data = await res.json();
@@ -5195,6 +5894,12 @@
       ['កំពុងធ្វើការ (រួម ជិតឈប់ / ជិតបញ្ឈប់)', 'Active Staff (incl. Notice / Ending)', '在职员工 (含待离职)', '喺度做緊 (連就嚟離職)'],
       ['បុគ្គលិកទាំងអស់', 'All Employees', '全部员工', '全部員工'],
       ['Name Card ផ្ទះសំណាក់ (QR)', 'Guesthouse Name Card (QR)', '旅馆名片 (二维码)', '旅館卡片 (二維碼)'],
+      ['កាតសោបន្ទប់ (Keycard)', 'Room Keycard', '房卡设计 (Keycard)', '房卡設計 (Keycard)'],
+      ['ឌីហ្សាញកាតសោបន្ទប់', 'Room Keycard Designer', '酒店房卡设计', '酒店房卡設計'],
+      ['ឌីហ្សាញកាតសោស្កែនចូលបន្ទប់សណ្ឋាគារ (Hotel Room Keycard Studio)', 'Hotel Room Keycard Designer Studio (CR80)', '酒店感应房卡设计工作室 (CR80)', '酒店感應房卡設計工作室 (CR80)'],
+      ['ប្តូរទៅ Name Card', 'Switch to Name Card', '切换到名片设计', '轉去名片設計'],
+      ['ប្តូរទៅកាតសោបន្ទប់', 'Switch to Room Keycard', '切换到房卡设计', '轉去房卡設計'],
+      ['រក្សាទុកឌីហ្សាញ', 'Save Design', '保存设计', '儲存設計'],
       ['រៀបអត្តលេខ (Renumber)', 'Renumber IDs', '重排工号', '重排員工編號'],
       ['ស្កែនអត្តសញ្ញាណប័ណ្ណ AI', 'AI ID Card Scanner', 'AI身份证扫描', 'AI身份證掃描'],
       ['បន្ថែមបុគ្គលិកថ្មី', 'Add New Staff', '添加新员工', '加新員工'],
