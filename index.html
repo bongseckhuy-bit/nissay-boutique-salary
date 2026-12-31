@@ -328,7 +328,7 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v9.9</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.0</span></div>
           </div>
         </div>
         <div class="row">
@@ -996,8 +996,8 @@
         <div><label class="muted">ប្រាក់លើកទឹកចិត្ត ($)</label><input id="pmBonus" type="number" step="0.01" style="width:100%;" oninput="previewPayrollCalc()" /></div>
       </div>
       <div class="grid-4" style="margin-bottom:10px;">
-        <div><label class="muted">ឈប់សម្រាក (ថ្ងៃ)</label><input id="pmLeave" type="number" step="0.5" style="width:100%;" oninput="previewPayrollCalc()" /></div>
-        <div><label class="muted">អវត្តមាន (ថ្ងៃ)</label><input id="pmAbs" type="number" step="0.5" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+        <div><label class="muted" style="color:#38bdf8;font-weight:700;">ថ្ងៃដេអូ (DO · សិទ្ធិ ២ ថ្ងៃ — សល់បូកសង)</label><input id="pmLeave" type="number" step="0.5" min="0" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+        <div><label class="muted" style="color:#f87171;font-weight:700;">ថ្ងៃសុំច្បាប់ / អវត្តមាន (កាត់លុយ)</label><input id="pmAbs" type="number" step="0.5" min="0" style="width:100%;" oninput="previewPayrollCalc()" /></div>
         <div><label class="muted">កាត់ផ្សេងៗ ($)</label><input id="pmOtherDed" type="number" step="0.01" style="width:100%;" oninput="previewPayrollCalc()" /></div>
         <div><label class="muted">ខ្ចីប្រាក់ ($)</label><input id="pmLoan" type="number" step="0.01" style="width:100%;" oninput="previewPayrollCalc()" /></div>
       </div>
@@ -2504,13 +2504,13 @@
       document.getElementById('payrollTable').innerHTML = `
         <thead><tr>
           <th>អត្តលេខ</th><th>ឈ្មោះបុគ្គលិក</th><th>តួនាទី</th><th>វេន</th>
-          <th class="text-right">គោល</th><th class="text-right">ថ្ងៃ</th><th class="text-right">បន្ថែម</th>
-          <th class="text-right">ឈប់/អវត្តមាន</th><th class="text-right">កាត់អវត្តមាន</th><th class="text-right">ខ្ចី/ផ្សេងៗ</th>
+          <th class="text-right">គោល</th><th class="text-right">ថ្ងៃ</th><th class="text-right">បន្ថែម/សង DO</th>
+          <th class="text-right">DO / សុំច្បាប់</th><th class="text-right">កាត់ច្បាប់/អវត្តមាន</th><th class="text-right">ខ្ចី/ផ្សេងៗ</th>
           <th class="text-right">សុទ្ធត្រូវបើក</th><th class="text-center">ស្ថានភាព</th><th class="text-right">សកម្មភាព</th>
         </tr></thead>
         <tbody>
           ${rows.map(r => {
-            const earn = Number(r.otPay||0)+Number(r.roomPay||0)+Number(r.cookPay||0)+Number(r.bonus||0);
+            const earn = Number(r.otPay||0)+Number(r.roomPay||0)+Number(r.cookPay||0)+Number(r.bonus||0)+Number(r.unusedDoPay||0);
             const paid = r.paidStatus === 'បានបើករួច';
             const empObj = STATE.employees.find(x => x.empId === r.empId);
             const empSt = empObj ? normStatus(empObj.status) : 'កំពុងធ្វើការ';
@@ -2638,7 +2638,8 @@
       const od = Math.max(0, Number(document.getElementById('pmOtherDed').value || 0));
       const ln = Math.max(0, Number(document.getElementById('pmLoan').value || 0));
       const isP = document.getElementById('pmIsProrated').checked;
-      let absDed = 0, expl = '';
+      const isDoV2 = String(CURRENT_MONTH || '') >= '2026-12';
+      let absDed = 0, unusedDoPay = 0, expl = '';
 
       if (isP && document.getElementById('pmWorkedDays').value !== '') {
         const worked = Math.min(days, Math.max(0, Number(document.getElementById('pmWorkedDays').value || 0)));
@@ -2653,6 +2654,21 @@
           ? `ចូល និងឈប់ក្នុងខែតែមួយ (${sd} ដល់ ${ed})`
           : (tp === 'early_leave' ? `ធ្វើពីដើមខែ ឈប់មុនចុងខែ (${sd} ដល់ ${ed})` : `ចូលពាក់កណ្តាលខែ ធ្វើដល់ចុងខែ (${sd} ដល់ ${ed})`);
         expl = `📌 <strong>${caseLbl}</strong>${offD > 0 ? ` (ដកឈប់ ${offD} ថ្ងៃ)` : ''} • ធ្វើការជាក់ស្តែង <strong>${worked}/${days} ថ្ងៃ</strong> • ប្រាក់ខែ/ថ្ងៃ = ${fmtUsd(base)} ÷ ${days} = ${fmtUsd(daily)} • ប្រាក់ខែគោលទទួលបាន = ${worked} × ${fmtUsd(daily)} = <strong>${fmtUsd(proratedBase)}</strong> (កាត់ថ្ងៃមិនបានធ្វើការ ${unworked} ថ្ងៃ = ${fmtUsd(absDed)})`;
+      } else if (isDoV2) {
+        const lv = Math.max(0, Number(document.getElementById('pmLeave').value || 0));
+        const ab = Math.max(0, Number(document.getElementById('pmAbs').value || 0));
+        const unusedDoDays = lv < freeDays ? Math.round((freeDays - lv) * 100) / 100 : 0;
+        unusedDoPay = Math.round(unusedDoDays * daily * 100) / 100;
+        const extraDoDays = lv > freeDays ? Math.round((lv - freeDays) * 100) / 100 : 0;
+        const dedDays = Math.min(days, Math.round((ab + extraDoDays) * 100) / 100);
+        absDed = Math.round(dedDays * daily * 100) / 100;
+        const doTxt = unusedDoDays > 0
+          ? `<span style="color:#22c55e;"><b>ដេអូ (DO) ${lv}/${freeDays} ថ្ងៃ → សល់ ${unusedDoDays} ថ្ងៃ បូកសង +${fmtUsd(unusedDoPay)}</b></span>`
+          : (extraDoDays > 0 ? `<span style="color:#f59e0b;">ដេអូ (DO) លើស ${extraDoDays} ថ្ងៃ</span>` : `ដេអូ (DO) ពេញ ${lv}/${freeDays} ថ្ងៃ ($0.00)`);
+        const abTxt = dedDays > 0
+          ? `<span style="color:#ef4444;"><b>សុំច្បាប់/កាត់ ${dedDays} ថ្ងៃ × ${fmtUsd(daily)} = កាត់ -${fmtUsd(absDed)}</b></span>`
+          : `សុំច្បាប់ 0 ថ្ងៃ ($0.00)`;
+        expl = `📌 <strong>គោលនយោបាយ DO & ច្បាប់៖</strong> ${doTxt} • ${abTxt}`;
       } else {
         const lv = Math.max(0, Number(document.getElementById('pmLeave').value || 0));
         const ab = Math.max(0, Number(document.getElementById('pmAbs').value || 0));
@@ -2663,7 +2679,7 @@
           ? `📌 រូបមន្ត 11/2026 TEMPLATE៖ (${lv} + ${ab} − ${freeDays} ថ្ងៃឥតកាត់ = ${dedDays} ថ្ងៃ) × ${fmtUsd(daily)}/ថ្ងៃ = កាត់ ${fmtUsd(absDed)}`
           : `📌 រូបមន្ត 11/2026 TEMPLATE៖ ឈប់សរុប ${totOff} ថ្ងៃ (≤ ${freeDays} ថ្ងៃឥតកាត់/ខែ) → កាត់អវត្តមាន $0.00`;
       }
-      const earn = Math.round((ot + rm + ck + bn) * 100) / 100;
+      const earn = Math.round((ot + rm + ck + bn + unusedDoPay) * 100) / 100;
       const ded = Math.round((absDed + od + ln) * 100) / 100;
       const net = Math.round((base + earn - ded) * 100) / 100;
       document.getElementById('pmExplanationPreview').innerHTML = expl;
@@ -2836,7 +2852,7 @@
       if (!r) throw new Error('រកមិនឃើញទិន្នន័យបុគ្គលិក');
       const c = STATE.config || {};
       const m = STATE.month || {};
-      const totEarn = Number(r.baseSalary||0)+Number(r.otPay||0)+Number(r.roomPay||0)+Number(r.cookPay||0)+Number(r.bonus||0);
+      const totEarn = Number(r.baseSalary||0)+Number(r.otPay||0)+Number(r.roomPay||0)+Number(r.cookPay||0)+Number(r.bonus||0)+Number(r.unusedDoPay||0);
       const totDed  = Number(r.absenceDeduction||0)+Number(r.otherDeduction||0)+Number(r.loan||0);
       const netUsd  = Number(r.netSalary||0);
       const netKhr  = Math.round(netUsd * 4000);
@@ -2977,14 +2993,14 @@
         ['ប្រាក់ថែមម៉ោង (Overtime)', fmtUsd(r.otPay)],
         ['ប្រាក់រៀបបន្ទប់ (Room Pay)', fmtUsd(r.roomPay)],
         ['តារាងធ្វើម្ហូប (Cooking)', fmtUsd(r.cookPay)],
-        ['ប្រាក់លើកទឹកចិត្ត (Bonus)', fmtUsd(r.bonus)],
+        [Number(r.unusedDoPay||0) > 0 ? `លើកទឹកចិត្ត + សង DO (${r.unusedDoDays||0} ថ្ងៃ)` : 'ប្រាក់លើកទឹកចិត្ត (Bonus)', fmtUsd(Number(r.bonus||0)+Number(r.unusedDoPay||0))],
         ['សរុបចំណូល (Total Earnings)', fmtUsd(totEarn), true]
       ];
       const dedRows = [
-        ['កាត់អវត្តមាន (Absence)', fmtUsd(r.absenceDeduction)],
+        ['កាត់ច្បាប់ / អវត្តមាន', fmtUsd(r.absenceDeduction)],
         ['កាត់ផ្សេងៗ (Other)', fmtUsd(r.otherDeduction)],
         ['ខ្ចីប្រាក់ (Advance / Loan)', fmtUsd(r.loan)],
-        ['ឈប់ / អវត្តមាន (Days)', `${Number(r.leaveDays||0)+Number(r.absenceDays||0)} ថ្ងៃ`],
+        ['ដេអូ (DO) / សុំច្បាប់', `DO ${Number(r.leaveDays||0)} · ច្បាប់ ${Number(r.absenceDays||0)} ថ្ងៃ`],
         ['ស្ថានភាពបើកប្រាក់', isTest ? '🧪 តេស្ត (TEST)' : (r.paidStatus || 'បានបើករួច')],
         ['សរុបការកាត់កង (Total Ded.)', fmtUsd(totDed), true]
       ];
@@ -4261,7 +4277,7 @@
       if (!r) return;
       const c = STATE.config;
       const m = STATE.month;
-      const totEarn = Number(r.baseSalary||0)+Number(r.otPay||0)+Number(r.roomPay||0)+Number(r.cookPay||0)+Number(r.bonus||0);
+      const totEarn = Number(r.baseSalary||0)+Number(r.otPay||0)+Number(r.roomPay||0)+Number(r.cookPay||0)+Number(r.bonus||0)+Number(r.unusedDoPay||0);
       const totDed  = Number(r.absenceDeduction||0)+Number(r.otherDeduction||0)+Number(r.loan||0);
       const empObj = (STATE.employees || []).find(x => x.empId === r.empId);
       const tgBar = document.getElementById('payslipTgStatusBar');
@@ -4303,6 +4319,7 @@
               <tr><td>ប្រាក់រៀបបន្ទប់</td><td class="text-right num">${fmtUsd(r.roomPay)}</td></tr>
               <tr><td>តារាងធ្វើម្ហូប</td><td class="text-right num">${fmtUsd(r.cookPay)}</td></tr>
               <tr><td>ប្រាក់លើកទឹកចិត្ត</td><td class="text-right num">${fmtUsd(r.bonus)}</td></tr>
+              ${Number(r.unusedDoPay||0) > 0 ? `<tr style="color:#15803d;font-weight:700;"><td>សងថ្ងៃដេអូនៅសល់ (DO ${r.unusedDoDays||0} ថ្ងៃ)</td><td class="text-right num">+${fmtUsd(r.unusedDoPay)}</td></tr>` : ''}
               <tr style="font-weight:700;background:#ececf4;"><td>សរុបចំណូល</td><td class="text-right num">${fmtUsd(totEarn)}</td></tr>
             </tbody>
           </table>
@@ -4312,7 +4329,7 @@
               <tr><td>ប្រាក់កាត់អវត្តមាន</td><td class="text-right num">${fmtUsd(r.absenceDeduction)}</td></tr>
               <tr><td>កាត់ផ្សេងៗ</td><td class="text-right num">${fmtUsd(r.otherDeduction)}</td></tr>
               <tr><td>ខ្ចីប្រាក់ (Advance)</td><td class="text-right num">${fmtUsd(r.loan)}</td></tr>
-              <tr><td>ឈប់សម្រាក / អវត្តមាន</td><td class="text-right num">${Number(r.leaveDays||0)+Number(r.absenceDays||0)} ថ្ងៃ</td></tr>
+              <tr><td>ដេអូ (DO) / សុំច្បាប់</td><td class="text-right num">DO ${Number(r.leaveDays||0)} · ច្បាប់ ${Number(r.absenceDays||0)} ថ្ងៃ</td></tr>
               <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
               <tr style="font-weight:700;background:#ececf4;"><td>សរុបការកាត់កង</td><td class="text-right num">${fmtUsd(totDed)}</td></tr>
             </tbody>
@@ -5873,7 +5890,7 @@
       const r = STATE.month.records.find(x => x.empId === empId) || STATE.month.records[0];
       if (!r) return;
       const c = STATE.config; const m = STATE.month;
-      const totEarn = Number(r.baseSalary||0)+Number(r.otPay||0)+Number(r.roomPay||0)+Number(r.cookPay||0)+Number(r.bonus||0);
+      const totEarn = Number(r.baseSalary||0)+Number(r.otPay||0)+Number(r.roomPay||0)+Number(r.cookPay||0)+Number(r.bonus||0)+Number(r.unusedDoPay||0);
       const totDed  = Number(r.absenceDeduction||0)+Number(r.otherDeduction||0)+Number(r.loan||0);
       const box = document.getElementById('thermal80Paper');
       box.innerHTML = `
@@ -5891,6 +5908,7 @@
         ${r.roomPay ? `<div class="trow"><span>រៀបបន្ទប់</span><span>+${fmtUsd(r.roomPay)}</span></div>` : ''}
         ${r.cookPay ? `<div class="trow"><span>ធ្វើម្ហូប</span><span>+${fmtUsd(r.cookPay)}</span></div>` : ''}
         ${r.bonus ? `<div class="trow"><span>លើកទឹកចិត្ត</span><span>+${fmtUsd(r.bonus)}</span></div>` : ''}
+        ${r.unusedDoPay ? `<div class="trow"><span>សងថ្ងៃដេអូ (DO ${r.unusedDoDays||0} ថ្ងៃ)</span><span>+${fmtUsd(r.unusedDoPay)}</span></div>` : ''}
         <div class="trow" style="font-weight:700;"><span>សរុបចំណូល</span><span>${fmtUsd(totEarn)}</span></div>
         <hr/>
         <div class="trow"><span>កាត់អវត្តមាន (${Number(r.leaveDays||0)+Number(r.absenceDays||0)} ថ្ងៃ)</span><span>-${fmtUsd(r.absenceDeduction)}</span></div>
