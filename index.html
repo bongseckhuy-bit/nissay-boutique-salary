@@ -387,7 +387,7 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.5</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.6</span></div>
           </div>
         </div>
         <div class="row">
@@ -636,6 +636,10 @@
             <select id="payslipEmpSelect" onchange="renderPayslip()" style="min-width:240px;"></select>
           </div>
           <div class="row" style="gap:8px;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:rgba(14,165,233,.14);border:1px solid rgba(56,189,248,.5);color:#7dd3fc;font-size:12px;font-weight:700;cursor:pointer;" title="បើក/បិទ តារាងពន្យល់ការគណនាប្រាក់ខែលម្អិត (ថ្ងៃធ្វើការ, DO, ច្បាប់, រូបមន្តគុណ) លើប័ណ្ណប្រាក់ខែ">
+              <input type="checkbox" id="payslipShowFormulaChk" checked onchange="renderPayslip()" style="width:15px;height:15px;accent-color:#0ea5e9;cursor:pointer;" />
+              📋 បង្ហាញការគណនាលម្អិតលើប័ណ្ណ
+            </label>
             <label style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:rgba(220,38,38,.12);border:1px solid rgba(239,68,68,.45);color:#fca5a5;font-size:12px;font-weight:700;cursor:pointer;" title="ពេលបើករបៀបតេស្ត រូបភាព Payslip នឹងបង្ហាញផ្ទាំងក្រហមធំនៅខាងលើបញ្ជាក់ថា «គ្រាន់តែជាការតេស្តប៉ុណ្ណោះ (TEST ONLY)»">
               <input type="checkbox" id="payslipTestModeChk" onchange="renderPayslip()" style="width:15px;height:15px;accent-color:#dc2626;cursor:pointer;" />
               🧪 របៀបតេស្ត (TEST)
@@ -3729,31 +3733,36 @@
 
       y += netH + 20;
 
+      const showFormulaPng = !document.getElementById('payslipShowFormulaChk') || document.getElementById('payslipShowFormulaChk').checked;
       // HR EXPLANATION BOX (DETAILED STEP-BY-STEP MULTIPLICATION BREAKDOWN)
-      const expH = 152;
-      drawRoundRect(ctx, pad, y, innerW, expH, 10);
-      ctx.fillStyle = '#f8fafc';
-      ctx.fill();
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.fillStyle = '#25447a';
-      ctx.fillRect(pad, y, 7, expH);
+      if (showFormulaPng) {
+        const expH = 152;
+        drawRoundRect(ctx, pad, y, innerW, expH, 10);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fill();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#25447a';
+        ctx.fillRect(pad, y, 7, expH);
 
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#1e3a8a';
-      ctx.font = `700 17px ${fontFamily}`;
-      ctx.fillText('តារាងពន្យល់ការគណនាប្រាក់ខែលម្អិត (HR Salary Formula Breakdown)', pad + 22, y + 28);
-      ctx.fillStyle = '#334155';
-      ctx.font = `500 14.5px ${fontFamily}`;
-      const fLinesRaw = buildPayslipFormulaLines(r);
-      const renderedExpLines = [];
-      fLinesRaw.forEach(ln => {
-        wrapCanvasLines(ctx, ln, innerW - 44).forEach(wl => renderedExpLines.push(wl));
-      });
-      renderedExpLines.slice(0, 5).forEach((ln, i) => ctx.fillText(ln, pad + 22, y + 54 + i * 21));
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = `700 17px ${fontFamily}`;
+        ctx.fillText('តារាងពន្យល់ការគណនាប្រាក់ខែលម្អិត (HR Salary Formula Breakdown)', pad + 22, y + 28);
+        ctx.fillStyle = '#334155';
+        ctx.font = `500 14.5px ${fontFamily}`;
+        const fLinesRaw = buildPayslipFormulaLines(r);
+        const renderedExpLines = [];
+        fLinesRaw.forEach(ln => {
+          wrapCanvasLines(ctx, ln, innerW - 44).forEach(wl => renderedExpLines.push(wl));
+        });
+        renderedExpLines.slice(0, 5).forEach((ln, i) => ctx.fillText(ln, pad + 22, y + 54 + i * 21));
 
-      y += expH + 24;
+        y += expH + 24;
+      } else {
+        y += 18;
+      }
 
       // SIGNATURE FOOTER
       ctx.textAlign = 'center';
@@ -4939,6 +4948,7 @@
         }
       }
       const isTestPreview = Boolean(document.getElementById('payslipTestModeChk') && document.getElementById('payslipTestModeChk').checked);
+      const showFormulaA4 = !document.getElementById('payslipShowFormulaChk') || document.getElementById('payslipShowFormulaChk').checked;
       document.getElementById('payslipPaper').innerHTML = `
         ${isTestPreview ? `
           <div style="background:linear-gradient(90deg,#b91c1c,#dc2626,#991b1b);color:#fff;padding:14px 18px;border-radius:10px;text-align:center;margin-bottom:12px;border:3px solid #fde047;box-shadow:0 6px 18px rgba(220,38,38,.35);">
@@ -4988,11 +4998,11 @@
           <span>ប្រាក់បៀវត្សសុទ្ធត្រូវទទួល (NET SALARY)</span>
           <span class="num">${fmtUsd(r.netSalary)}</span>
         </div>
-        <!-- AUTOMATIC HR CALCULATION BREAKDOWN FOR STAFF CLARITY -->
+        ${showFormulaA4 ? `<!-- AUTOMATIC HR CALCULATION BREAKDOWN FOR STAFF CLARITY -->
         <div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #25447a;padding:11px 14px;border-radius:6px;margin-bottom:14px;font-size:12px;color:#1e293b;line-height:1.7;">
           <div style="font-weight:700;color:#1e3a8a;margin-bottom:4px;">📋 តារាងពន្យល់ការគណនាប្រាក់ខែលម្អិត (HR Salary Formula Breakdown)</div>
           ${buildPayslipFormulaLines(r).map(ln => `<div>${esc(ln)}</div>`).join('')}
-        </div>
+        </div>` : ''}
         <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:16px;text-align:center;">
           <div style="width:44%;">
             <div>ហត្ថលេខាប្រធានគ្រប់គ្រង</div>
@@ -6073,7 +6083,8 @@
       });
       const active = (STATE.employees || []).filter(e => isWorkingStatus(e.status));
       if (showAll) return active;
-      const filtered = (STATE.employees || []).filter(e => hasData.has(e.empId) || (isWorkingStatus(e.status) && /បន្ទប់|សម្អាត|សេវាកម្ម/.test(String(e.role || ''))));
+      const isHousekeeping = (e) => /រៀបចំបន្ទប់|សម្អាត|housekeeping/i.test(String(e.role || '') + ' ' + String(e.department || ''));
+      const filtered = (STATE.employees || []).filter(e => isHousekeeping(e) && (isWorkingStatus(e.status) || hasData.has(e.empId)));
       return filtered.length ? filtered : active;
     }
 
