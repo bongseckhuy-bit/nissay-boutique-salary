@@ -3,79 +3,198 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ស្កែនវត្តមាន — និស្ស័យប៊ូទិក</title>
+  <title>ស្កែនវត្តមាន ២៤/៧ — ផ្ទះសំណាក់និស្ស័យប៊ូទិក</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Siemreap&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; font-family: 'Khmer OS Siemreap', 'Segoe UI', system-ui, sans-serif; }
-    body { margin: 0; background: #14171f; color: #f8fafc; min-height: 100vh; padding: 14px; }
-    .box { max-width: 440px; margin: 0 auto; background: #1e2330; border: 1px solid #334155; border-radius: 18px; padding: 18px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
-    h1 { margin: 0; font-size: 19px; text-align: center; color: #ff6d5a; }
-    .sub { text-align: center; font-size: 12.5px; color: #94a3b8; margin: 4px 0 10px; }
-    .live-pill { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 7px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 10px; background: rgba(34,197,94,.14); border: 1px solid rgba(34,197,94,.5); color: #86efac; }
+    * { box-sizing: border-box; font-family: 'Khmer OS Siemreap', 'Siemreap', 'Segoe UI', system-ui, sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 55%, #090d16 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 14px 12px 28px;
+    }
+    .box {
+      max-width: 450px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(30,41,59,.96), rgba(15,23,42,.98));
+      border: 1.5px solid rgba(212,175,55,.45);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    h1 { margin: 2px 0 0; font-size: 19px; text-align: center; color: #facc15; letter-spacing: .2px; }
+    .sub { text-align: center; font-size: 12px; color: #cbd5e1; margin: 4px 0 10px; }
+    .clock-bar {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 1px;
+      margin: 2px 0 10px;
+      text-shadow: 0 2px 12px rgba(56,189,248,.45);
+    }
+    .clock-date { font-size: 11.5px; color: #94a3b8; font-weight: 500; letter-spacing: 0; margin-top: 2px; }
+    .pills-grid { display: grid; grid-template-columns: 1fr; gap: 7px; margin-bottom: 12px; }
+    .live-pill {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 7px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;
+      background: rgba(34,197,94,.14); border: 1px solid rgba(34,197,94,.5); color: #86efac;
+      text-align: center; line-height: 1.4;
+    }
     .live-pill.syncing { background: rgba(56,189,248,.16); border-color: #38bdf8; color: #7dd3fc; }
     .live-pill.warn { background: rgba(245,158,11,.16); border-color: #f59e0b; color: #fcd34d; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; }
-    .dev-pill { background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.4); color: #bae6fd; border-radius: 10px; padding: 8px 10px; font-size: 12px; margin-bottom: 12px; text-align: center; line-height: 1.5; }
-    .step-box { background: rgba(15,23,42,.7); border: 1px solid #334155; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
-    .step-title { font-size: 13px; color: #f8fafc; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
-    .step-num { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #ff6d5a; color: #fff; font-size: 12px; align-items: center; justify-content: center; font-weight: 700; }
-    select { width: 100%; font-size: 16px; padding: 12px; border-radius: 11px; background: #0f172a; color: #fff; border: 1.5px solid #475569; }
-    .cam-btn { display: block; width: 100%; text-align: center; padding: 12px; border-radius: 11px; background: #263147; border: 1.5px dashed #38bdf8; color: #e0f2fe; font-size: 14.5px; font-weight: 600; cursor: pointer; }
-    .preview { width: 100%; max-height: 180px; object-fit: cover; border-radius: 11px; margin-top: 8px; border: 2px solid #22c55e; display: none; }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    button { border: none; border-radius: 14px; padding: 16px 10px; font-size: 16px; font-weight: 700; cursor: pointer; }
-    .btn-in { background: #22c55e; color: #052e16; }
-    .btn-out { background: #ff6d5a; color: #fff; }
-    .msg { margin-top: 12px; padding: 12px; border-radius: 12px; text-align: center; font-size: 14px; font-weight: 700; display: none; line-height: 1.5; }
-    .ok { background: rgba(14,165,233,.22); color: #7dd3fc; border: 2px solid #0ea5e9; }
-    .warn { background: rgba(249,115,22,.24); color: #fed7aa; border: 2px solid #f97316; }
-    .late { background: rgba(239,68,68,.24); color: #fecaca; border: 2px solid #ef4444; }
-    .err { background: rgba(239,68,68,.18); color: #fca5a5; border: 1px solid #ef4444; }
+    .live-pill.err { background: rgba(239,68,68,.18); border-color: #ef4444; color: #fca5a5; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; flex-shrink: 0; }
+    .dev-pill {
+      background: rgba(56,189,248,.11); border: 1px solid rgba(56,189,248,.38); color: #bae6fd;
+      border-radius: 12px; padding: 8px 10px; font-size: 12px; text-align: center; line-height: 1.45;
+    }
+    .step-box {
+      background: rgba(15,23,42,.72); border: 1px solid rgba(148,163,184,.25);
+      border-radius: 14px; padding: 11px 12px; margin-bottom: 10px;
+    }
+    .step-title {
+      font-size: 13px; color: #f8fafc; font-weight: 700; margin-bottom: 7px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .step-left { display: flex; align-items: center; gap: 6px; }
+    .step-num {
+      display: inline-flex; width: 22px; height: 22px; border-radius: 50%;
+      background: #f59e0b; color: #0f172a; font-size: 12px;
+      align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0;
+    }
+    select {
+      width: 100%; font-size: 15.5px; padding: 12px; border-radius: 11px;
+      background: #0f172a; color: #fff; border: 1.5px solid #475569; outline: none;
+    }
+    select:focus { border-color: #38bdf8; }
+    .cam-btn {
+      display: block; width: 100%; text-align: center; padding: 13px 10px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(14,165,233,.22), rgba(59,130,246,.22));
+      border: 1.5px dashed #38bdf8; color: #e0f2fe; font-size: 14.5px; font-weight: 700; cursor: pointer;
+    }
+    .preview-wrap { position: relative; margin-top: 8px; display: none; }
+    .preview { width: 100%; max-height: 210px; object-fit: cover; border-radius: 12px; border: 2px solid #22c55e; display: block; }
+    .retake-btn {
+      position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,.82); color: #fff;
+      border: 1px solid #38bdf8; border-radius: 999px; padding: 5px 10px; font-size: 11.5px; cursor: pointer;
+    }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    button.act-btn {
+      border: none; border-radius: 14px; padding: 16px 10px; font-size: 16px; font-weight: 800;
+      cursor: pointer; transition: transform .12s, box-shadow .12s, opacity .15s;
+    }
+    button.act-btn:active { transform: scale(.97); }
+    button.act-btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-in {
+      background: linear-gradient(135deg, #22c55e, #16a34a); color: #052e16;
+      box-shadow: 0 6px 18px rgba(34,197,94,.35);
+    }
+    .btn-out {
+      background: linear-gradient(135deg, #f97316, #ea580c); color: #fff;
+      box-shadow: 0 6px 18px rgba(249,115,22,.35);
+    }
+    .btn-pulse { outline: 3px solid #facc15; outline-offset: 2px; }
+    .mini-btn {
+      background: rgba(56,189,248,.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,.45);
+      border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .msg {
+      margin-top: 12px; padding: 13px; border-radius: 14px; text-align: center;
+      font-size: 14px; font-weight: 700; display: none; line-height: 1.55;
+    }
+    .ok { background: rgba(14,165,233,.22); color: #e0f2fe; border: 2px solid #0ea5e9; }
+    .warn { background: rgba(249,115,22,.24); color: #ffedd5; border: 2px solid #f97316; }
+    .late { background: rgba(239,68,68,.24); color: #fee2e2; border: 2px solid #ef4444; }
+    .err { background: rgba(239,68,68,.18); color: #fecaca; border: 1.5px solid #ef4444; }
+    .today-card {
+      margin-top: 12px; background: rgba(15,23,42,.65); border: 1px solid rgba(148,163,184,.25);
+      border-radius: 12px; padding: 10px 12px; display: none;
+    }
+    .today-card h3 { margin: 0 0 6px; font-size: 12.5px; color: #94a3b8; }
+    .today-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 6px 0; border-top: 1px solid rgba(148,163,184,.14); font-size: 12.5px;
+    }
     .legend { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; font-size: 11px; color: #cbd5e1; }
-    .note { margin-top: 10px; font-size: 11.5px; color: #94a3b8; text-align: center; line-height: 1.5; }
+    .note { margin-top: 9px; font-size: 11px; color: #94a3b8; text-align: center; line-height: 1.5; }
   </style>
 </head>
 <body>
   <div class="box">
-    <div id="mobLogo" style="text-align:center;margin-bottom:6px;"></div>
+    <div id="mobLogo" style="text-align:center;margin-bottom:4px;"></div>
     <h1>ផ្ទះសំណាក់និស្ស័យប៊ូទិក</h1>
-    <div class="sub">ស្កែនវត្តមានបុគ្គលិក (ប្រើបានគ្រប់ទូរស័ព្ទ · ៣ ជំហានងាយៗ)</div>
-    <div id="connPill" class="live-pill syncing"><span class="dot" style="background:#38bdf8;"></span> 🔵 កំពុងភ្ជាប់ប្រព័ន្ធ Cloud & Telegram...</div>
-    <div id="devInfo" class="dev-pill">📱 កំពុងពិនិត្យលេខសម្គាល់ទូរស័ព្ទ...</div>
+    <div class="sub">ប្រព័ន្ធស្កែនវត្តមានរហ័ស ២ វិនាទី (GPS + Selfie + លោតចូល Telegram ភ្លាម!)</div>
+    <div class="clock-bar">
+      <div id="liveClock">--:--:--</div>
+      <div id="liveDate" class="clock-date"></div>
+    </div>
 
-    <div class="step-box">
-      <div class="step-title"><span class="step-num">១</span> ឈ្មោះបុគ្គលិក (លើកទី ១ រើសឈ្មោះ · លើកក្រោយស្គាល់ស្វ័យប្រវត្តិ)</div>
-      <select id="empSelect"></select>
+    <div class="pills-grid">
+      <div id="connPill" class="live-pill syncing"><span class="dot" style="background:#38bdf8;"></span> កំពុងភ្ជាប់ Cloud ២៤/៧...</div>
+      <div id="gpsPill" class="live-pill syncing">
+        <span class="dot" style="background:#38bdf8;"></span>
+        <span id="gpsText">📍 កំពុងពិនិត្យទីតាំង GPS ផ្ទះសំណាក់...</span>
+        <button type="button" class="mini-btn" onclick="refreshGps()">🔄 GPS</button>
+      </div>
+      <div id="devInfo" class="dev-pill">📱 កំពុងស្គាល់ឧបករណ៍ទូរស័ព្ទ...</div>
     </div>
 
     <div class="step-box">
-      <div class="step-title"><span class="step-num" style="background:#0ea5e9;">២</span> ថតរូប Selfie ផ្ទៀងផ្ទាត់មុខ</div>
-      <label class="cam-btn" for="camInput">📷 ចុចទីនេះដើម្បីថតរូប Selfie</label>
+      <div class="step-title">
+        <span class="step-left"><span class="step-num">១</span> ឈ្មោះបុគ្គលិក</span>
+        <span id="shiftBadge" style="font-size:11px;color:#38bdf8;"></span>
+      </div>
+      <select id="empSelect" onchange="onEmpChanged()"></select>
+    </div>
+
+    <div class="step-box">
+      <div class="step-title">
+        <span class="step-left"><span class="step-num" style="background:#38bdf8;color:#082f49;">២</span> ថតរូប Selfie ផ្ទៀងផ្ទាត់មុខ</span>
+        <span id="photoBadge" style="font-size:11px;color:#94a3b8;">ណែនាំឲ្យថត</span>
+      </div>
+      <label class="cam-btn" for="camInput" id="camBtnLabel">📷 ចុចថតរូប Selfie (កាមេរ៉ាមុខ)</label>
       <input id="camInput" type="file" accept="image/*" capture="user" style="display:none;" onchange="onPhoto(this)" />
-      <img id="preview" class="preview" alt="Selfie" />
-    </div>
-
-    <div class="step-box">
-      <div class="step-title"><span class="step-num" style="background:#22c55e;color:#052e16;">៣</span> ចុចប៊ូតុង ចូល ឬ ចេញធ្វើការ</div>
-      <div class="actions">
-        <button class="btn-in" onclick="send('checkin')">✓ ចូលធ្វើការ</button>
-        <button class="btn-out" onclick="send('checkout')">↪ ចេញធ្វើការ</button>
+      <div id="previewWrap" class="preview-wrap">
+        <img id="preview" class="preview" alt="Selfie" />
+        <button type="button" class="retake-btn" onclick="document.getElementById('camInput').click()">🔄 ថតម្តងទៀត</button>
       </div>
     </div>
 
-    <div id="tgAutoBox" style="display:none;margin-top:10px;padding:12px;border-radius:12px;background:rgba(56,189,248,.14);border:1.5px solid #38bdf8;text-align:center;">
-      <div style="font-size:13px;font-weight:700;color:#7dd3fc;margin-bottom:6px;">✈ ភ្ជាប់ Telegram ស្វ័យប្រវត្តិ (ដើម្បីទទួលប័ណ្ណប្រាក់ខែផ្ទាល់ខ្លួន!)</div>
-      <a id="tgDeepLink" href="#" target="_blank" style="display:inline-block;padding:10px 16px;border-radius:10px;background:#0ea5e9;color:#fff;font-weight:700;text-decoration:none;font-size:14px;">✈ ចុចភ្ជាប់ Telegram ឥឡូវនេះ (Start Bot)</a>
+    <div class="step-box">
+      <div class="step-title">
+        <span class="step-left"><span class="step-num" style="background:#22c55e;color:#052e16;">៣</span> ចុចប៊ូតុង ចូល ឬ ចេញធ្វើការ</span>
+        <span id="nextHint" style="font-size:11px;color:#facc15;"></span>
+      </div>
+      <div class="actions">
+        <button id="btnIn" class="act-btn btn-in" onclick="send('checkin')">✓ ចូលធ្វើការ</button>
+        <button id="btnOut" class="act-btn btn-out" onclick="send('checkout')">↪ ចេញធ្វើការ</button>
+      </div>
     </div>
 
     <div id="msg" class="msg"></div>
-    <div class="legend">
-      <span>🔵 ទាន់ម៉ោង/មកមុន</span> · <span>🟠 យឺត 1–10 នាទី</span> · <span>🔴 ព្រមាន (>10 នាទី)</span>
+
+    <div id="todayCard" class="today-card">
+      <h3>📋 ប្រវត្តិស្កែនថ្ងៃនេះរបស់អ្នក</h3>
+      <div id="todayList"></div>
     </div>
-    <div class="note">🔒 ទូរស័ព្ទ ១ គ្រឿងភ្ជាប់បានតែបុគ្គលិក ១ នាក់ (ការពារស្កែនជំនួស) · លោតចូលគ្រុប Telegram ភ្លាមៗ · មិនកាត់ប្រាក់ខែស្វ័យប្រវត្តិទេ។</div>
+
+    <div id="tgAutoBox" style="display:none;margin-top:10px;padding:11px;border-radius:12px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.45);text-align:center;">
+      <div style="font-size:12px;font-weight:700;color:#7dd3fc;margin-bottom:6px;">✈ ភ្ជាប់ Telegram ទទួលប័ណ្ណប្រាក់ខែផ្ទាល់ខ្លួន (១ ចុច)</div>
+      <a id="tgDeepLink" href="#" target="_blank" style="display:inline-block;padding:8px 14px;border-radius:9px;background:#0ea5e9;color:#fff;font-weight:700;text-decoration:none;font-size:13px;">✈ ចុច Start លើ Bot ប្រាក់ខែ</a>
+    </div>
+
+    <div class="legend">
+      <span>🔵 ទាន់ម៉ោង/មុនម៉ោង</span> · <span>🟠 យឺត 1–10 នាទី</span> · <span>🔴 ព្រមាន (&gt;10 នាទី)</span>
+    </div>
+    <div class="note">🔒 ទូរស័ព្ទ ១ គ្រឿងស្គាល់បុគ្គលិក ១ នាក់ស្វ័យប្រវត្តិ (ការពារស្កែនជំនួស) · លោតរូប Selfie + ម៉ោងចូលគ្រុប Telegram ក្នុង ២ វិនាទី · មិនកាត់ប្រាក់ខែស្វ័យប្រវត្តិទេ។</div>
   </div>
 
     <script>
-    window.__SEED_EMPS__ = [{"startDate":"2025-01-01","photo":"","baseSalary":800,"empId":"EMP-001","role":"ប្រធានគ្រប់គ្រងទូទៅ","name":"វឿន ស៊ាកហ៊ុយ","department":"គ្រប់គ្រង","gender":"ប្រុស","status":"កំពុងធ្វើការ","phone":"087 888 908","shift":"គ្រប់វេន"},{"startDate":"2025-02-01","photo":"","baseSalary":350,"empId":"EMP-002","role":"អនុប្រធានគ្រប់គ្រងទូទៅ","name":"សុក ម៉ាលីន","department":"គ្រប់គ្រង","gender":"ស្រី","status":"កំពុងធ្វើការ","phone":"","shift":"ថ្ងៃ"},{"startDate":"2025-03-01","photo":"","baseSalary":220,"empId":"EMP-003","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"ផន បូរិន","department":"រៀបចំបន្ទប់","gender":"ប្រុស","status":"ឈប់ហើយ","phone":"","shift":"ថ្ងៃ"},{"startDate":"2025-03-01","photo":"","baseSalary":220,"empId":"EMP-004","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"ចាន់ ដែន","department":"រៀបចំបន្ទប់","gender":"ស្រី","status":"ឈប់ហើយ","phone":"","shift":"ថ្ងៃ"},{"startDate":"2025-04-01","photo":"","baseSalary":270,"empId":"EMP-005","role":"ផ្នែកគិតលុយ","name":"អាន សុផារ៉ាត់","department":"គិតលុយ","gender":"ស្រី","status":"កំពុងធ្វើការ","phone":"","shift":"យប់"},{"startDate":"2026-08-01","photo":"","baseSalary":220,"empId":"EMP-006","role":"បំរើសេវាកម្មខាងក្រៅ","name":"វិចិត្រ បញ្ញារត្ន័","department":"សេវាកម្មខាងក្រៅ","gender":"ប្រុស","status":"កំពុងធ្វើការ","phone":"","shift":"យប់"},{"startDate":"2025-05-01","photo":"","baseSalary":270,"empId":"EMP-007","role":"ផ្នែកគិតលុយ","name":"អាន សុផារ៉ា","department":"គិតលុយ","gender":"ស្រី","status":"កំពុងធ្វើការ","phone":"","shift":"យប់"},{"startDate":"2026-07-01","photo":"","baseSalary":220,"empId":"EMP-008","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"សឿយ ស្រីណាក់","department":"រៀបចំបន្ទប់","gender":"ស្រី","status":"ឈប់ហើយ","phone":"","shift":"យប់"},{"startDate":"2026-11-21","photo":"","baseSalary":220,"empId":"EMP-009","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"ឆន សុផាន់ណាក់","department":"រៀបចំបន្ទប់","gender":"ប្រុស","status":"កំពុងធ្វើការ","phone":"","shift":"ថ្ងៃ"},{"startDate":"2026-11-21","photo":"","baseSalary":220,"empId":"EMP-010","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"ទួន រដ្ធា","department":"រៀបចំបន្ទប់","gender":"ប្រុស","status":"កំពុងធ្វើការ","phone":"","shift":"យប់"},{"startDate":"2026-11-30","photo":"","baseSalary":220,"empId":"EMP-011","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"ជា ជឿន","department":"រៀបចំបន្ទប់","gender":"ប្រុស","status":"កំពុងធ្វើការ","phone":"","shift":"យប់"},{"startDate":"2026-10-22","photo":"","baseSalary":220,"empId":"EMP-012","role":"បំរើសេវាកម្មខាងក្រៅ","name":"ថោង ជវី","department":"សេវាកម្មខាងក្រៅ","gender":"ប្រុស","status":"កំពុងធ្វើការ","phone":"","shift":"យប់"},{"startDate":"2026-10-08","photo":"","baseSalary":220,"empId":"EMP-013","role":"បំរើសេវាកម្មខាងក្រៅ","name":"ពោធិ បញ្ញា","department":"សេវាកម្មខាងក្រៅ","gender":"ប្រុស","status":"ឈប់ហើយ","phone":"","shift":"យប់"},{"startDate":"2025-03-01","photo":"","baseSalary":220,"empId":"EMP-014","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"ម៉ាន់ មាស","department":"រៀបចំបន្ទប់","gender":"ប្រុស","status":"ឈប់ហើយ","phone":"","shift":"យប់"},{"startDate":"2025-04-01","photo":"","baseSalary":220,"empId":"EMP-015","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","name":"ហឿន សុភក្រ័","department":"រៀបចំបន្ទប់","gender":"ស្រី","status":"ឈប់ហើយ","phone":"","shift":"យប់"},{"startDate":"2025-05-01","photo":"","baseSalary":270,"empId":"EMP-016","role":"ផ្នែកគិតលុយ","name":"គុយ ចាន់នី","department":"គិតលុយ","gender":"ស្រី","status":"ឈប់ហើយ","phone":"","shift":"ថ្ងៃ"},{"startDate":"2025-05-01","photo":"","baseSalary":270,"empId":"EMP-017","role":"ផ្នែកគិតលុយ","name":"លាង ស៊ូអុីង","department":"គិតលុយ","gender":"ស្រី","status":"ឈប់ហើយ","phone":"","shift":"ថ្ងៃ"},{"startDate":"2025-06-01","photo":"","baseSalary":220,"empId":"EMP-018","role":"បំរើសេវាកម្មខាងក្រៅ","name":"ឃាង លាងហាក់","department":"សេវាកម្មខាងក្រៅ","gender":"ស្រី","status":"ឈប់ហើយ","phone":"","shift":"យប់"},{"startDate":"2026-09-15","photo":"","baseSalary":220,"empId":"EMP-019","role":"បំរើសេវាកម្មខាងក្រៅ","name":"ទូច សុឃីម","department":"សេវាកម្មខាងក្រៅ","gender":"ស្រី","status":"ឈប់ហើយ","phone":"","shift":"ថ្ងៃ"}];
+    window.__SEED_EMPS__ = [{"telegramChatId":"5493842194","boundDeviceId":"TG-5493842194","shift":"ថ្ងៃ","nameEn":"","name":"វឿន ស៊ាកហ៊ុយ","telegramUsername":"@SEAKHUY199","boundDeviceLabel":"Telegram @SEAKHUY199","address":"","dob":"","idCardPhoto":"","workStartTime":"07:00","empId":"EMP-001","baseSalary":800,"workEndTime":"19:00","gender":"ប្រុស","nationalId":"","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/151bes963uSBXT5ZHPGCB6PN2e99Y13F2","startDate":"2025-01-01","role":"ប្រធានគ្រប់គ្រងទូទៅ","phone":"087 888 908"},{"telegramChatId":"6902760775","boundDeviceId":"","shift":"ថ្ងៃ","nameEn":"","name":"សុក ម៉ាលីន","telegramUsername":"@sokmalin911","boundDeviceLabel":"","address":"","dob":"","idCardPhoto":"","workStartTime":"07:00","empId":"EMP-002","baseSalary":350,"workEndTime":"19:00","gender":"ស្រី","nationalId":"","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/1bjw1YoLft1y5KDBRu2insWNUelUIUgdx","startDate":"2025-02-01","role":"អនុប្រធានគ្រប់គ្រងទូទៅ","phone":""},{"telegramChatId":"1707821789","boundDeviceId":"","shift":"យប់","nameEn":"","name":"អាន សុផារ៉ាត់","telegramUsername":"@pharath1020","boundDeviceLabel":"","address":"","dob":"","workStartTime":"19:00","empId":"EMP-003","baseSalary":270,"workEndTime":"07:00","gender":"ស្រី","nationalId":"","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/10s06Aiz4AvS0bbjbaO4bXK05Dpit8S7S","startDate":"","role":"ផ្នែកគិតលុយ","phone":"+855 96 614 6269"},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","nameEn":"VICHET PANHAROTH","name":"វិចិត្រ បញ្ញារត្ន័","telegramUsername":"@panharoth99","boundDeviceLabel":"","address":"ភូមិរកាកោងត្បូង","dob":"2007-09-08","workStartTime":"07:00","empId":"EMP-004","baseSalary":220,"workEndTime":"19:00","gender":"ប្រុស","nationalId":"062398539","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/1LLO2eEbcjreGBV_4HOPNL4-63V3XIn4Y","startDate":"","role":"បំរើសេវាកម្មខាងក្រៅ","phone":"+855 96 834 3647"},{"telegramChatId":"1065338473","boundDeviceId":"TG-1065338473","shift":"ថ្ងៃ","nameEn":"AN SOPHARA","name":"អាន សុផារ៉ា","telegramUsername":"@Rakoch199","boundDeviceLabel":"Telegram @Rakoch199","address":"","dob":"2006-01-06","workStartTime":"07:00","empId":"EMP-005","baseSalary":270,"workEndTime":"19:00","gender":"ស្រី","nationalId":"062353206","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/1xPoWiQszBZHYZVHFknCoflOw_aCkIf0q","startDate":"2025-05-01","role":"ផ្នែកគិតលុយ","phone":"+855 71 370 4440"},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ឆន សុផាន់ណាក់","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"កំពុងធ្វើការ","empId":"EMP-006","startDate":"Sat Nov 21 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ទួន រដ្ធា","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"កំពុងធ្វើការ","empId":"EMP-007","startDate":"Sat Nov 21 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ជា ជឿន","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"កំពុងធ្វើការ","empId":"EMP-008","startDate":"Mon Nov 30 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"6717811774","boundDeviceId":"","shift":"យប់","workStartTime":"19:00","name":"ថោង ជវី","telegramUsername":"@Esura168","boundDeviceLabel":"","nameEn":"THONG CHAVY","empId":"EMP-009","baseSalary":220,"workEndTime":"07:00","gender":"ប្រុស","status":"កំពុងធ្វើការ","photo":"","startDate":"Thu Oct 22 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ផន បូរិន","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"ឈប់ហើយ","empId":"EMP-010","startDate":"Sat Mar 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-011","startDate":"Sat Mar 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"សឿយ ស្រីណាក់","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-012","startDate":"Wed Jul 01 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ពោធិ បញ្ញា","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"ឈប់ហើយ","empId":"EMP-013","startDate":"Thu Oct 08 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ម៉ាន់ មាស","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"ឈប់ហើយ","empId":"EMP-014","startDate":"Sat Mar 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ហឿន សុភក្រ័","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-015","startDate":"Tue Apr 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"គុយ ចាន់នី","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":270,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-016","startDate":"Thu May 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែកគិតលុយ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"លាង ស៊ូអុីង","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":270,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-017","startDate":"Thu May 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែកគិតលុយ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ឃាង លាងហាក់","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-018","startDate":"Sun Jun 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ទូច សុឃីម","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-019","startDate":"Tue Sep 15 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""}];
     (function(){
       var p = new URLSearchParams(location.search);
       var apiParam = p.get('api');
@@ -103,6 +222,8 @@
   </script>
   <script>
     var selfieB64 = '';
+    var APP_STATE = null;
+    var CUR_GPS = { lat: null, lng: null, accuracy: null, distM: null, ok: false };
     var params = new URLSearchParams(location.search);
     var qrToken = params.get('t') || '';
     var pairEmpId = params.get('pair') || '';
@@ -114,53 +235,181 @@
     }
     function detectPhoneLabel() {
       var ua = navigator.userAgent || '';
-      if (/iPhone/i.test(ua)) return 'iPhone · ' + deviceId;
+      if (/iPhone/i.test(ua)) return 'iPhone · ' + deviceId.slice(-6);
+      if (/iPad/i.test(ua)) return 'iPad · ' + deviceId.slice(-6);
       var m = ua.match(/Android\s[\d.]+;\s*([^;)]+)/i);
-      if (m && m[1]) return m[1].trim() + ' · ' + deviceId;
-      if (/Android/i.test(ua)) return 'Android · ' + deviceId;
-      return 'Phone · ' + deviceId;
+      if (m && m[1]) return m[1].trim().slice(0, 18) + ' · ' + deviceId.slice(-6);
+      if (/Android/i.test(ua)) return 'Android · ' + deviceId.slice(-6);
+      return 'Device · ' + deviceId.slice(-6);
     }
     var deviceLabel = detectPhoneLabel();
+
+    function updateClock() {
+      var now = new Date();
+      try {
+        var fmtT = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Phnom_Penh', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+        var fmtD = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Phnom_Penh', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit' });
+        document.getElementById('liveClock').textContent = fmtT.format(now);
+        document.getElementById('liveDate').textContent = 'ម៉ោងកម្ពុជា (Phnom Penh) · ' + fmtD.format(now);
+      } catch (e) {
+        document.getElementById('liveClock').textContent = now.toTimeString().slice(0, 8);
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function calcDistanceM(lat1, lon1, lat2, lon2) {
+      var R = 6371000;
+      var dLat = (lat2 - lat1) * Math.PI / 180;
+      var dLon = (lon2 - lon1) * Math.PI / 180;
+      var a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
 
     function setConn(type, text) {
       var p = document.getElementById('connPill');
       if (!p) return;
-      p.className = 'live-pill' + (type === 'syncing' ? ' syncing' : (type === 'warn' ? ' warn' : ''));
-      var col = type === 'syncing' ? '#38bdf8' : (type === 'warn' ? '#f59e0b' : '#22c55e');
+      p.className = 'live-pill' + (type === 'syncing' ? ' syncing' : (type === 'warn' ? ' warn' : (type === 'err' ? ' err' : '')));
+      var col = type === 'syncing' ? '#38bdf8' : (type === 'warn' ? '#f59e0b' : (type === 'err' ? '#ef4444' : '#22c55e'));
       p.innerHTML = '<span class="dot" style="background:' + col + ';"></span> ' + text;
     }
 
-    fetch('/api/state').then(function(r){ return r.json(); }).then(function(st){
-      if (st.cloudMode) setConn('ok', '🟢 ភ្ជាប់ Google Sheet & Telegram ២៤/៧ រួចរាល់ ✓');
-      else if (location.hostname.indexOf('github.io') >= 0) setConn('warn', '🟡 មិនទាន់ភ្ជាប់ Cloud URL — សូមឲ្យប្រធានដាក់ Apps Script URL');
-      else setConn('ok', '🟢 ភ្ជាប់ម៉ាស៊ីនផ្ទះសំណាក់ & Telegram រួចរាល់ ✓');
-
-      if (st.config && st.config.logoUrl) {
-        document.getElementById('mobLogo').innerHTML = '<img src="'+st.config.logoUrl+'" style="height:48px;max-width:140px;object-fit:contain;border-radius:8px;background:#fff;padding:3px;"/>';
+    function updateGpsUi() {
+      var pill = document.getElementById('gpsPill');
+      var txt = document.getElementById('gpsText');
+      var geo = (APP_STATE && APP_STATE.config && APP_STATE.config.geofence) || { enabled: true, lat: 11.511841, lng: 104.871098, radiusMeters: 200 };
+      if (geo.enabled === false) {
+        pill.className = 'live-pill';
+        txt.textContent = '📍 GPS ផ្ទៀងផ្ទាត់៖ បើកសេរី (Geofence OFF)';
+        CUR_GPS.ok = true;
+        return;
       }
-      var sel = document.getElementById('empSelect');
-      var active = (st.employees || []).filter(function(e){ return e.status === 'កំពុងធ្វើការ' || e.status === 'ជិតឈប់' || e.status === 'ជិតបញ្ឈប់'; });
-      var boundEmp = active.find(function(e){ return e.boundDeviceId === deviceId; });
-      var devBox = document.getElementById('devInfo');
-      if (boundEmp) {
-        devBox.innerHTML = '✅ ស្គាល់ទូរស័ព្ទរបស់ <strong>' + boundEmp.name + '</strong> (' + boundEmp.empId + ')<br><span style="opacity:.8;">' + deviceLabel + '</span>';
-      } else if (pairEmpId) {
-        var targetEmp = active.find(function(e){ return e.empId === pairEmpId; });
-        devBox.innerHTML = '🔗 <strong>ចុះឈ្មោះភ្ជាប់ទូរស័ព្ទលើកដំបូង៖ ' + (targetEmp ? targetEmp.name : pairEmpId) + ' (' + pairEmpId + ')</strong><br><span style="opacity:.85;">១. ចុច «✓ ចូលធ្វើការ» ដើម្បីចងទូរស័ព្ទនេះ · ២. ចុច «✈ ភ្ជាប់ Telegram» ខាងក្រោម!</span>';
-        var botU = ((st.config && st.config.telegramBotUsername) || 'nisai_salary_personal_bot').replace(/^@/, '');
-        document.getElementById('tgDeepLink').href = 'https://t.me/' + botU + '?start=' + encodeURIComponent(pairEmpId);
+      if (CUR_GPS.lat === null || CUR_GPS.lng === null) return;
+      var d = calcDistanceM(CUR_GPS.lat, CUR_GPS.lng, Number(geo.lat || 11.511841), Number(geo.lng || 104.871098));
+      var rad = Number(geo.radiusMeters || 200);
+      CUR_GPS.distM = d;
+      if (d <= rad) {
+        CUR_GPS.ok = true;
+        pill.className = 'live-pill';
+        txt.textContent = '📍 នៅក្នុងផ្ទះសំណាក់ (' + d + 'm / ' + rad + 'm) ✓';
+      } else {
+        CUR_GPS.ok = false;
+        pill.className = 'live-pill err';
+        txt.textContent = '⚠ នៅក្រៅទីតាំងផ្ទះសំណាក់ (' + d + 'm > ' + rad + 'm)';
+      }
+    }
+
+    function refreshGps() {
+      var pill = document.getElementById('gpsPill');
+      var txt = document.getElementById('gpsText');
+      if (!navigator.geolocation) {
+        pill.className = 'live-pill warn';
+        txt.textContent = '📍 ឧបករណ៍មិនគាំទ្រ GPS';
+        return;
+      }
+      pill.className = 'live-pill syncing';
+      txt.textContent = '📍 កំពុងចាប់ទីតាំង GPS...';
+      navigator.geolocation.getCurrentPosition(function(pos){
+        CUR_GPS.lat = pos.coords.latitude;
+        CUR_GPS.lng = pos.coords.longitude;
+        CUR_GPS.accuracy = Math.round(pos.coords.accuracy || 0);
+        updateGpsUi();
+      }, function(err){
+        pill.className = 'live-pill warn';
+        txt.textContent = '📍 សូមចុច Allow Location ដើម្បីផ្ទៀងផ្ទាត់ទីតាំង';
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 });
+    }
+
+    function getTodayPhnomPenh() {
+      try {
+        var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Phnom_Penh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        return p;
+      } catch (e) { return new Date().toISOString().slice(0, 10); }
+    }
+
+    function renderEmployeeToday(empId) {
+      if (!APP_STATE) return;
+      var emp = (APP_STATE.employees || []).find(function(e){ return e.empId === empId; });
+      var sb = document.getElementById('shiftBadge');
+      if (emp && sb) {
+        var sch = (emp.workStartTime && emp.workEndTime) ? (emp.workStartTime + '–' + emp.workEndTime) : (emp.shift === 'យប់' ? '19:00–07:00' : '07:00–19:00');
+        sb.textContent = 'វេន' + emp.shift + ' (' + sch + ')';
+      }
+      var botU = ((APP_STATE.config && APP_STATE.config.telegramBotUsername) || 'nisai_salary_personal_bot').replace(/^@/, '');
+      if (emp && !emp.telegramChatId) {
+        document.getElementById('tgDeepLink').href = 'https://t.me/' + botU + '?start=' + encodeURIComponent(emp.empId);
         document.getElementById('tgAutoBox').style.display = 'block';
       } else {
-        devBox.innerHTML = '🔒 <strong style="color:#fca5a5;">ទូរស័ព្ទនេះមិនទាន់ចុះឈ្មោះជាមួយប្រធានទេ!</strong><br><span style="opacity:.88;">សូមឲ្យប្រធានបើក «ផ្ទាំងទី ៥ → 📱 QR ភ្ជាប់» ឲ្យអ្នកស្កែនលើកទី ១ សិន ទើបអាចស្កែន QR ជញ្ជាំងបាន!</span>';
+        document.getElementById('tgAutoBox').style.display = 'none';
       }
-      var saved = boundEmp ? boundEmp.empId : (pairEmpId || localStorage.getItem('nb_last_emp') || '');
-      sel.innerHTML = active.map(function(e){
-        return '<option value="'+e.empId+'" '+(e.empId===saved?'selected':'')+'>'+e.name+' ('+e.empId+' · វេន'+e.shift+')</option>';
-      }).join('');
-      if (boundEmp || pairEmpId) sel.disabled = true;
-    }).catch(function(){
-      setConn('warn', '⚠ មិនអាចភ្ជាប់ Server បានទេ សូមពិនិត្យអ៊ីនធឺណិត');
-    });
+
+      var today = getTodayPhnomPenh();
+      var logs = (APP_STATE.attendanceLogs || []).filter(function(l){
+        return l.empId === empId && String(l.timestamp || l.date || '').indexOf(today) === 0;
+      });
+      var card = document.getElementById('todayCard');
+      var list = document.getElementById('todayList');
+      var bIn = document.getElementById('btnIn');
+      var bOut = document.getElementById('btnOut');
+      var hint = document.getElementById('nextHint');
+      bIn.classList.remove('btn-pulse');
+      bOut.classList.remove('btn-pulse');
+
+      if (logs.length) {
+        card.style.display = 'block';
+        list.innerHTML = logs.map(function(l){
+          return '<div class="today-item"><span><strong>' + l.time + '</strong> · ' + l.action + '</span><span>' + (l.statusLabel || '🔵 ទាន់ម៉ោង') + '</span></div>';
+        }).join('');
+        var lastIsIn = String(logs[0].action || '').indexOf('Check-In') >= 0;
+        if (lastIsIn) { bOut.classList.add('btn-pulse'); hint.textContent = 'ណែនាំ៖ ចុច ចេញធ្វើការ'; }
+        else { bIn.classList.add('btn-pulse'); hint.textContent = 'ណែនាំ៖ ចុច ចូលធ្វើការ'; }
+      } else {
+        card.style.display = 'none';
+        bIn.classList.add('btn-pulse');
+        hint.textContent = 'ណែនាំ៖ ចុច ចូលធ្វើការ';
+      }
+    }
+
+    function onEmpChanged() {
+      var eid = document.getElementById('empSelect').value;
+      if (eid) {
+        localStorage.setItem('nb_last_emp', eid);
+        renderEmployeeToday(eid);
+      }
+    }
+
+    function loadCloudState() {
+      fetch('/api/state').then(function(r){ return r.json(); }).then(function(st){
+        APP_STATE = st;
+        if (st.cloudMode !== false) setConn('ok', '🟢 ភ្ជាប់ Cloud Google Sheet & Telegram ២៤/៧ ✓');
+        else setConn('ok', '🟢 ភ្ជាប់ប្រព័ន្ធផ្ទះសំណាក់រួចរាល់ ✓');
+
+        if (st.config && st.config.logoUrl) {
+          document.getElementById('mobLogo').innerHTML = '<img src="'+st.config.logoUrl+'" style="height:56px;max-width:160px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4));"/>';
+        }
+        var sel = document.getElementById('empSelect');
+        var active = (st.employees || []).filter(function(e){ return e.status === 'កំពុងធ្វើការ' || e.status === 'ជិតឈប់' || e.status === 'ជិតបញ្ឈប់'; });
+        var boundEmp = active.find(function(e){ return e.boundDeviceId === deviceId; });
+        var devBox = document.getElementById('devInfo');
+        if (boundEmp) {
+          devBox.innerHTML = '✅ ស្គាល់ទូរស័ព្ទរបស់ <strong>' + boundEmp.name + '</strong> (' + boundEmp.empId + ') · <span style="opacity:.8;">' + deviceLabel + '</span>';
+        } else {
+          devBox.innerHTML = '🆕 <strong>ការស្កែនលើកដំបូង៖</strong> សូមជ្រើសឈ្មោះរបស់អ្នក ១ ដង ទូរស័ព្ទនឹងចងស្វ័យប្រវត្តិ (លើកក្រោយមិនបាច់រើសទៀតទេ!)';
+        }
+        var saved = boundEmp ? boundEmp.empId : (pairEmpId || localStorage.getItem('nb_last_emp') || (active[0] ? active[0].empId : ''));
+        sel.innerHTML = active.map(function(e){
+          return '<option value="'+e.empId+'" '+(e.empId===saved?'selected':'')+'>'+e.name+' ('+e.empId+' · វេន'+e.shift+')</option>';
+        }).join('');
+        if (boundEmp) sel.disabled = true;
+        renderEmployeeToday(sel.value);
+        updateGpsUi();
+      }).catch(function(){
+        setConn('warn', '⚠ ភ្ជាប់ Cloud យឺត — សូមពិនិត្យអ៊ីនធឺណិត រួចសាកម្តងទៀត');
+      });
+    }
+
+    refreshGps();
+    loadCloudState();
 
     function onPhoto(input) {
       if (!input.files || !input.files[0]) return;
@@ -169,47 +418,89 @@
         var img = new Image();
         img.onload = function() {
           var c = document.createElement('canvas');
-          var w = 360, h = Math.round(img.height * (360 / img.width));
-          c.width = w; c.height = h;
-          c.getContext('2d').drawImage(img, 0, 0, w, h);
-          selfieB64 = c.toDataURL('image/jpeg', 0.72);
-          var p = document.getElementById('preview');
-          p.src = selfieB64; p.style.display = 'block';
+          var maxW = 480;
+          var scale = Math.min(1, maxW / img.width);
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          selfieB64 = c.toDataURL('image/jpeg', 0.78);
+          document.getElementById('preview').src = selfieB64;
+          document.getElementById('previewWrap').style.display = 'block';
+          document.getElementById('camBtnLabel').style.display = 'none';
+          document.getElementById('photoBadge').textContent = '✅ បានថតរូបរួច';
+          document.getElementById('photoBadge').style.color = '#22c55e';
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(input.files[0]);
     }
 
+    var isSubmitting = false;
     function send(action) {
+      if (isSubmitting) return;
       var empId = document.getElementById('empSelect').value;
+      if (!empId) return;
       localStorage.setItem('nb_last_emp', empId);
+      isSubmitting = true;
+      document.getElementById('btnIn').disabled = true;
+      document.getElementById('btnOut').disabled = true;
+
       var msg = document.getElementById('msg');
-      msg.style.display = 'block'; msg.className = 'msg ok'; msg.textContent = '🔵 កំពុងកត់ត្រា និងផ្ញើចូល Telegram...';
+      msg.style.display = 'block';
+      msg.className = 'msg ok';
+      msg.textContent = '⚡ កំពុងកត់ត្រាវត្តមាន + ផ្ញើរូប Selfie ចូលគ្រុប Telegram...';
       setConn('syncing', '🔵 កំពុង Sync ចូល Google Sheet & Telegram...');
+
+      var payload = {
+        empId: empId,
+        action: action,
+        mode: qrToken ? 'qr' : 'mobile_web',
+        qrToken: qrToken,
+        selfieBase64: selfieB64,
+        lat: CUR_GPS.lat,
+        lng: CUR_GPS.lng,
+        deviceId: deviceId,
+        deviceLabel: deviceLabel
+      };
+
       fetch('/api/attendance/checkin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          empId: empId, action: action, mode: qrToken ? 'qr' : 'mobile',
-          qrToken: qrToken, selfieBase64: selfieB64, isPairing: Boolean(pairEmpId),
-          deviceId: deviceId, deviceLabel: deviceLabel
-        })
+        body: JSON.stringify(payload)
       }).then(function(r){ return r.json(); }).then(function(d){
+        isSubmitting = false;
+        document.getElementById('btnIn').disabled = false;
+        document.getElementById('btnOut').disabled = false;
         if (!d.ok) {
-          msg.className = 'msg err'; msg.textContent = '⚠ ' + d.error;
+          msg.className = 'msg err';
+          msg.textContent = '⚠ ' + (d.error || 'មិនអាចកត់ត្រាបានទេ');
           setConn('warn', '⚠ កត់ត្រាមិនជោគជ័យ');
         } else {
           var cls = d.entry.statusColor === 'red' ? 'msg late' : (d.entry.statusColor === 'orange' ? 'msg warn' : 'msg ok');
           msg.className = cls;
-          msg.innerHTML = (d.entry.statusLabel || '🔵 ទាន់ម៉ោង') + '<br/>👤 ' + d.entry.name + ' · ⏰ ' + d.entry.time + (d.attendanceTelegramSent ? '<br/>✈ ផ្ញើចូលគ្រុប Telegram រួចរាល់ ✓' : '');
-          setConn('ok', '🟢 Sync ចូល Google Sheet & Telegram ជោគជ័យ ✓');
+          msg.innerHTML =
+            '<div style="font-size:16px;margin-bottom:4px;">' + (d.entry.statusLabel || '🔵 ✅ ទាន់ម៉ោង!') + '</div>' +
+            '👤 <strong>' + d.entry.name + '</strong> · ⏰ <strong>' + d.entry.time + '</strong><br/>' +
+            '<span style="font-size:12.5px;opacity:.92;">📍 ' + (d.entry.geoStatus || 'Mobile Web ✓') +
+            (d.attendanceTelegramSent ? ' · ✈ ផ្ញើចូលគ្រុប Telegram រួចរាល់ ✓' : '') + '</span>';
+          setConn('ok', '🟢 រក្សាទុក Google Sheet & Telegram ជោគជ័យ ✓');
           selfieB64 = '';
-          document.getElementById('preview').style.display = 'none';
+          document.getElementById('previewWrap').style.display = 'none';
+          document.getElementById('camBtnLabel').style.display = 'block';
+          document.getElementById('photoBadge').textContent = 'ណែនាំឲ្យថត';
+          document.getElementById('photoBadge').style.color = '#94a3b8';
           document.getElementById('empSelect').disabled = true;
+          if (APP_STATE) {
+            APP_STATE.attendanceLogs = [d.entry].concat(APP_STATE.attendanceLogs || []);
+            renderEmployeeToday(empId);
+          }
         }
       }).catch(function(){
-        msg.className = 'msg err'; msg.textContent = '⚠ មិនអាចភ្ជាប់ Server បានទេ សូមពិនិត្យអ៊ីនធឺណិត';
+        isSubmitting = false;
+        document.getElementById('btnIn').disabled = false;
+        document.getElementById('btnOut').disabled = false;
+        msg.className = 'msg err';
+        msg.textContent = '⚠ អ៊ីនធឺណិតយឺត ឬដាច់ការតភ្ជាប់ — សូមចុចសាកម្តងទៀត!';
         setConn('warn', '⚠ បាត់ការតភ្ជាប់');
       });
     }

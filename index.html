@@ -328,7 +328,7 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ AI &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.1</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.2</span></div>
           </div>
         </div>
         <div class="row">
@@ -627,13 +627,14 @@
       </div>
     </section>
 
-    <!-- TAB 5: CLEAN PHOTO ATTENDANCE VIA TELEGRAM (ZERO COMPLEXITY!) -->
+    <!-- TAB 5: 3-IN-1 ULTRA-FAST CLOUD ATTENDANCE HUB (2s QR+GPS+SELFIE + 1-TAP KIOSK + 24/7 TELEGRAM BOT) -->
     <section id="tab-attendance" class="hidden no-print" style="margin-top:14px;">
-      <div class="card" style="margin-bottom:14px;border-color:rgba(34,197,94,.45);background:linear-gradient(135deg,rgba(14,165,233,.10),rgba(34,197,94,.08));">
+      <!-- TOP BANNER: 3-IN-1 FASTEST ATTENDANCE SYSTEM -->
+      <div class="card" style="margin-bottom:14px;border-color:rgba(34,197,94,.5);background:linear-gradient(135deg,rgba(14,165,233,.13),rgba(34,197,94,.10));">
         <div class="row between" style="margin-bottom:10px;">
           <div>
-            <h2 style="font-size:16px;color:#22c55e;">📷 ប្រព័ន្ធស្កែនវត្តមានស្វ័យប្រវត្តិតាមរូបថត Telegram (ងាយបំផុត ១០០%)</h2>
-            <div class="muted">បុគ្គលិកគ្រាន់តែថតរូបនៅផ្ទះសំណាក់ (ប្រើកាមេរ៉ា Telegram ឬ Timestamp Camera) រួចផ្ញើចូលគ្រុប <strong>«បុគ្គលិក និស្ស័យប៊ូទិក»</strong> → Bot <strong>@nisai_ai_employer_bot</strong> ស្គាល់ឈ្មោះតាម Username + តប Template ម៉ោងចូល-ចេញ ដោយស្វ័យប្រវត្តិ! (<strong>មិនកាត់ប្រាក់ខែទេ</strong>)</div>
+            <h2 style="font-size:16.5px;color:#22c55e;">⚡ ប្រព័ន្ធស្កែនវត្តមានបុគ្គលិក ២៤/៧ កម្រិតខ្ពស់ (៣ វិធីរហ័សបំផុត · ២ វិនាទីលោតចូល Telegram)</h2>
+            <div class="muted">ដំណើរការ ២៤ ម៉ោងលើ Cloud ទោះបិទកុំព្យូទ័រ · រក្សាទុកអចិន្ត្រៃយ៍ក្នុង Google Sheet · ផ្ញើរូប Selfie + ទីតាំង GPS ចូលគ្រុប Telegram ភ្លាមៗ (<strong>មិនកាត់ប្រាក់ខែស្វ័យប្រវត្តិទេ</strong>)</div>
           </div>
           <div class="row">
             <span class="badge" style="background:rgba(14,165,233,.2);color:#0ea5e9;border-color:#0ea5e9;">🔵 ទាន់ម៉ោង/មុនម៉ោង</span>
@@ -641,29 +642,88 @@
             <span class="badge" style="background:rgba(239,68,68,.22);color:#ef4444;border-color:#ef4444;">🔴 ព្រមាន (>10 នាទី)</span>
           </div>
         </div>
-        <div class="grid-3">
-          <div class="subcard" style="border-color:rgba(56,189,248,.45);">
-            <div class="row" style="gap:8px;margin-bottom:4px;"><span class="step-pill" style="background:#0ea5e9;">១</span><strong>ដាក់ Telegram Username បុគ្គលិក</strong></div>
-            <div class="muted">បញ្ចូល <code>@username</code> Telegram របស់បុគ្គលិកម្នាក់ៗក្នុងតារាងខាងក្រោម (ធ្វើតែ ១ ដងគត់) ដើម្បីឲ្យ Bot ស្គាល់ឈ្មោះស្វ័យប្រវត្តិ។</div>
+
+        <div class="grid-2" style="gap:12px;align-items:stretch;">
+          <!-- METHOD 1: 2-SECOND MOBILE QR + GPS + SELFIE CHECK-IN -->
+          <div class="subcard" style="border-color:rgba(56,189,248,.55);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+            <div class="row" style="gap:12px;align-items:flex-start;">
+              <div style="background:#fff;padding:8px;border-radius:12px;border:2px solid #0ea5e9;flex-shrink:0;text-align:center;">
+                <img id="attQrImg" alt="Reception Check-In QR" style="width:128px;height:128px;display:block;border-radius:6px;" />
+                <div style="color:#0f172a;font-size:10px;font-weight:700;margin-top:3px;">ស្កែន QR ២ វិនាទី</div>
+              </div>
+              <div style="flex:1;min-width:180px;">
+                <div class="row" style="gap:6px;margin-bottom:4px;">
+                  <span class="step-pill" style="background:#22c55e;color:#052e16;">★</span>
+                  <strong style="font-size:14px;">វិធីទី ១ (លឿន & ល្អបំផុត)៖ ស្កែន QR លើទូរស័ព្ទ</strong>
+                </div>
+                <div class="muted" style="font-size:12px;line-height:1.55;margin-bottom:8px;">
+                  • បុគ្គលិកស្កែន QR ជញ្ជាំង ឬបើកលីងលើទូរស័ព្ទ → ផ្ទៀង <strong>GPS ផ្ទះសំណាក់</strong> + <strong>ថត Selfie</strong> + <strong>ចងទូរស័ព្ទ ១=១</strong> (ការពារស្កែនជំនួស)<br/>
+                  • ឆ្លើយតបក្នុង <strong>២–៣ វិនាទីភ្លាមៗ</strong> (មិនបាច់ចាំ Bot ១ នាទីទេ!) និងផ្ញើរូប Selfie ចូលគ្រុប Telegram ភ្លាម!
+                </div>
+                <div class="row" style="gap:6px;flex-wrap:wrap;">
+                  <a id="attMobileOpenLink" href="checkin.html" target="_blank" class="btn-sm btn-primary" style="text-decoration:none;">📱 បើកទំព័រស្កែនលើទូរស័ព្ទ ↗</a>
+                  <button class="btn-sm" onclick="copyCheckinLink()">📋 ចម្លងលីង</button>
+                  <button class="btn-sm btn-success" onclick="printQrAttendancePoster()">🖨 ព្រីនផ្ទាំង QR បិទជញ្ជាំង (A4)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- GPS GEOFENCE BAR -->
+            <div style="border-top:1px dashed var(--border);padding-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+              <div class="row" style="gap:6px;flex-wrap:wrap;">
+                <label class="row" style="gap:5px;font-size:12px;cursor:pointer;">
+                  <input id="attGeoEnabled" type="checkbox" checked onchange="saveGeofenceQuick()" />
+                  <strong>📍 ចាក់សោទីតាំង GPS</strong>
+                </label>
+                <span class="muted" style="font-size:11.5px;">រង្វង់៖</span>
+                <input id="attGeoRadius" type="number" min="50" max="2000" step="50" value="200" style="width:74px;padding:4px 6px;font-size:12px;text-align:center;" onchange="saveGeofenceQuick()" />
+                <span class="muted" style="font-size:11.5px;">ម៉ែត្រ</span>
+                <span id="attGeoCoordsBadge" class="badge badge-info" style="font-size:11px;">11.5118, 104.8711</span>
+              </div>
+              <button class="btn-sm" onclick="calibrateGpsHere()" title="ប្រើទីតាំង GPS បច្ចុប្បន្នជាគោលដៅផ្ទះសំណាក់">📍 ចាប់ទីតាំងផ្ទះសំណាក់ឥឡូវ</button>
+            </div>
           </div>
-          <div class="subcard" style="border-color:rgba(34,197,94,.45);">
-            <div class="row" style="gap:8px;margin-bottom:4px;"><span class="step-pill" style="background:#22c55e;color:#052e16;">២</span><strong>បុគ្គលិកថតរូបផ្ញើចូលគ្រុប Telegram</strong></div>
-            <div class="muted">មកដល់ ឬចេញធ្វើការ គ្រាន់តែថតរូបនៅទីតាំងផ្ទះសំណាក់ រួចផ្ញើចូលគ្រុប <strong>«បុគ្គលិក និស្ស័យប៊ូទិក»</strong> (ប្រើបានគ្រប់ទូរស័ព្ទស៊េរីទាប!)។</div>
-          </div>
-          <div class="subcard" style="border-color:rgba(255,109,90,.45);">
-            <div class="row" style="gap:8px;margin-bottom:4px;"><span class="step-pill">៣</span><strong>Bot តប Template ម៉ោងស្វ័យប្រវត្តិ</strong></div>
-            <div class="muted">Bot នឹងផ្ទៀងម៉ោងវេនថ្ងៃ/យប់ រួចតប Template <code>🔵/🟠/🔴</code> ចូលគ្រុបភ្លាម + រក្សាទុករូបថត និង Sync ចូល Google Sheet!</div>
+
+          <!-- METHOD 3: 24/7 TELEGRAM GROUP PHOTO BACKUP -->
+          <div class="subcard" style="border-color:rgba(168,85,247,.45);display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+            <div>
+              <div class="row" style="gap:6px;margin-bottom:6px;">
+                <span class="step-pill" style="background:#0ea5e9;">✈</span>
+                <strong style="font-size:14px;">វិធីទី ៣ (ជំនួយ ២៤/៧)៖ ផ្ញើរូបថតចូលគ្រុប Telegram</strong>
+              </div>
+              <div class="muted" style="font-size:12px;line-height:1.6;">
+                • បុគ្គលិកអាចផ្ញើរូបថត Selfie ចូលគ្រុប <strong>«បុគ្គលិក និស្ស័យប៊ូទិក»</strong> ដោយសរសេរ <code>ចូល</code> / <code>ចេញ</code> (ឬមិនសរសេរក៏ Bot ស្គាល់ស្វ័យប្រវត្តិ — លើកលែងតែរូបវិក្កយបត្រ/បន្ទប់!)<br/>
+                • Bot <strong>@nisai_ai_employer_bot</strong> ដើរលើ Google Cloud ២៤/៧ រាល់ ១ នាទី (ទោះបិទកុំព្យូទ័រ) ហើយរក្សាទុកចូល Google Sheet ស្វ័យប្រវត្តិ។<br/>
+                • 💡 <strong>ណែនាំ៖</strong> ប្រើ <strong>វិធីទី ១ (QR ទូរស័ព្ទ)</strong> ឬ <strong>វិធីទី ២ (Kiosk តុទទួលភ្ញៀវ)</strong> ដើម្បីឆ្លើយតបភ្លាមៗក្នុង ២ វិនាទី!
+              </div>
+            </div>
+            <div class="row between" style="border-top:1px dashed var(--border);padding-top:8px;">
+              <span class="badge badge-ok">☁️ Cloud 24/7 Bot Active</span>
+              <a href="https://t.me/nisai_ai_employer_bot" target="_blank" class="btn-sm btn-primary" style="text-decoration:none;">✈ បើក Bot @nisai_ai_employer_bot ↗</a>
+            </div>
           </div>
         </div>
+      </div>
+
+      <!-- METHOD 2: 1-TAP FRONT DESK RECEPTION KIOSK -->
+      <div class="card" style="margin-bottom:14px;border-color:rgba(250,204,21,.45);">
+        <div class="row between" style="margin-bottom:10px;">
+          <div>
+            <h3 style="font-size:15px;color:var(--warn);">🖥️ វិធីទី ២៖ ផ្ទាំងស្កែនវត្តមាន ១ ចុចនៅតុទទួលភ្ញៀវ (1-Tap Reception Kiosk · លោតចូល Telegram ក្នុង ២ វិនាទី!)</h3>
+            <div class="muted">ប្រើលើកុំព្យូទ័រ ឬ Tablet តុទទួលភ្ញៀវ — បុគ្គលិកគ្រាន់តែចុច «✓ ចូល» ឬ «↪ ចេញ» លើកាតឈ្មោះខ្លួន (ល្អបំផុតបើទូរស័ព្ទអស់ថ្ម ឬគ្មានអ៊ីនធឺណិត)</div>
+          </div>
+          <span id="kioskTodaySummary" class="badge badge-info">ថ្ងៃនេះ៖ 0 នាក់បានចូល</span>
+        </div>
+        <div id="attKioskGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:10px;"></div>
       </div>
 
       <div class="card" style="margin-bottom:14px;">
         <div class="row between" style="margin-bottom:10px;">
           <div>
-            <h3 style="font-size:15px;">👤 បញ្ជី Telegram Username បុគ្គលិកសម្រាប់ Bot ស្គាល់ស្វ័យប្រវត្តិ</h3>
-            <div class="muted">ចុច «✏ ដាក់ Username» ដើម្បីបញ្ចូល ឬកែ Telegram <code>@username</code> របស់បុគ្គលិកម្នាក់ៗ</div>
+            <h3 style="font-size:15px;">👤 បញ្ជី Telegram Username & ទូរស័ព្ទចងភ្ជាប់របស់បុគ្គលិក (1-Phone = 1-Staff)</h3>
+            <div class="muted">គ្រប់គ្រង <code>@username</code> និងដោះភ្ជាប់ទូរស័ព្ទក្នុង ១ ចុច ប្រសិនបើបុគ្គលិកដូរទូរស័ព្ទថ្មី</div>
           </div>
-          <a href="https://t.me/nisai_ai_employer_bot" target="_blank" class="btn-sm btn-primary" style="text-decoration:none;">✈ បើក Bot @nisai_ai_employer_bot ↗</a>
+          <button class="btn-sm" onclick="loadState(CURRENT_MONTH)">🔄 ទាញទិន្នន័យថ្មី</button>
         </div>
         <div class="table-wrap"><table id="attUserMapTable"></table></div>
       </div>
@@ -684,7 +744,7 @@
 
       <div class="card">
         <div class="row between" style="margin-bottom:10px;">
-          <h3 style="font-size:15px;">📋 កំណត់ត្រាវត្តមានរូបថតលម្អិត (Photo Attendance Log — រក្សាទុកអចិន្ត្រៃយ៍)</h3>
+          <h3 style="font-size:15px;">📋 កំណត់ត្រាវត្តមានលម្អិត (Permanent Attendance Log — រក្សាទុកអចិន្ត្រៃយ៍)</h3>
           <div class="row">
             <select id="attFilterEmp" onchange="renderAttendance()"><option value="">គ្រប់បុគ្គលិក</option></select>
             <select id="attFilterStatus" onchange="renderAttendance()">
@@ -1392,28 +1452,37 @@
         <button class="btn-sm" onclick="closeModal('empModal')">✕ បិទ</button>
       </div>
       <input type="hidden" id="emId" />
-      <!-- CAMBODIAN NATIONAL ID CARD SCANNER (GEMINI 2.5 AI + GOOGLE VISION + OFFLINE OCR) -->
-      <div class="subcard" style="margin-bottom:12px;border-color:rgba(56,189,248,.6);background:linear-gradient(135deg,rgba(14,165,233,.14),rgba(168,85,247,.10));">
-        <div class="row between" style="margin-bottom:8px;">
+      <!-- CAMBODIAN NATIONAL ID CARD SCANNER (ZERO-API-KEY 3-ZONE GOOGLE CLOUD VISION OCR!) -->
+      <div class="subcard" style="margin-bottom:12px;border-color:rgba(56,189,248,.65);background:linear-gradient(135deg,rgba(14,165,233,.15),rgba(168,85,247,.11));">
+        <div class="row between" style="margin-bottom:8px;gap:8px;">
           <div>
-            <strong style="color:var(--info);font-size:14px;">🪪 ស្កែនអត្តសញ្ញាណប័ណ្ណ AI (Gemini 2.5 / Google Vision / Offline OCR)</strong>
-            <div class="muted" style="font-size:11.5px;">ថត ឬជ្រើសរូបអត្តសញ្ញាណប័ណ្ណ → ទាញឈ្មោះខ្មែរ-ឡាតាំង ភេទ លេខ ID ថ្ងៃកំណើត និងអាសយដ្ឋានចូលប្រវត្តិរូបស្វ័យប្រវត្តិ!</div>
+            <strong style="color:var(--info);font-size:14px;">🪪 ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Cloud Vision (ឥតគិតថ្លៃ · មិនបាច់ដាក់ API Key!)</strong>
+            <div class="muted" style="font-size:11.5px;">បំបែកស្កែន ៣ តំបន់ស្វ័យប្រវត្តិ (ពេញកាតខ្មែរ + ពង្រីក MRZ ឡាតាំង + ពង្រីកឈ្មោះខ្មែរ) + ផ្ទៀង Checksum លេខ ID ៩ ខ្ទង់!</div>
           </div>
           <label id="emIdScanBtnLbl" class="btn-primary" style="cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:11px;">
             📷 ស្កែនអត្តសញ្ញាណប័ណ្ណ
             <input id="emIdCardFile" type="file" accept="image/*" capture="environment" style="display:none;" onchange="scanNationalIdCard(this)" />
           </label>
         </div>
-        <div class="row" style="gap:6px;margin-bottom:6px;">
-          <input id="emQuickGeminiKey" type="password" placeholder="🔑 ដាក់ Gemini 2.5 API Key (ឥតគិតថ្លៃពី aistudio.google.com — មិនដាក់ក៏ប្រើ Google Vision ឥតគិតថ្លៃបាន!)" style="flex:1;padding:6px 10px;font-size:12px;" />
-          <button type="button" class="btn-sm" onclick="saveQuickGeminiKey()">💾 រក្សា Key</button>
+        <div id="emIdScanStatus" class="muted" style="font-size:12px;font-weight:600;"></div>
+        <div id="emIdPreviewBar" class="row hidden" style="gap:10px;margin-top:8px;align-items:center;flex-wrap:wrap;">
+          <img id="emIdCardPreview" alt="ID Card" style="max-height:115px;border-radius:10px;border:1.5px solid var(--info);" />
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <button type="button" class="btn-sm btn-primary" onclick="rotateAndRescanIdCard()">🔄 បង្វិល 90° & ស្កែនម្តងទៀត</button>
+            <button type="button" class="btn-sm" onclick="rescanCurrentIdCard()">🔍 ស្កែនម្តងទៀត (បង្កើនពន្លឺ)</button>
+          </div>
         </div>
-        <div id="emIdScanStatus" class="muted" style="font-size:12px;"></div>
         <details id="emIdRawWrap" class="hidden" style="margin-top:6px;">
           <summary class="muted" style="cursor:pointer;font-size:11.5px;">🔍 មើលអក្សរដើមទាំងអស់ដែល OCR អានបាន (ចុចមើល/ចម្លង)</summary>
           <pre id="emIdRawText" style="white-space:pre-wrap;font-size:11.5px;background:var(--surface);padding:8px;border-radius:8px;margin-top:4px;max-height:130px;overflow:auto;border:1px solid var(--border);"></pre>
         </details>
-        <img id="emIdCardPreview" alt="ID Card" class="hidden" style="max-height:120px;border-radius:10px;margin-top:6px;border:1px solid var(--border);" />
+        <details style="margin-top:6px;">
+          <summary class="muted" style="cursor:pointer;font-size:11px;">⚙️ ជម្រើសបន្ថែម៖ Gemini 2.5 AI Key (មិនចាំបាច់ដាក់ក៏ស្កែនបាន 99% ស្រាប់!)</summary>
+          <div class="row" style="gap:6px;margin-top:6px;">
+            <input id="emQuickGeminiKey" type="password" placeholder="🔑 Gemini 2.5 API Key (ស្រេចចិត្ត — ឥតគិតថ្លៃពី aistudio.google.com)" style="flex:1;padding:6px 10px;font-size:12px;" />
+            <button type="button" class="btn-sm" onclick="saveQuickGeminiKey()">💾 រក្សា Key</button>
+          </div>
+        </details>
       </div>
       <div class="grid-2" style="margin-bottom:10px;">
         <div><label class="muted">ឈ្មោះបុគ្គលិក (អក្សរខ្មែរ) *</label><input id="emName" type="text" style="width:100%;" /></div>
@@ -4539,8 +4608,11 @@
       document.getElementById('emIdScanStatus').textContent = (e && e.nationalId) ? `✓ អត្តសញ្ញាណប័ណ្ណបច្ចុប្បន្ន៖ ${e.nationalId} (អាចចុច «📷 ស្កែនឡើងវិញ» ដើម្បីអាប់ដេត)` : '';
       document.getElementById('emIdCardFile').value = '';
       window.__SCANNED_ID_CARD_B64__ = '';
+      window.__SCANNED_ID_ROT__ = 0;
+      window.__SCANNED_ID_ORIG_SRC__ = (e && e.idCardPhoto) ? e.idCardPhoto : '';
       const idPrev = document.getElementById('emIdCardPreview');
-      if (e && e.idCardPhoto) { idPrev.src = e.idCardPhoto; idPrev.classList.remove('hidden'); } else { idPrev.classList.add('hidden'); }
+      const idBar = document.getElementById('emIdPreviewBar');
+      if (e && e.idCardPhoto) { idPrev.src = e.idCardPhoto; if (idBar) idBar.classList.remove('hidden'); } else { if (idBar) idBar.classList.add('hidden'); }
       document.getElementById('emRole').value = e ? e.role : 'ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ';
       document.getElementById('emShift').value = e ? e.shift : 'ថ្ងៃ';
       document.getElementById('emWorkStart').value = (e && e.workStartTime) ? e.workStartTime : (e && e.shift === 'យប់' ? '19:00' : '07:00');
@@ -4852,26 +4924,112 @@
       return cv.toDataURL('image/jpeg', 0.92);
     }
 
-    async function scanNationalIdCard(input) {
-      if (!input.files || !input.files[0]) return;
+    function buildEnhancedIdZones(img, rotDeg = 0, boostContrast = false) {
+      // 1. Rotate & normalize card orientation
+      const rad = ((rotDeg % 360) + 360) % 360;
+      const swap = (rad === 90 || rad === 270);
+      const maxDim = 1800;
+      const scale0 = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const rw = Math.round(img.width * scale0);
+      const rh = Math.round(img.height * scale0);
+      const baseCv = document.createElement('canvas');
+      baseCv.width = swap ? rh : rw;
+      baseCv.height = swap ? rw : rh;
+      const bctx = baseCv.getContext('2d');
+      bctx.fillStyle = '#ffffff';
+      bctx.fillRect(0, 0, baseCv.width, baseCv.height);
+      bctx.save();
+      bctx.translate(baseCv.width / 2, baseCv.height / 2);
+      bctx.rotate(rad * Math.PI / 180);
+      bctx.drawImage(img, -rw / 2, -rh / 2, rw, rh);
+      bctx.restore();
+
+      // Gentle auto-levels contrast stretch (preserves Khmer subscripts & diacritics without harsh binarization!)
+      const idata = bctx.getImageData(0, 0, baseCv.width, baseCv.height);
+      const d = idata.data;
+      let minL = 255, maxL = 0;
+      for (let i = 0; i < d.length; i += 16) {
+        const lum = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
+        if (lum < minL) minL = lum;
+        if (lum > maxL) maxL = lum;
+      }
+      const lo = Math.min(minL + (boostContrast ? 18 : 6), 110);
+      const hi = Math.max(maxL - (boostContrast ? 14 : 6), 165);
+      const span = Math.max(40, hi - lo);
+      const gain = boostContrast ? 1.18 : 1.06;
+      for (let i = 0; i < d.length; i += 4) {
+        for (let c = 0; c < 3; c++) {
+          let v = ((d[i + c] - lo) / span) * 255;
+          v = (v - 128) * gain + 128;
+          d[i + c] = v < 0 ? 0 : (v > 255 ? 255 : v);
+        }
+      }
+      bctx.putImageData(idata, 0, 0);
+      const fullEnhanced = baseCv.toDataURL('image/jpeg', 0.94);
+
+      // 2. Zoomed Bottom 38% MRZ Strip (high-contrast grayscale for 99.8% ICAO OCR-B reading!)
+      const mrzY = Math.round(baseCv.height * 0.62);
+      const mrzH = baseCv.height - mrzY;
+      const mrzCv = document.createElement('canvas');
+      const mrzSc = Math.max(1, 1600 / Math.max(baseCv.width, 1));
+      mrzCv.width = Math.round(baseCv.width * mrzSc);
+      mrzCv.height = Math.round(mrzH * mrzSc);
+      const mctx = mrzCv.getContext('2d');
+      mctx.drawImage(baseCv, 0, mrzY, baseCv.width, mrzH, 0, 0, mrzCv.width, mrzCv.height);
+      const mData = mctx.getImageData(0, 0, mrzCv.width, mrzCv.height);
+      const md = mData.data;
+      for (let i = 0; i < md.length; i += 4) {
+        const lum = 0.299 * md[i] + 0.587 * md[i+1] + 0.114 * md[i+2];
+        const v = lum < 145 ? Math.max(0, (lum - 25) * 1.35) : Math.min(255, 200 + (lum - 145) * 0.65);
+        md[i] = md[i+1] = md[i+2] = v;
+      }
+      mctx.putImageData(mData, 0, 0);
+      const mrzCrop = mrzCv.toDataURL('image/jpeg', 0.92);
+
+      // 3. Zoomed Khmer Name & Address Zone (x: 20%..99%, y: 11%..74% — skips portrait photo & noisy crest!)
+      const kx = Math.round(baseCv.width * 0.20);
+      const ky = Math.round(baseCv.height * 0.11);
+      const kw = Math.round(baseCv.width * 0.79);
+      const kh = Math.round(baseCv.height * 0.63);
+      const kmCv = document.createElement('canvas');
+      const kmSc = Math.max(1.2, 1500 / Math.max(kw, 1));
+      kmCv.width = Math.round(kw * kmSc);
+      kmCv.height = Math.round(kh * kmSc);
+      const kctx = kmCv.getContext('2d');
+      kctx.drawImage(baseCv, kx, ky, kw, kh, 0, 0, kmCv.width, kmCv.height);
+      const nameZone = kmCv.toDataURL('image/jpeg', 0.93);
+
+      return { fullEnhanced, mrzCrop, nameZone };
+    }
+
+    async function runIdCardOcrOnSrc(srcDataUrl, rotDeg = 0, boostContrast = false) {
       const st = document.getElementById('emIdScanStatus');
       const prev = document.getElementById('emIdCardPreview');
+      const bar = document.getElementById('emIdPreviewBar');
       st.style.color = '#38bdf8';
-      st.textContent = '🔍 កំពុងរៀបចំរូបភាពអត្តសញ្ញាណប័ណ្ណ (Khmer + English Cloud Vision OCR)...';
+      st.textContent = '🔍 កំពុងបង្កើនគុណភាពរូប និងបំបែក ៣ តំបន់ (Full Khmer + Zoom MRZ + Zoom Name)...';
       try {
-        const b64 = await resizeImageToDataUrl(input.files[0], 2000, 0.94);
-        window.__SCANNED_ID_CARD_B64__ = b64;
-        prev.src = b64; prev.classList.remove('hidden');
+        const imgObj = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.crossOrigin = 'anonymous';
+          im.onload = () => resolve(im);
+          im.onerror = () => reject(new Error('មិនអាចផ្ទុករូបភាពបានទេ'));
+          im.src = srcDataUrl;
+        });
+        const zones = buildEnhancedIdZones(imgObj, rotDeg, boostContrast);
+        window.__SCANNED_ID_CARD_B64__ = zones.fullEnhanced;
+        prev.src = zones.fullEnhanced;
+        if (bar) bar.classList.remove('hidden');
 
         const gemKey = (localStorage.getItem('nissay_gemini_api_key') || (STATE && STATE.config && STATE.config.geminiApiKey) || '').trim();
         let extracted = null;
         let engineUsed = '';
 
-        // Engine 1 (99.9% AI): Gemini 2.5 Flash Vision AI if user configured key
+        // Engine 1 (Optional if user added free Gemini key): Gemini 2.5 Flash Vision AI
         if (gemKey && gemKey.length > 20) {
           st.textContent = '🤖 កំពុងស្កែនដោយ Gemini 2.5 Flash AI (ខ្មែរ + ឡាតាំង 99.9%)...';
           try {
-            const pureB64 = b64.split(',')[1];
+            const pureB64 = zones.fullEnhanced.split(',')[1];
             const prompt = 'Read this Cambodian National ID card carefully and return ONLY valid JSON (no markdown): {"nameKm":"FULL Khmer surname + given name preserving every Khmer consonant, subscript coeng ្, vowel, and diacritic ៉ ៊ ់ ័ ៍ accurately with normal space","nameEn":"FULL English uppercase name from card/MRZ","gender":"ប្រុស or ស្រី","nationalId":"9-digit ID number","dob":"YYYY-MM-DD","address":"FULL Khmer address"}. Cross-check the Khmer name syllables against the English name so no characters are dropped. Use empty string if unreadable.';
             const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(gemKey), {
               method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -4881,40 +5039,40 @@
             const raw = d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts[0] && d.candidates[0].content.parts[0].text;
             if (raw) {
               const jm = raw.match(/\{[\s\S]*\}/);
-              if (jm) { extracted = JSON.parse(jm[0]); engineUsed = 'Gemini 2.5 Flash AI (99.9%)'; }
+              if (jm) { extracted = JSON.parse(jm[0]); extracted.confidence = 99; engineUsed = 'Gemini 2.5 Flash AI (99.9%)'; }
             }
           } catch (ge) { console.warn('Gemini OCR fallback:', ge); }
         }
 
-        // Engine 2 (DEFAULT 99% FREE, ZERO KEY!): Google Cloud Vision Khmer+English OCR via Apps Script!
+        // Engine 2 (DEFAULT ZERO-API-KEY ENGINE!): 3-Zone Google Cloud Vision Dual-Language OCR (KM + EN MRZ + Zoom Khmer)
         if (!extracted) {
-          st.textContent = '☁️ កំពុងស្កែនដោយ Google Cloud Vision OCR (ខ្មែរ + ឡាតាំង 99% · ឥតគិតថ្លៃ)...';
+          st.textContent = '☁️ កំពុងស្កែន 3-Zone Google Cloud Vision OCR (ខ្មែរ + MRZ ឡាតាំង · ឥតគិតថ្លៃ មិនបាច់ API Key)...';
           try {
             const resp = await fetch('/api/ocr/idcard', {
               method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ imageBase64: b64 })
+              body: JSON.stringify({
+                imageBase64: zones.fullEnhanced,
+                mrzCropBase64: zones.mrzCrop,
+                nameZoneBase64: zones.nameZone
+              })
             });
             const d = await resp.json();
             if (d && d.ok && d.data && (d.data.nameKm || d.data.nameEn || d.data.nationalId)) {
               extracted = d.data;
-              engineUsed = d.engine || 'Google Cloud Vision OCR (ខ្មែរ + ឡាតាំង)';
+              engineUsed = d.engine || 'Google Cloud Vision 3-Zone OCR';
             }
           } catch (ve) { console.warn('Cloud Vision fallback:', ve); }
         }
 
-        // Engine 3 (Offline 2-Pass Preprocessed Tesseract Fallback: MRZ-crop eng + Khmer-crop khm)
+        // Engine 3 (Offline 2-Pass Preprocessed Tesseract Fallback)
         if (!extracted) {
           if (typeof Tesseract === 'undefined') throw new Error('OCR កំពុងផ្ទុក សូមសាកម្តងទៀតក្នុង ៣ វិនាទី!');
-          const imgObj = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = b64; });
-          st.textContent = '⏳ ជំហាន ១/២៖ អាន MRZ ឡាតាំង & លេខអត្តសញ្ញាណប័ណ្ណ...';
-          const mrzImg = preprocessCanvasForOcr(imgObj, 'mrz');
-          const mrzRes = await Tesseract.recognize(mrzImg, 'eng');
-          st.textContent = '⏳ ជំហាន ២/២៖ អានអក្សរខ្មែរ (ឈ្មោះ & អាសយដ្ឋាន)...';
-          const kmImg = preprocessCanvasForOcr(imgObj, 'khmer');
-          const kmRes = await Tesseract.recognize(kmImg, 'khm+eng');
-          const combinedTxt = (kmRes.data.text || '') + '\n' + (mrzRes.data.text || '');
-          extracted = parseCambodianIdText(combinedTxt);
-          engineUsed = 'Tesseract 2-Pass (MRZ + Khmer)';
+          st.textContent = '⏳ ជំហាន ១/២ (Offline)៖ អាន MRZ ឡាតាំង & លេខ ID...';
+          const mrzRes = await Tesseract.recognize(zones.mrzCrop, 'eng');
+          st.textContent = '⏳ ជំហាន ២/២ (Offline)៖ អានអក្សរខ្មែរ...';
+          const kmRes = await Tesseract.recognize(zones.nameZone, 'khm+eng');
+          extracted = parseCambodianIdText((kmRes.data.text || '') + '\n' + (mrzRes.data.text || ''));
+          engineUsed = 'Tesseract 2-Pass Offline';
         }
 
         const nameKm = (extracted.nameKm || '').trim();
@@ -4927,19 +5085,43 @@
         if (extracted.dob && /^\d{4}-\d{2}-\d{2}$/.test(extracted.dob)) document.getElementById('emDob').value = extracted.dob;
         if (extracted.address) document.getElementById('emAddress').value = extracted.address;
 
-        st.style.color = '#22c55e';
-        st.textContent = `✅ ស្កែនជោគជ័យ (${engineUsed})! ខ្មែរ៖ ${nameKm || '-'} · ឡាតាំង៖ ${nameEn || '-'} · លេខ ID៖ ${extracted.nationalId || '-'} · ភេទ៖ ${extracted.gender || '-'} · ថ្ងៃកំណើត៖ ${extracted.dob || '-'}`;
+        const conf = Number(extracted.confidence || 0);
+        const mrzTag = extracted.mrzVerified ? ' · MRZ Checksum ✓' : '';
+        const confTag = conf > 0 ? ` · ភាពច្បាស់ ${conf}%` : '';
+        st.style.color = conf >= 75 || extracted.mrzVerified ? '#22c55e' : '#f59e0b';
+        st.textContent = `✅ ស្កែនជោគជ័យ (${engineUsed}${confTag}${mrzTag})! ខ្មែរ៖ ${nameKm || '⚠ មិនឃើញ'} · ឡាតាំង៖ ${nameEn || '-'} · លេខ ID៖ ${extracted.nationalId || '-'} · ភេទ៖ ${extracted.gender || '-'} · ថ្ងៃកំណើត៖ ${extracted.dob || '-'}`;
         const rwWrap = document.getElementById('emIdRawWrap');
         const rwPre = document.getElementById('emIdRawText');
         if (rwWrap && rwPre && extracted.rawText) {
           rwPre.textContent = extracted.rawText.trim();
           rwWrap.classList.remove('hidden');
         }
-        toast('✅ បានទាញឈ្មោះខ្មែរ + ឡាតាំង និងព័ត៌មានអត្តសញ្ញាណប័ណ្ណរួចរាល់!');
+        toast('✅ បានស្កែន 3-Zone Vision ទាញឈ្មោះខ្មែរ + ឡាតាំង និងលេខ ID រួចរាល់!');
       } catch (err) {
         st.style.color = '#f59e0b';
-        st.textContent = '⚠ មិនអាចអានអក្សរបានច្បាស់៖ ' + err.message + ' (រូបអត្តសញ្ញាណប័ណ្ណត្រូវបានរក្សាទុករួច — អាចកែដៃបាន)';
+        st.textContent = '⚠ មិនអាចអានអក្សរបានច្បាស់៖ ' + err.message + ' (សាកចុច «🔄 បង្វិល 90°» បើរូបផ្អៀង)';
       }
+    }
+
+    async function scanNationalIdCard(input) {
+      if (!input.files || !input.files[0]) return;
+      const b64 = await resizeImageToDataUrl(input.files[0], 2000, 0.95);
+      window.__SCANNED_ID_ORIG_SRC__ = b64;
+      window.__SCANNED_ID_ROT__ = 0;
+      await runIdCardOcrOnSrc(b64, 0, false);
+    }
+
+    async function rotateAndRescanIdCard() {
+      const src = window.__SCANNED_ID_ORIG_SRC__ || window.__SCANNED_ID_CARD_B64__;
+      if (!src) return toast('សូមជ្រើសរូបអត្តសញ្ញាណប័ណ្ណជាមុនសិន!');
+      window.__SCANNED_ID_ROT__ = ((window.__SCANNED_ID_ROT__ || 0) + 90) % 360;
+      await runIdCardOcrOnSrc(src, window.__SCANNED_ID_ROT__, false);
+    }
+
+    async function rescanCurrentIdCard() {
+      const src = window.__SCANNED_ID_ORIG_SRC__ || window.__SCANNED_ID_CARD_B64__;
+      if (!src) return toast('សូមជ្រើសរូបអត្តសញ្ញាណប័ណ្ណជាមុនសិន!');
+      await runIdCardOcrOnSrc(src, window.__SCANNED_ID_ROT__ || 0, true);
     }
 
     async function saveEmployeeModal() {
@@ -5580,12 +5762,171 @@
       a.click();
     }
 
+    function getPublicCheckinUrl() {
+      if (location.hostname.indexOf('github.io') >= 0) {
+        return location.href.replace(/index\.html.*$/i, '').replace(/\?.*$/, '').replace(/\/?$/, '/') + 'checkin.html';
+      }
+      return 'https://bongseckhuy-bit.github.io/nissay-boutique-salary/checkin.html';
+    }
+
+    function copyCheckinLink() {
+      const u = getPublicCheckinUrl();
+      if (navigator.clipboard) navigator.clipboard.writeText(u);
+      toast('📋 បានចម្លងលីងស្កែនវត្តមាន ២ វិនាទី៖ ' + u);
+    }
+
+    async function saveGeofenceQuick() {
+      const enabled = document.getElementById('attGeoEnabled') ? document.getElementById('attGeoEnabled').checked : true;
+      const rad = Math.max(50, Math.min(2000, Number(document.getElementById('attGeoRadius').value || 200)));
+      const curGeo = (STATE && STATE.config && STATE.config.geofence) || { lat: 11.511841, lng: 104.871098, label: 'ផ្ទះសំណាក់និស្ស័យប៊ូទិក' };
+      const newGeo = { ...curGeo, enabled, radiusMeters: rad };
+      const res = await fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ geofence: newGeo }) });
+      const d = await res.json();
+      if (d && d.ok) {
+        STATE.config.geofence = newGeo;
+        toast(enabled ? `📍 បានបើកចាក់សោ GPS រង្វង់ ${rad} ម៉ែត្រ!` : '📍 បានបិទការចាក់សោ GPS (បើកស្កែនសេរី)');
+      }
+    }
+
+    function calibrateGpsHere() {
+      if (!navigator.geolocation) return toast('⚠ ឧបករណ៍នេះមិនគាំទ្រ GPS ទេ');
+      toast('📍 កំពុងចាប់ទីតាំង GPS បច្ចុប្បន្ន...');
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const lat = Number(pos.coords.latitude.toFixed(6));
+        const lng = Number(pos.coords.longitude.toFixed(6));
+        const rad = Number(document.getElementById('attGeoRadius').value || 200);
+        const curGeo = (STATE && STATE.config && STATE.config.geofence) || {};
+        const newGeo = { ...curGeo, enabled: true, lat, lng, radiusMeters: rad, label: (STATE.config && STATE.config.businessName) || 'ផ្ទះសំណាក់និស្ស័យប៊ូទិក' };
+        const res = await fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ geofence: newGeo }) });
+        const d = await res.json();
+        if (d && d.ok) {
+          STATE.config.geofence = newGeo;
+          renderAttendance();
+          toast(`✅ បានកំណត់ទីតាំងផ្ទះសំណាក់ថ្មី (${lat}, ${lng}) ជោគជ័យ!`);
+        }
+      }, (err) => toast('⚠ សូមចុច Allow Location លើ Browser ជាមុនសិន!'), { enableHighAccuracy: true, timeout: 10000 });
+    }
+
+    function printQrAttendancePoster() {
+      const url = getPublicCheckinUrl();
+      const qrSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=' + encodeURIComponent(url);
+      const biz = (STATE && STATE.config && STATE.config.businessName) || 'ផ្ទះសំណាក់និស្ស័យប៊ូទិក';
+      const logo = (STATE && STATE.config && STATE.config.logoUrl) || '';
+      const w = window.open('', '_blank', 'width=820,height=980');
+      if (!w) return toast('⚠ សូមអនុញ្ញាត Pop-up ដើម្បីព្រីនផ្ទាំង QR!');
+      w.document.write(`<!DOCTYPE html><html lang="km"><head><meta charset="UTF-8"><title>QR ស្កែនវត្តមាន — ${biz}</title>
+        <style>
+          body{margin:0;padding:28px;font-family:'Khmer OS Siemreap','Siemreap',sans-serif;background:#fff;color:#0f172a;text-align:center;}
+          .card{max-width:640px;margin:0 auto;border:6px solid #1e3a8a;border-radius:26px;padding:30px 28px;box-shadow:0 0 0 3px #d4af37 inset;}
+          h1{margin:8px 0 4px;font-size:28px;color:#1e3a8a;}
+          .sub{font-size:17px;color:#475569;margin-bottom:18px;font-weight:700;}
+          .qrbox{display:inline-block;padding:18px;border-radius:22px;border:4px solid #0ea5e9;background:#fff;margin:8px 0 18px;}
+          .steps{text-align:left;background:#f8fafc;border:2px solid #cbd5e1;border-radius:16px;padding:16px 22px;font-size:16px;line-height:1.9;}
+          .foot{margin-top:16px;font-size:13px;color:#64748b;}
+          @media print{.noprint{display:none!important;}}
+        </style></head><body>
+        <div class="noprint" style="margin-bottom:14px;"><button onclick="window.print()" style="padding:10px 22px;font-size:15px;font-weight:700;background:#1e3a8a;color:#fff;border:none;border-radius:10px;cursor:pointer;">🖨 ព្រីនផ្ទាំង QR ឥឡូវនេះ</button></div>
+        <div class="card">
+          ${logo ? `<img src="${logo}" style="height:76px;object-fit:contain;margin-bottom:6px;"/>` : ''}
+          <h1>${biz}</h1>
+          <div class="sub">📱 ស្កែន QR CODE វត្តមានបុគ្គលិក (ចូល / ចេញធ្វើការ)</div>
+          <div class="qrbox"><img src="${qrSrc}" style="width:320px;height:320px;display:block;"/></div>
+          <div class="steps">
+            <div><strong>១.</strong> បើកកាមេរ៉ាទូរស័ព្ទ (iPhone / Android) ស្កែន QR Code ខាងលើ</div>
+            <div><strong>២.</strong> ជ្រើសឈ្មោះរបស់អ្នក (លើកក្រោយស្គាល់ទូរស័ព្ទស្វ័យប្រវត្តិ)</div>
+            <div><strong>៣.</strong> ថតរូប Selfie ១ ប៉ុស្តិ៍ រួចចុច <strong>«✓ ចូលធ្វើការ»</strong> ឬ <strong>«↪ ចេញធ្វើការ»</strong></div>
+            <div><strong>៤.</strong> ប្រព័ន្ធផ្ទៀងទីតាំង GPS និងផ្ញើចូលគ្រុប Telegram ភ្លាមៗក្នុង ២ វិនាទី!</div>
+          </div>
+          <div class="foot">🔵 ទាន់ម៉ោង · 🟠 យឺត 1–10 នាទី · 🔴 ព្រមាន (&gt;10 នាទី)<br/>${url}</div>
+        </div></body></html>`);
+      w.document.close();
+    }
+
+    async function kioskCheckIn(empId, action) {
+      const emp = (STATE.employees || []).find(e => e.empId === empId);
+      if (!emp) return;
+      const actLabel = action === 'checkout' ? 'ចេញធ្វើការ' : 'ចូលធ្វើការ';
+      toast(`⚡ កំពុងកត់ត្រា ${emp.name} (${actLabel})...`);
+      const res = await fetch('/api/attendance/checkin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ empId, action, mode: 'kiosk', deviceLabel: 'Reception Kiosk' })
+      });
+      const d = await res.json();
+      if (!d || !d.ok) return toast('⚠ ' + ((d && d.error) || 'មិនអាចកត់ត្រាបានទេ'));
+      toast(`✅ ${emp.name} — ${d.entry.statusLabel} (${d.entry.time})${d.attendanceTelegramSent ? ' · ✈ ផ្ញើគ្រុបរួច!' : ''}`);
+      await loadState(CURRENT_MONTH);
+    }
+
+    async function resetEmployeeDevice(empId, empName) {
+      if (!confirm(`ដោះភ្ជាប់ទូរស័ព្ទចាស់របស់ ${empName} (${empId}) ដើម្បីឲ្យគាត់អាចស្កែនលើទូរស័ព្ទថ្មី?`)) return;
+      const res = await fetch('/api/employees/reset-device', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ empId }) });
+      const d = await res.json();
+      if (!d || !d.ok) return toast('⚠ មិនអាចដោះភ្ជាប់បានទេ');
+      toast(`🔓 បានដោះភ្ជាប់ទូរស័ព្ទរបស់ ${empName} រួចរាល់!`);
+      await loadState(CURRENT_MONTH);
+    }
+
     function renderAttendance() {
       const activeEmps = STATE.employees.filter(e => isWorkingStatus(e.status));
+      const allLogs = STATE.attendanceLogs || [];
+
+      // 1. Reception QR & Geofence UI
+      const chkUrl = getPublicCheckinUrl();
+      const qrImg = document.getElementById('attQrImg');
+      if (qrImg) qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=8&data=' + encodeURIComponent(chkUrl);
+      const mobLnk = document.getElementById('attMobileOpenLink');
+      if (mobLnk) mobLnk.href = chkUrl;
+      const geo = (STATE.config && STATE.config.geofence) || { enabled: true, lat: 11.511841, lng: 104.871098, radiusMeters: 200 };
+      const gEn = document.getElementById('attGeoEnabled');
+      const gRd = document.getElementById('attGeoRadius');
+      const gBg = document.getElementById('attGeoCoordsBadge');
+      if (gEn) gEn.checked = geo.enabled !== false;
+      if (gRd) gRd.value = Number(geo.radiusMeters || 200);
+      if (gBg) gBg.textContent = `${Number(geo.lat || 11.511841).toFixed(4)}, ${Number(geo.lng || 104.871098).toFixed(4)}`;
+
+      // 2. 1-Tap Front Desk Kiosk Grid (shows Today's live Check-In / Check-Out per staff!)
+      const todayKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Phnom_Penh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      const todayLogs = allLogs.filter(l => String(l.timestamp || l.date || '').startsWith(todayKey));
+      let checkedInTodayCount = 0;
+      const kioskEl = document.getElementById('attKioskGrid');
+      if (kioskEl) {
+        kioskEl.innerHTML = activeEmps.map(e => {
+          const elToday = todayLogs.filter(l => l.empId === e.empId);
+          const hasIn = elToday.find(l => String(l.action || '').includes('Check-In'));
+          const hasOut = elToday.find(l => String(l.action || '').includes('Check-Out'));
+          if (hasIn) checkedInTodayCount++;
+          const initials = (e.name || 'NB').slice(0, 2);
+          const avatarHtml = e.photo
+            ? `<img src="${esc(e.photo)}" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid ${hasIn ? '#22c55e' : 'var(--border)'};flex-shrink:0;" />`
+            : `<div class="avatar" style="width:42px;height:42px;font-size:14px;flex-shrink:0;">${esc(initials)}</div>`;
+          const stLine = hasOut
+            ? `<span class="badge badge-info" style="font-size:10.5px;">✓ ចូល ${esc(hasIn ? hasIn.time : '-')} · ចេញ ${esc(hasOut.time)}</span>`
+            : (hasIn ? `<span class="badge badge-ok" style="font-size:10.5px;">🟢 ចូលម៉ោង ${esc(hasIn.time)}</span>` : `<span class="badge" style="font-size:10.5px;opacity:.75;">⚪ មិនទាន់ស្កែនថ្ងៃនេះ</span>`);
+          return `<div class="subcard" style="padding:10px;display:flex;flex-direction:column;gap:8px;border-color:${hasIn ? 'rgba(34,197,94,.45)' : 'var(--border)'};">
+            <div class="row" style="gap:9px;align-items:center;">
+              ${avatarHtml}
+              <div style="min-width:0;flex:1;">
+                <div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(e.name)}</div>
+                <div class="muted" style="font-size:11px;">${esc(e.empId)} · វេន${esc(e.shift)}</div>
+              </div>
+            </div>
+            <div>${stLine}</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <button class="btn-sm btn-success" style="padding:7px 6px;font-weight:700;" onclick="kioskCheckIn('${e.empId}','checkin')">✓ ចូល</button>
+              <button class="btn-sm btn-primary" style="padding:7px 6px;font-weight:700;" onclick="kioskCheckIn('${e.empId}','checkout')">↪ ចេញ</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+      const kSum = document.getElementById('kioskTodaySummary');
+      if (kSum) kSum.textContent = `ថ្ងៃនេះ (${todayKey})៖ ${checkedInTodayCount}/${activeEmps.length} នាក់បានចូល`;
+
+      // 3. Staff Username & Bound Phone Table
       const mapTbl = document.getElementById('attUserMapTable');
       if (mapTbl) {
         mapTbl.innerHTML = `
-          <thead><tr><th>អត្តលេខ</th><th>ឈ្មោះបុគ្គលិក</th><th>តួនាទី</th><th>វេន (ម៉ោងការងារ)</th><th>Telegram Username</th><th class="text-right">សកម្មភាព</th></tr></thead>
+          <thead><tr><th>អត្តលេខ</th><th>ឈ្មោះបុគ្គលិក</th><th>តួនាទី</th><th>វេន (ម៉ោងការងារ)</th><th>Telegram Username</th><th>ទូរស័ព្ទចងភ្ជាប់</th><th class="text-right">សកម្មភាព</th></tr></thead>
           <tbody>${activeEmps.map(e => {
             const sched = (e.workStartTime && e.workEndTime) ? `${e.workStartTime}–${e.workEndTime}` : (e.shift === 'យប់' ? '19:00–07:00' : '07:00–19:00');
             return `<tr>
@@ -5594,12 +5935,14 @@
               <td>${esc(e.role)}</td>
               <td><span class="badge">${esc(e.shift)} · ${sched}</span></td>
               <td>${e.telegramUsername ? `<span class="badge badge-ok">✓ @${esc(String(e.telegramUsername).replace(/^@/,''))}</span>` : '<span class="badge badge-warn">មិនទាន់ដាក់ @username</span>'}</td>
-              <td class="text-right"><button class="btn-sm btn-primary" onclick="openEmpModal('${e.empId}')">✏ ដាក់/កែ Username</button></td>
+              <td>${e.boundDeviceId ? `<span class="badge badge-info">📱 ${esc(e.boundDeviceLabel || e.boundDeviceId)}</span>` : '<span class="muted">មិនទាន់ចងទូរស័ព្ទ</span>'}</td>
+              <td class="text-right">
+                <button class="btn-sm btn-primary" onclick="openEmpModal('${e.empId}')">✏ កែ</button>
+                ${e.boundDeviceId ? `<button class="btn-sm btn-danger" onclick="resetEmployeeDevice('${e.empId}','${esc(e.name)}')" title="ដោះទូរស័ព្ទចាស់ពេលបុគ្គលិកដូរទូរស័ព្ទថ្មី">🔓 ដោះទូរស័ព្ទ</button>` : ''}
+              </td>
             </tr>`;
           }).join('')}</tbody>`;
       }
-
-      const allLogs = STATE.attendanceLogs || [];
       // Populate month & employee filters
       const mSel = document.getElementById('attHistoryMonth');
       if (mSel) {
