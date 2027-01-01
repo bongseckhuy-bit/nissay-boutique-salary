@@ -2167,12 +2167,15 @@
     const fmtUsd = (n) => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     const initials = (name) => (String(name || '?').trim().split(/\s+/).map(w => w[0]).slice(0,2).join('') || 'NB');
+    function resolveCanonicalEmp(empOrId) {
+      const eid = (typeof empOrId === 'string') ? empOrId : (empOrId && empOrId.empId);
+      const fromDir = eid ? ((STATE && STATE.employees) || []).find(x => x.empId === eid) : null;
+      return fromDir || (typeof empOrId === 'object' ? empOrId : null);
+    }
     function empAvatarHtml(empOrId, size = 34) {
-      const e = (typeof empOrId === 'string')
-        ? ((STATE && STATE.employees) || []).find(x => x.empId === empOrId)
-        : empOrId;
+      const e = resolveCanonicalEmp(empOrId);
       const eid = (e && e.empId) || (typeof empOrId === 'string' ? empOrId : '');
-      const nm = (e && e.name) || eid || 'NB';
+      const nm = (e && e.name) || (typeof empOrId === 'object' && empOrId && empOrId.name) || eid || 'NB';
       const clickAttr = eid ? `onclick="event.stopPropagation();openIdCard('${esc(eid)}')" title="ចុចមើលប្រវត្តិរូប ${esc(nm)}"` : '';
       if (e && e.photo) {
         return `<img class="emp-cell-avatar" src="${esc(e.photo)}" alt="${esc(nm)}" style="width:${size}px;height:${size}px;" ${clickAttr} />`;
@@ -2180,9 +2183,7 @@
       return `<span class="emp-cell-initials" style="width:${size}px;height:${size}px;font-size:${Math.max(10, Math.round(size * 0.36))}px;" ${clickAttr}>${esc(initials(nm))}</span>`;
     }
     function empNameCellHtml(empOrId, fallbackName, extraHtml = '', size = 34) {
-      const e = (typeof empOrId === 'string')
-        ? ((STATE && STATE.employees) || []).find(x => x.empId === empOrId)
-        : empOrId;
+      const e = resolveCanonicalEmp(empOrId);
       const nm = (e && e.name) || fallbackName || '';
       return `<div class="emp-cell-wrap">${empAvatarHtml(e || empOrId, size)}<div style="min-width:0;line-height:1.32;"><strong>${esc(nm)}</strong>${extraHtml || ''}</div></div>`;
     }
