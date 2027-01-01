@@ -387,7 +387,7 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.8</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.9</span></div>
           </div>
         </div>
         <div class="row">
@@ -1279,6 +1279,17 @@
             <option value="0.82">អក្សរ 82% (ឯកសារច្រើន)</option>
             <option value="0.74">អក្សរ 74% (តារាងធំ ៣១ ថ្ងៃ)</option>
           </select>
+          <select id="pdfMarginMm" onchange="renderPdfPreviewBody()" style="padding:5px 8px;font-size:12px;" title="កំណត់គម្លាតគែមក្រដាស (Page Margin) ពេលព្រីន / Save PDF">
+            <option value="0">📐 Margin: 0mm (ពេញក្រដាស)</option>
+            <option value="4">📐 Margin: 4mm (តូចបំផុត)</option>
+            <option value="8" selected>📐 Margin: 8mm (ស្តង់ដារ)</option>
+            <option value="12">📐 Margin: 12mm (មធ្យម)</option>
+            <option value="18">📐 Margin: 18mm (ទូលាយ)</option>
+          </select>
+          <label style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:9px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.5);color:#fcd34d;font-size:12px;font-weight:700;cursor:pointer;" title="ធីកដើម្បីបង្ហាញ ឬដកធីកដើម្បីលាក់ប្រអប់ TOP 3 បុគ្គលិកទទួលលុយច្រើនជាងគេពេលព្រីន">
+            <input type="checkbox" id="pdfShowTopStaffChk" onchange="renderPdfPreviewBody()" style="width:15px;height:15px;accent-color:#f59e0b;cursor:pointer;" />
+            ⭐ បង្ហាញ TOP 3 បុគ្គលិក
+          </label>
           <button class="btn-success btn-sm" onclick="executeCleanPdfPrint()" style="padding:8px 16px;font-weight:800;">🖨 ព្រីន / Save ជា PDF ឥឡូវនេះ</button>
           <button class="btn-sm" onclick="closeModal('pdfPreviewModal')">✕ បិទ</button>
         </div>
@@ -5842,7 +5853,7 @@
       'HALF_DO':    { lbl: '🟡 ½ DO',   bg: 'rgba(234,179,8,.20)',   bd: '#facc15',       color: '#eab308',      doVal: 0.5, lvVal: 0   }
     };
 
-    function buildExpenseAnalyticsGraphicHtml(forPrint = false) {
+    function buildExpenseAnalyticsGraphicHtml(forPrint = false, showTopStaff = true) {
       if (!STATE || !STATE.month) return '';
       const s = STATE.summary || {};
       const recs = STATE.month.records || [];
@@ -5954,7 +5965,7 @@
                 </div>
               </div>
             </div>
-            <div style="border-top:1px dashed ${forPrint ? '#cbd5e1' : 'rgba(148,163,184,.3)'};padding-top:6px;">
+            ${showTopStaff ? `<div style="border-top:1px dashed ${forPrint ? '#cbd5e1' : 'rgba(148,163,184,.3)'};padding-top:6px;">
               <div style="font-size:10.5px;font-weight:700;color:${txtSub};margin-bottom:4px;">⭐ TOP 3 ចំណាយប្រាក់ខែសុទ្ធខ្ពស់បំផុតក្នុងខែនេះ៖</div>
               <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:10.5px;">
                 ${topEmps.map((te, ti) => `
@@ -5964,7 +5975,7 @@
                     <div style="font-weight:800;color:${forPrint?'#15803d':'#22c55e'};">${fmtUsd(te.netSalary)}</div>
                   </div>`).join('')}
               </div>
-            </div>
+            </div>` : ''}
           </div>
         </div>`;
     }
@@ -7840,7 +7851,8 @@
           </tr>`;
         }).join('');
 
-        contentHtml = headerBlock(title, `ខែ ${m.monthKey} · បុគ្គលិក ${recs.length} នាក់`) + kpiStrip + buildExpenseAnalyticsGraphicHtml(true) + `
+        const showTopStaffPdf = Boolean(document.getElementById('pdfShowTopStaffChk') && document.getElementById('pdfShowTopStaffChk').checked);
+        contentHtml = headerBlock(title, `ខែ ${m.monthKey} · បុគ្គលិក ${recs.length} នាក់`) + kpiStrip + buildExpenseAnalyticsGraphicHtml(true, showTopStaffPdf) + `
           <table style="${tblStyle}">
             <thead><tr>
               <th style="${thS}">អត្តលេខ</th><th style="${thS}">ឈ្មោះបុគ្គលិក</th><th style="${thS}">តួនាទី</th>
@@ -7955,20 +7967,24 @@
       const paper = document.getElementById('pdfPreviewPaper');
       if (!paper) return;
       const scale = document.getElementById('pdfFontScale') ? document.getElementById('pdfFontScale').value : '1';
+      const mMm = Number(document.getElementById('pdfMarginMm') ? document.getElementById('pdfMarginMm').value : 8);
+      const padPx = Math.round(mMm * 3.1);
+      paper.style.padding = `${padPx}px ${Math.max(4, padPx)}px`;
       paper.innerHTML = buildExecutivePdfHtml(PDF_PREVIEW_TYPE, PDF_PREVIEW_ORI, scale);
     }
 
     function executeCleanPdfPrint() {
       const scale = document.getElementById('pdfFontScale') ? document.getElementById('pdfFontScale').value : '1';
+      const mMm = Number(document.getElementById('pdfMarginMm') ? document.getElementById('pdfMarginMm').value : 8);
       const bodyHtml = buildExecutivePdfHtml(PDF_PREVIEW_TYPE, PDF_PREVIEW_ORI, scale);
       const w = window.open('', '_blank', 'width=1180,height=840');
       if (!w) return toast('⚠ សូមអនុញ្ញាត Pop-up លើ Browser ដើម្បីបើកផ្ទាំង Print PDF!');
       w.document.write(`<!DOCTYPE html><html lang="km"><head><meta charset="UTF-8"><title>Print PDF — ផ្ទះសំណាក់និស្ស័យប៊ូទិក</title>
         <link href="https://fonts.googleapis.com/css2?family=Siemreap&display=swap" rel="stylesheet"/>
         <style>
-          @page { size: A4 ${PDF_PREVIEW_ORI}; margin: 8mm; }
+          @page { size: A4 ${PDF_PREVIEW_ORI}; margin: ${mMm}mm; }
           * { box-sizing: border-box; font-family: 'Khmer OS Siemreap', 'Siemreap', 'Segoe UI', sans-serif; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-          body { margin: 0; padding: 12px; background: #fff; color: #0f172a; }
+          body { margin: 0; padding: ${Math.max(0, Math.round(mMm * 1.5))}px; background: #fff; color: #0f172a; }
           @media print { body { padding: 0; } .noprint { display: none !important; } }
         </style></head><body>
         <div class="noprint" style="text-align:right;margin-bottom:10px;">
