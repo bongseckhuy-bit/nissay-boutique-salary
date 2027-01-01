@@ -387,7 +387,7 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.3</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.4</span></div>
           </div>
         </div>
         <div class="row">
@@ -516,6 +516,7 @@
             <select id="payrollShiftFilter" onchange="renderPayrollTable()">
               <option value="">គ្រប់វេន</option><option value="គ្រប់វេន">គ្រប់វេន</option><option value="ថ្ងៃ">វេនថ្ងៃ</option><option value="យប់">វេនយប់</option>
             </select>
+            <button class="btn-sm" style="border-color:#f59e0b;color:#f59e0b;background:rgba(245,158,11,.14);font-weight:700;" onclick="openBulkGiftModal()">🎁 កញ្ចប់កាដូឱកាសពិសេស</button>
             <button class="btn-sm" style="border-color:#38bdf8;color:#38bdf8;" onclick="switchPayrollSubTab('do')">📅 កត់ DO/ច្បាប់តាមថ្ងៃ</button>
             <button class="btn-sm" onclick="syncActiveToCurrentMonth()">+ ទាញបុគ្គលិកថ្មីចូលខែនេះ</button>
             <button class="btn-success btn-sm" onclick="requireAdminPin(() => markAllPaid(), 'បើកប្រាក់ខែទាំងអស់')">✓ បើករួចទាំងអស់</button>
@@ -1146,7 +1147,16 @@
         <div><label class="muted">ប្រាក់ថែមម៉ោង ($)</label><input id="pmOtPay" type="number" step="0.01" style="width:100%;" oninput="previewPayrollCalc()" /></div>
         <div><label class="muted">ប្រាក់រៀបបន្ទប់ ($)</label><input id="pmRoom" type="number" step="0.01" style="width:100%;" oninput="previewPayrollCalc()" /></div>
         <div><label class="muted">តារាងធ្វើម្ហូប ($)</label><input id="pmCook" type="number" step="0.01" style="width:100%;" oninput="previewPayrollCalc()" /></div>
-        <div><label class="muted">ប្រាក់លើកទឹកចិត្ត ($)</label><input id="pmBonus" type="number" step="0.01" style="width:100%;" oninput="previewPayrollCalc()" /></div>
+        <div><label class="muted" style="color:#f59e0b;font-weight:700;">🎁 ប្រាក់លើកទឹកចិត្ត / កាដូ ($)</label><input id="pmBonus" type="number" step="0.01" style="width:100%;font-weight:700;color:#22c55e;" oninput="previewPayrollCalc()" /></div>
+      </div>
+
+      <!-- OCCASION GIFT & BONUS PACKAGES (1-TAP CHECKBOX SELECTOR) -->
+      <div class="subcard" style="margin-bottom:10px;border-color:rgba(245,158,11,.55);background:linear-gradient(135deg,rgba(245,158,11,.10),rgba(234,179,8,.05));">
+        <div class="row between" style="margin-bottom:7px;">
+          <strong style="font-size:13px;color:#f59e0b;">🎁 កញ្ចប់កាដូ & ប្រាក់លើកទឹកចិត្តក្នុងឱកាសពិសេស (ចុចធីកជ្រើសយកភ្លាម!)</strong>
+          <span id="pmGiftTotalBadge" class="badge badge-ok" style="font-size:11.5px;">កាដូសរុប៖ $0.00</span>
+        </div>
+        <div id="pmGiftPackagesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;"></div>
       </div>
       <div class="grid-4" style="margin-bottom:10px;">
         <div><label class="muted" style="color:#38bdf8;font-weight:700;">ថ្ងៃដេអូ (DO · សិទ្ធិ ២ ថ្ងៃ — សល់បូកសង)</label><input id="pmLeave" type="number" step="0.5" min="0" style="width:100%;" oninput="previewPayrollCalc()" /></div>
@@ -1168,6 +1178,46 @@
           <button onclick="closeModal('payrollModal')">បោះបង់</button>
           <button class="btn-primary" onclick="savePayrollModal()">💾 រក្សាទុក</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BULK OCCASION GIFT & BONUS PACKAGE ALLOCATOR -->
+  <div id="giftBulkModal" class="modal-backdrop hidden no-print">
+    <div class="card modal" style="max-width:740px;width:95%;max-height:90vh;overflow:auto;">
+      <div class="row between" style="margin-bottom:10px;">
+        <div>
+          <h3 style="font-size:16px;color:#f59e0b;">🎁 ផ្តល់កញ្ចប់កាដូ / ប្រាក់លើកទឹកចិត្តក្នុងឱកាសពិសេស (ជ្រើស ១ នាក់ ឬគ្រប់គ្នា)</h3>
+          <div class="muted" style="font-size:12px;">ធីកជ្រើសកញ្ចប់កាដូ + បុគ្គលិក → បូកបញ្ចូលក្នុងតារាងប្រាក់ខែ និងបង្ហាញលើប័ណ្ណប្រាក់ខែស្វ័យប្រវត្តិ!</div>
+        </div>
+        <button class="btn-sm" onclick="closeModal('giftBulkModal')">✕ បិទ</button>
+      </div>
+      <div class="subcard" style="margin-bottom:10px;border-color:rgba(245,158,11,.5);">
+        <div class="row between" style="margin-bottom:7px;">
+          <strong style="font-size:13px;">១. ជ្រើសរើសកញ្ចប់កាដូ (អាចធីកច្រើន & កែចំនួនទឹកប្រាក់បាន)</strong>
+          <span id="bulkGiftSumBadge" class="badge badge-ok" style="font-weight:700;">សរុប/នាក់៖ $0.00</span>
+        </div>
+        <div id="bulkGiftPkgGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:7px;"></div>
+      </div>
+      <div class="subcard" style="margin-bottom:10px;">
+        <div class="row between" style="margin-bottom:8px;">
+          <strong style="font-size:13px;">២. ជ្រើសបុគ្គលិកដែលត្រូវទទួលកាដូ</strong>
+          <div class="row" style="gap:6px;">
+            <button type="button" class="btn-sm" onclick="toggleAllBulkGiftEmps(true)">☑ ជ្រើសទាំងអស់</button>
+            <button type="button" class="btn-sm" onclick="toggleAllBulkGiftEmps(false)">☐ ដកចេញទាំងអស់</button>
+          </div>
+        </div>
+        <div id="bulkGiftEmpGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:7px;max-height:220px;overflow:auto;"></div>
+      </div>
+      <div class="row between" style="margin-bottom:10px;">
+        <label class="row" style="gap:6px;font-size:12.5px;cursor:pointer;">
+          <input id="bulkGiftModeAdd" type="checkbox" checked />
+          <span>បូកបន្ថែមលើប្រាក់លើកទឹកចិត្តចាស់ (បើមិនធីក = ជំនួសតម្លៃលើកទឹកចិត្តថ្មី)</span>
+        </label>
+      </div>
+      <div class="row between">
+        <button onclick="closeModal('giftBulkModal')">បោះបង់</button>
+        <button class="btn-success" onclick="applyBulkGiftPackages()">🎁 បញ្ចូលកាដូក្នុងតារាងប្រាក់ខែឥឡូវ</button>
       </div>
     </div>
   </div>
@@ -2139,6 +2189,79 @@
         btn.dataset.lastClickTs = String(now);
       }, true);
 
+      // 3. GLOBAL KHMER / LATIN KEYBOARD DIGIT SUPPORT (Allows typing numbers even when Windows/Mac keyboard is in Khmer mode!)
+      const KHMER_DIG_MAP = {'០':'0','១':'1','២':'2','៣':'3','៤':'4','៥':'5','៦':'6','៧':'7','៨':'8','៩':'9'};
+      window.normalizeKhmerDigits = (s) => String(s == null ? '' : s).replace(/[០-៩]/g, c => KHMER_DIG_MAP[c] || c);
+      window.extractDigitFromKeyEvent = (ev) => {
+        if (ev.ctrlKey || ev.altKey || ev.metaKey) return '';
+        if (/^[0-9]$/.test(ev.key)) return ev.key;
+        if (KHMER_DIG_MAP[ev.key]) return KHMER_DIG_MAP[ev.key];
+        if (!ev.shiftKey && ev.code) {
+          const m = ev.code.match(/^(?:Digit|Numpad)([0-9])$/);
+          if (m) return m[1];
+        }
+        return '';
+      };
+
+      document.addEventListener('keydown', (ev) => {
+        const el = ev.target;
+        if (!el || el.tagName !== 'INPUT') return;
+        const isNumBox = el.type === 'number' || el.id === 'pinInputField' || el.inputMode === 'numeric';
+        if (!isNumBox) return;
+        // Let normal ASCII 0-9 pass natively without interfering
+        if (/^[0-9]$/.test(ev.key)) return;
+        const mapped = window.extractDigitFromKeyEvent(ev);
+        if (!mapped) return;
+        ev.preventDefault();
+        if (el.type === 'number') {
+          const selTxt = (window.getSelection ? window.getSelection().toString() : '');
+          const cur = String(el.value || '');
+          el.value = (selTxt && selTxt === cur) ? mapped : (cur + mapped);
+        } else {
+          const cur = String(el.value || '');
+          const maxL = el.maxLength > 0 ? el.maxLength : 999;
+          if (cur.length < maxL) {
+            try {
+              const s = el.selectionStart != null ? el.selectionStart : cur.length;
+              const e = el.selectionEnd != null ? el.selectionEnd : cur.length;
+              el.value = (cur.slice(0, s) + mapped + cur.slice(e)).slice(0, maxL);
+              el.setSelectionRange(s + 1, s + 1);
+            } catch (_) {
+              el.value = (cur + mapped).slice(0, maxL);
+            }
+          }
+        }
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      }, true);
+
+      // Also catch mobile/IME Khmer digits via beforeinput
+      document.addEventListener('beforeinput', (ev) => {
+        const el = ev.target;
+        if (!el || el.tagName !== 'INPUT') return;
+        if (el.type !== 'number' && el.id !== 'pinInputField') return;
+        if (ev.data && /[០-៩]/.test(ev.data)) {
+          ev.preventDefault();
+          const asc = window.normalizeKhmerDigits(ev.data).replace(/[^0-9]/g, '');
+          if (!asc) return;
+          el.value = String(el.value || '') + asc;
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }, true);
+
+      // Also normalize pasted Khmer digits inside number / PIN boxes
+      document.addEventListener('paste', (ev) => {
+        const el = ev.target;
+        if (!el || el.tagName !== 'INPUT') return;
+        if (el.type !== 'number' && el.id !== 'pinInputField') return;
+        const raw = (ev.clipboardData || window.clipboardData) ? (ev.clipboardData || window.clipboardData).getData('text') : '';
+        if (/[០-៩]/.test(raw)) {
+          ev.preventDefault();
+          const clean = window.normalizeKhmerDigits(raw).replace(/[^0-9.\-]/g, '');
+          el.value = clean;
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }, true);
+
       // 2. Automatically wrap window.fetch so EVERY POST /api/* action shows the white frosted overlay!
       const prevFetch = window.fetch.bind(window);
       window.fetch = async function(input, init) {
@@ -2852,10 +2975,171 @@
         </tbody>`;
     }
 
+    const GIFT_PACKAGE_PRESETS = [
+      { id: 'kny',     icon: '🎊', label: 'ចូលឆ្នាំខ្មែរ (Khmer New Year)', defaultAmt: 20 },
+      { id: 'cny',     icon: '🏮', label: 'ចូលឆ្នាំចិន (Chinese New Year)', defaultAmt: 15 },
+      { id: 'pchum',   icon: '🙏', label: 'ភ្ជុំបិណ្ឌ (Pchum Ben)',        defaultAmt: 20 },
+      { id: 'water',   icon: '🚣', label: 'អុំទូក (Water Festival)',       defaultAmt: 10 },
+      { id: 'bday',    icon: '🎂', label: 'កាដូថ្ងៃខួបកំណើត (Birthday)',    defaultAmt: 15 },
+      { id: 'star',    icon: '🏆', label: 'បុគ្គលិកឆ្នើមប្រចាំខែ (KPI)',    defaultAmt: 15 },
+      { id: 'custom',  icon: '✨', label: 'កាដូឱកាសពិសេសផ្សេងៗ',           defaultAmt: 10, isCustom: true }
+    ];
+
+    function renderGiftPackagesGrid(containerId, prefix, savedList = [], onChangeFnName = 'onPmGiftChange') {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      const savedMap = {};
+      (Array.isArray(savedList) ? savedList : []).forEach(p => { if (p && p.id) savedMap[p.id] = p; });
+      box.innerHTML = GIFT_PACKAGE_PRESETS.map(p => {
+        const hit = savedMap[p.id];
+        const checked = Boolean(hit);
+        const amt = hit && hit.amount != null ? Number(hit.amount) : p.defaultAmt;
+        const customLbl = hit && hit.customLabel ? hit.customLabel : '';
+        return `<div style="display:flex;flex-direction:column;gap:5px;padding:7px 9px;border-radius:10px;border:1.5px solid ${checked ? '#f59e0b' : 'var(--border)'};background:${checked ? 'rgba(245,158,11,.16)' : 'var(--surface)'};">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;font-weight:700;flex:1;min-width:0;">
+              <input id="${prefix}_chk_${p.id}" type="checkbox" ${checked ? 'checked' : ''} onchange="${onChangeFnName}()" style="width:16px;height:16px;accent-color:#f59e0b;cursor:pointer;" />
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(p.label)}">${p.icon} ${esc(p.label.split(' (')[0])}</span>
+            </label>
+            <div style="display:flex;align-items:center;gap:2px;flex-shrink:0;">
+              <span class="muted" style="font-size:11px;">$</span>
+              <input id="${prefix}_amt_${p.id}" type="number" min="0" step="1" value="${amt}" oninput="${onChangeFnName}()" style="width:58px;padding:3px 5px;font-size:12px;font-weight:700;text-align:center;" />
+            </div>
+          </div>
+          ${p.isCustom ? `<input id="${prefix}_lbl_${p.id}" type="text" value="${esc(customLbl)}" placeholder="ឈ្មោះឱកាស (ឧ. បុណ្យឯករាជ្យ)..." oninput="${onChangeFnName}()" style="width:100%;padding:4px 7px;font-size:11.5px;" />` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    function readSelectedGiftPackages(prefix) {
+      const selected = [];
+      let total = 0;
+      GIFT_PACKAGE_PRESETS.forEach(p => {
+        const chk = document.getElementById(`${prefix}_chk_${p.id}`);
+        const amtEl = document.getElementById(`${prefix}_amt_${p.id}`);
+        if (chk && chk.checked) {
+          const amount = Math.max(0, Number((amtEl && amtEl.value) || 0));
+          const lblEl = p.isCustom ? document.getElementById(`${prefix}_lbl_${p.id}`) : null;
+          const customLabel = lblEl ? lblEl.value.trim() : '';
+          const shortTitle = customLabel || p.label.split(' (')[0];
+          selected.push({ id: p.id, icon: p.icon, label: shortTitle, customLabel, amount });
+          total += amount;
+        }
+      });
+      return { selected, total: Math.round(total * 100) / 100 };
+    }
+
+    function buildGiftNoteSummary(selected) {
+      if (!selected || !selected.length) return '';
+      return '🎁 កាដូ៖ ' + selected.map(s => `${s.label} ($${s.amount})`).join(' + ');
+    }
+
+    function mergeGiftIntoNote(existingNote, giftSummary) {
+      const stripped = String(existingNote || '').replace(/\s*\|\s*🎁 កាដូ៖[^|]*/g, '').replace(/^🎁 កាដូ៖[^|]*(?:\s*\|\s*)?/g, '').trim();
+      if (!giftSummary) return stripped;
+      return stripped ? `${stripped} | ${giftSummary}` : giftSummary;
+    }
+
+    function onPmGiftChange() {
+      const { selected, total } = readSelectedGiftPackages('pmGift');
+      const badge = document.getElementById('pmGiftTotalBadge');
+      if (badge) badge.textContent = `កាដូសរុប៖ ${fmtUsd(total)}`;
+      // Highlight checked boxes cleanly
+      GIFT_PACKAGE_PRESETS.forEach(p => {
+        const chk = document.getElementById(`pmGift_chk_${p.id}`);
+        const card = chk && chk.closest('div[style*="border-radius:10px"]');
+        if (card) {
+          card.style.borderColor = chk.checked ? '#f59e0b' : 'var(--border)';
+          card.style.background = chk.checked ? 'rgba(245,158,11,.16)' : 'var(--surface)';
+        }
+      });
+      document.getElementById('pmBonus').value = total;
+      const noteEl = document.getElementById('pmNote');
+      if (noteEl) noteEl.value = mergeGiftIntoNote(noteEl.value, buildGiftNoteSummary(selected));
+      previewPayrollCalc();
+    }
+
+    function onBulkGiftChange() {
+      const { total } = readSelectedGiftPackages('bkGift');
+      const b = document.getElementById('bulkGiftSumBadge');
+      if (b) b.textContent = `សរុប/នាក់៖ ${fmtUsd(total)}`;
+      GIFT_PACKAGE_PRESETS.forEach(p => {
+        const chk = document.getElementById(`bkGift_chk_${p.id}`);
+        const card = chk && chk.closest('div[style*="border-radius:10px"]');
+        if (card) {
+          card.style.borderColor = chk.checked ? '#f59e0b' : 'var(--border)';
+          card.style.background = chk.checked ? 'rgba(245,158,11,.16)' : 'var(--surface)';
+        }
+      });
+    }
+
+    function openBulkGiftModal() {
+      if (!STATE || !STATE.month) return;
+      renderGiftPackagesGrid('bulkGiftPkgGrid', 'bkGift', [], 'onBulkGiftChange');
+      onBulkGiftChange();
+      const recs = STATE.month.records || [];
+      const eg = document.getElementById('bulkGiftEmpGrid');
+      if (eg) {
+        eg.innerHTML = recs.map(r => `
+          <label style="display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;border:1px solid var(--border);background:var(--surface);cursor:pointer;">
+            <input class="bk-gift-emp" type="checkbox" value="${esc(r.empId)}" checked style="width:16px;height:16px;accent-color:#22c55e;" />
+            ${empAvatarHtml(r.empId, 28)}
+            <div style="min-width:0;line-height:1.25;">
+              <div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(resolveCanonicalEmp(r.empId)?.name || r.name)}</div>
+              <div class="muted" style="font-size:10.5px;">${esc(r.empId)} · លើកទឹកចិត្តបច្ចុប្បន្ន ${fmtUsd(r.bonus)}</div>
+            </div>
+          </label>`).join('');
+      }
+      document.getElementById('giftBulkModal').classList.remove('hidden');
+    }
+
+    function toggleAllBulkGiftEmps(checked) {
+      document.querySelectorAll('.bk-gift-emp').forEach(el => { el.checked = checked; });
+    }
+
+    async function applyBulkGiftPackages() {
+      const { selected, total } = readSelectedGiftPackages('bkGift');
+      if (!selected.length || total <= 0) return toast('⚠ សូមធីកជ្រើសកញ្ចប់កាដូយ៉ាងតិច ១ ជាមុនសិន!');
+      const empIds = Array.from(document.querySelectorAll('.bk-gift-emp:checked')).map(el => el.value);
+      if (!empIds.length) return toast('⚠ សូមជ្រើសបុគ្គលិកយ៉ាងតិច ១ នាក់!');
+      const addMode = document.getElementById('bulkGiftModeAdd').checked;
+      const giftSummary = buildGiftNoteSummary(selected);
+
+      if (window.showGlobalLoader) window.showGlobalLoader(`🎁 កំពុងបញ្ចូលកញ្ចប់កាដូ (${fmtUsd(total)}/នាក់) ជូនបុគ្គលិក ${empIds.length} នាក់...`);
+      try {
+        let okCnt = 0;
+        for (const eid of empIds) {
+          const orig = (STATE.month.records || []).find(x => x.empId === eid);
+          if (!orig) continue;
+          const prevBonus = addMode ? Number(orig.bonus || 0) : 0;
+          const prevPkgs = addMode && Array.isArray(orig.bonusPackages) ? orig.bonusPackages : [];
+          const mergedPkgs = prevPkgs.filter(p => !selected.some(s => s.id === p.id)).concat(selected);
+          const rec = {
+            ...orig,
+            bonus: Math.round((prevBonus + total) * 100) / 100,
+            bonusPackages: mergedPkgs,
+            note: mergeGiftIntoNote(orig.note, buildGiftNoteSummary(mergedPkgs))
+          };
+          const res = await fetch('/api/payroll/save', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ monthKey: CURRENT_MONTH, record: rec })
+          });
+          const d = await res.json();
+          if (d && d.ok) okCnt++;
+        }
+        closeModal('giftBulkModal');
+        toast(`🎁 បានបញ្ចូលកញ្ចប់កាដូ (${giftSummary}) ជូនបុគ្គលិក ${okCnt} នាក់ជោគជ័យ!`);
+        await loadState(CURRENT_MONTH);
+      } finally {
+        if (window.hideGlobalLoader) window.hideGlobalLoader();
+      }
+    }
+
     function openPayrollModal(empId) {
       const r = STATE.month.records.find(x => x.empId === empId);
       if (!r) return;
-      document.getElementById('pmTitle').textContent = `កែប្រែប្រាក់ខែ៖ ${r.name} (${r.empId})`;
+      const cEmp = resolveCanonicalEmp(r.empId);
+      document.getElementById('pmTitle').textContent = `កែប្រែប្រាក់ខែ៖ ${(cEmp && cEmp.name) || r.name} (${r.empId})`;
       document.getElementById('pmEmpId').value = r.empId;
       document.getElementById('pmBase').value = r.baseSalary;
       document.getElementById('pmDays').value = r.workingDays;
@@ -2875,6 +3159,10 @@
       document.getElementById('pmEndDate').value = r.prorateEndDate || '';
       document.getElementById('pmProrateOff').value = r.prorateOffDays || 0;
       document.getElementById('pmWorkedDays').value = r.workedDays != null ? r.workedDays : '';
+      renderGiftPackagesGrid('pmGiftPackagesGrid', 'pmGift', r.bonusPackages || [], 'onPmGiftChange');
+      const gCur = readSelectedGiftPackages('pmGift');
+      const gBadge = document.getElementById('pmGiftTotalBadge');
+      if (gBadge) gBadge.textContent = `កាដូសរុប៖ ${fmtUsd(gCur.total)}`;
       toggleProrateFields();
       previewPayrollCalc();
       document.getElementById('payrollModal').classList.remove('hidden');
@@ -3003,6 +3291,7 @@
         roomPay: Number(document.getElementById('pmRoom').value || 0),
         cookPay: Number(document.getElementById('pmCook').value || 0),
         bonus: Number(document.getElementById('pmBonus').value || 0),
+        bonusPackages: readSelectedGiftPackages('pmGift').selected,
         leaveDays: Number(document.getElementById('pmLeave').value || 0),
         absenceDays: Number(document.getElementById('pmAbs').value || 0),
         otherDeduction: Number(document.getElementById('pmOtherDed').value || 0),
@@ -5004,7 +5293,8 @@
       openPinModal(cb, desc);
     }
     function submitPinVerify() {
-      const val = (document.getElementById('pinInputField').value || '').trim();
+      const rawVal = (document.getElementById('pinInputField').value || '').trim();
+      const val = window.normalizeKhmerDigits ? window.normalizeKhmerDigits(rawVal) : rawVal;
       if (val !== getAdminPin()) {
         toast('❌ លេខកូដ PIN មិនត្រឹមត្រូវទេ! (លំនាំដើម 1111)');
         document.getElementById('pinInputField').value = '';
@@ -5067,7 +5357,8 @@
     window.addEventListener('keydown', (ev) => {
       const gate = document.getElementById('loginPinGate');
       if (!gate || gate.style.display === 'none') return;
-      if (/^[0-9]$/.test(ev.key)) { ev.preventDefault(); gatePinKey(ev.key); }
+      const dig = window.extractDigitFromKeyEvent ? window.extractDigitFromKeyEvent(ev) : (/^[0-9]$/.test(ev.key) ? ev.key : '');
+      if (dig) { ev.preventDefault(); gatePinKey(dig); }
       else if (ev.key === 'Backspace') { ev.preventDefault(); gatePinBack(); }
       else if (ev.key === 'Escape') { ev.preventDefault(); gatePinClear(); }
     });
@@ -5755,10 +6046,15 @@
       if (!rm.days[dk]) rm.days[dk] = {};
       if (!rm.days[dk][empId]) rm.days[dk][empId] = { rooms: 0, cook: 0 };
       rm.days[dk][empId].rooms = Math.max(0, parseInt(val || '0', 10) || 0);
-      renderRoomsSummariesAndTotals();
+      renderRoomsSummariesAndTotals(fromQuick);
       if (fromQuick) {
         const gridInp = document.getElementById(`rmCell_${day}_${empId}`);
         if (gridInp) gridInp.value = rm.days[dk][empId].rooms || '';
+        const qInfo = document.getElementById(`rmQuickInfo_${empId}`);
+        if (qInfo) {
+          const spQ = calcRoomSplit(rm.days[dk][empId].rooms, rm);
+          qInfo.innerHTML = spQ.tot > 0 ? `${spQ.b}×${rm.rateBase} + ${spQ.ex}×${rm.rateExtra} = <b>${spQ.riel.toLocaleString()}៛</b>` : 'វាយចំនួនបន្ទប់ថ្ងៃនេះ';
+        }
       } else {
         const qDay = document.getElementById('rmQuickDay') && document.getElementById('rmQuickDay').value;
         if (String(qDay) === dk) {
@@ -5793,13 +6089,13 @@
           <div class="row between" style="gap:8px;">
             <input id="rmQuick_${esc(e.empId)}" type="number" min="0" max="99" placeholder="0 បន្ទប់" value="${cur || ''}"
               oninput="setRoomCell(${day}, '${esc(e.empId)}', this.value, true)" style="width:110px;font-weight:700;text-align:center;" />
-            <span class="muted" style="font-size:11.5px;">${sp.tot > 0 ? `${sp.b}×${rm.rateBase} + ${sp.ex}×${rm.rateExtra} = <b>${sp.riel.toLocaleString()}៛</b>` : 'វាយចំនួនបន្ទប់ថ្ងៃនេះ'}</span>
+            <span id="rmQuickInfo_${esc(e.empId)}" class="muted" style="font-size:11.5px;">${sp.tot > 0 ? `${sp.b}×${rm.rateBase} + ${sp.ex}×${rm.rateExtra} = <b>${sp.riel.toLocaleString()}៛</b>` : 'វាយចំនួនបន្ទប់ថ្ងៃនេះ'}</span>
           </div>
         </div>`;
       }).join('');
     }
 
-    function renderRoomsSummariesAndTotals() {
+    function renderRoomsSummariesAndTotals(skipQuickRebuild = false) {
       if (!STATE) return;
       const rm = getMonthRoomState();
       const emps = getRoomEmployees();
@@ -5853,7 +6149,7 @@
             ${totals.map(t => `<td class="text-center num" style="font-size:14px;">${fmtUsd(t.usd)}</td>`).join('')}
           </tr>`;
       }
-      renderRoomQuickInputs();
+      if (!skipQuickRebuild) renderRoomQuickInputs();
     }
 
     function renderRoomsTab(keepDraft = false) {
