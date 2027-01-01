@@ -260,6 +260,65 @@
     .n8n-port.out { right: -6px; border-color: #ff6d5a; }
     .n8n-icon { width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; shrink: 0; }
     .n8n-tag { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.08); color: #cbd5e1; }
+    /* GLOBAL FROSTED WHITE LOADING OVERLAY (ANTI-DOUBLE-CLICK SCREEN BLOCKER) */
+    #globalLoadingOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: wait;
+      pointer-events: all;
+      user-select: none;
+    }
+    #globalLoadingOverlay.active {
+      display: flex;
+      animation: fadeOverlayIn .15s ease-out;
+    }
+    @keyframes fadeOverlayIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes nbSpin { to { transform: rotate(360deg); } }
+    .glo-card {
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #2563eb;
+      border-radius: 22px;
+      padding: 26px 32px;
+      min-width: 280px;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22), 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+    .glo-spinner {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 5px solid #dbeafe;
+      border-top-color: #2563eb;
+      border-right-color: #d4af37;
+      animation: nbSpin 0.78s linear infinite;
+    }
+    .glo-title { font-size: 16px; font-weight: 800; color: #1e3a8a; margin-bottom: 5px; }
+    .glo-sub { font-size: 13px; color: #475569; font-weight: 600; line-height: 1.5; }
+    .glo-hint { font-size: 11px; color: #94a3b8; margin-top: 8px; }
+    .emp-cell-wrap { display: inline-flex; align-items: center; gap: 9px; text-align: left; }
+    .emp-cell-avatar {
+      width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+      border: 1.5px solid var(--info); flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,.22); cursor: pointer;
+    }
+    .emp-cell-initials {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;
+      border: 1.5px solid rgba(212,175,55,.65);
+    }
     #printMount { display: none; }
     @media print {
       body { background: #fff !important; color: #000 !important; background-image: none !important; }
@@ -328,7 +387,7 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.2</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.3</span></div>
           </div>
         </div>
         <div class="row">
@@ -1599,6 +1658,16 @@
   <div id="printMount"></div>
   <div id="toast" class="toast hidden"></div>
 
+  <!-- GLOBAL FROSTED WHITE LOADING OVERLAY (BLOCKS DUPLICATE CLICKS ACROSS ENTIRE SYSTEM) -->
+  <div id="globalLoadingOverlay" class="no-print" aria-live="polite" aria-busy="true">
+    <div class="glo-card">
+      <div class="glo-spinner"></div>
+      <div id="gloTitle" class="glo-title">⏳ កំពុងដំណើរការ...</div>
+      <div id="gloMsg" class="glo-sub">សូមរង់ចាំបន្តិច ប្រព័ន្ធកំពុងរក្សាទុក និងធ្វើសមកាលកម្មទិន្នន័យ</div>
+      <div class="glo-hint">🔒 កំពុងការពារកុំឲ្យចុចស្ទួន — សូមកុំបិទទំព័រនេះ</div>
+    </div>
+  </div>
+
     <script>
     // =========================================================================
     // NISSAY BOUTIQUE GITHUB PAGES CLOUD ADAPTER (ZERO SECRETS + 24/7 APPS SCRIPT)
@@ -1927,6 +1996,10 @@
           const i = db.employees.findIndex(x=>x.empId===e.empId);
           if (i>=0) { const old=db.employees[i]; if (!e.photo) e.photo=old.photo||''; if (!e.boundDeviceId) e.boundDeviceId=old.boundDeviceId||''; if (!e.boundDeviceLabel) e.boundDeviceLabel=old.boundDeviceLabel||''; db.employees[i]=e; }
           else db.employees.push(e);
+          Object.keys(db.months||{}).forEach(mk=>{ (db.months[mk].records||[]).forEach(r=>{ if(r.empId===e.empId){ if(e.name) r.name=e.name; if(e.gender) r.gender=e.gender; if(r.paidStatus!=='បានបើករួច'){ if(e.role) r.role=e.role; if(e.shift) r.shift=e.shift; } } }); });
+          (db.attendanceLogs||[]).forEach(a=>{ if(a.empId===e.empId && e.name) a.name=e.name; });
+          (db.hrKpiLogs||[]).forEach(k=>{ if(k.empId===e.empId && e.name) k.empName=e.name; });
+          (db.hrRaises||[]).forEach(rz=>{ if(rz.empId===e.empId && e.name) rz.empName=e.name; });
           saveLocalDb(db); return jsonResp({ ok:true, employee:e });
         }
         if (path === '/api/employees/reset-device') {
@@ -1977,6 +2050,113 @@
     })();
   </script>
   <script>
+    // =========================================================================
+    // GLOBAL ANTI-DOUBLE-CLICK + FROSTED WHITE LOADING OVERLAY ENGINE
+    // =========================================================================
+    (function initGlobalAntiDoubleClick() {
+      let busyCount = 0;
+      let safetyTimer = null;
+      const ROUTE_LABELS = {
+        '/api/payroll/save': '💾 កំពុងរក្សាទុក និងគណនាប្រាក់ខែឡើងវិញ...',
+        '/api/payroll/toggle-paid': '💰 កំពុងអាប់ដេតស្ថានភាពបើកប្រាក់ខែ & ផ្ញើរូប Payslip...',
+        '/api/payroll/delete-row': '🗑 កំពុងដកបុគ្គលិកចេញពីតារាងប្រាក់ខែ...',
+        '/api/payroll/delete-month': '🗑 កំពុងលុបតារាងប្រាក់ខែសាកល្បង...',
+        '/api/payroll/create-month': '📅 កំពុងបង្កើតតារាងប្រាក់ខែថ្មី...',
+        '/api/payroll/sync-active-staff': '🔄 កំពុងបន្ថែមបុគ្គលិកសកម្មចូលតារាងប្រាក់ខែ...',
+        '/api/employees/save': '👤 កំពុងរក្សាទុកប្រវត្តិរូបបុគ្គលិក & រូបភាព...',
+        '/api/employees/status': '🔄 កំពុងប្តូរស្ថានភាពបុគ្គលិក...',
+        '/api/employees/renumber': '🔢 កំពុងរៀបអត្តលេខបុគ្គលិកតគ្នាគ្រប់ខែ...',
+        '/api/employees/reset-device': '🔓 កំពុងដោះភ្ជាប់ទូរស័ព្ទបុគ្គលិក...',
+        '/api/ocr/idcard': '🪪 កំពុងស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Cloud Vision...',
+        '/api/rooms/save': '🛏 កំពុងរក្សាទុកតារាងរាប់បន្ទប់ & បូកចូលប្រាក់ខែ...',
+        '/api/do/save': '📅 កំពុងរក្សាទុកតារាង DO/សុំច្បាប់ & គណនាប្រាក់ខែ...',
+        '/api/do/send-group': '✈ កំពុងផ្ញើរូបតារាងផ្ទៀងផ្ទាត់ DO ចូលគ្រុប Telegram...',
+        '/api/attendance/checkin': '⚡ កំពុងកត់ត្រាវត្តមាន & ផ្ញើចូលគ្រុប Telegram...',
+        '/api/attendance/delete': '🗑 កំពុងលុបកំណត់ត្រាវត្តមាន...',
+        '/api/telegram/send-payslip': '🧾 កំពុងផ្ញើរូបភាពប័ណ្ណប្រាក់ខែតាម Telegram...',
+        '/api/telegram/sync-chats': '✈ កំពុងផ្ទៀងផ្ទាត់គណនី Telegram បុគ្គលិក...',
+        '/api/hr/kpi/save': '📊 កំពុងរក្សាទុកពិន្ទុវាយតម្លៃ KPI...',
+        '/api/hr/raise/save': '📝 កំពុងរក្សាទុកលិខិតដំឡើងប្រាក់ខែ...',
+        '/api/hr/setup-daily-trigger': '🎂 កំពុងបើកប្រព័ន្ធជូនពរស្វ័យប្រវត្តិ ២៤/៧...',
+        '/api/hr/check-celebrations': '🎂 កំពុងពិនិត្យថ្ងៃខួបកំណើត និងខួបការងារ...',
+        '/api/sync/cloud': '☁️ កំពុង Sync ទិន្នន័យទាំងអស់ចូល Google Sheet...',
+        '/api/sync/pos': '🔗 កំពុងបញ្ជូនចំណាយប្រាក់ខែទៅប្រព័ន្ធ POS...',
+        '/api/backup/drive-save': '☁️ កំពុងរក្សាទុក Backup ចូល Google Drive...',
+        '/api/backup/restore': '♻️ កំពុងស្តារទិន្នន័យ Backup ទាំងអស់...',
+        '/api/config': '⚙️ កំពុងរក្សាទុកការកំណត់ប្រព័ន្ធ...',
+        '/api/logo/save': '🎨 កំពុងរក្សាទុកឡូហ្គោថ្មី...',
+        '/api/signature/save': '✍ កំពុងរក្សាទុកហត្ថលេខាប្រធាន...',
+        '/api/background/save': '🖼 កំពុងរក្សាទុករូបផ្ទៃខាងក្រោយ...'
+      };
+
+      function showGlobalLoader(msg, title) {
+        busyCount++;
+        const ov = document.getElementById('globalLoadingOverlay');
+        if (ov) {
+          const tEl = document.getElementById('gloTitle');
+          const mEl = document.getElementById('gloMsg');
+          if (tEl && title) tEl.textContent = title;
+          else if (tEl) tEl.textContent = '⏳ កំពុងដំណើរការ...';
+          if (mEl) mEl.textContent = msg || 'សូមរង់ចាំបន្តិច ប្រព័ន្ធកំពុងដំណើរការ';
+          ov.classList.add('active');
+        }
+        clearTimeout(safetyTimer);
+        safetyTimer = setTimeout(() => { busyCount = 0; const o = document.getElementById('globalLoadingOverlay'); if (o) o.classList.remove('active'); }, 45000);
+      }
+
+      function hideGlobalLoader() {
+        busyCount = Math.max(0, busyCount - 1);
+        if (busyCount === 0) {
+          clearTimeout(safetyTimer);
+          const ov = document.getElementById('globalLoadingOverlay');
+          if (ov) ov.classList.remove('active');
+        }
+      }
+
+      window.showGlobalLoader = showGlobalLoader;
+      window.hideGlobalLoader = hideGlobalLoader;
+      window.isGlobalBusy = () => busyCount > 0;
+
+      // 1. Block ALL clicks while loading overlay is active + 350ms anti-double-tap guard on action buttons
+      document.addEventListener('click', (ev) => {
+        if (busyCount > 0) {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          return false;
+        }
+        const btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+        if (!btn) return;
+        const skipDebounce = btn.id && (btn.id.startsWith('doCell_') || btn.id === 'themeToggleBtn') ||
+          btn.classList.contains('gate-key') || btn.closest('#loginPinGate') || btn.closest('#pinModal');
+        if (skipDebounce) return;
+        const now = Date.now();
+        const last = Number(btn.dataset.lastClickTs || 0);
+        if (now - last < 420) {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          return false;
+        }
+        btn.dataset.lastClickTs = String(now);
+      }, true);
+
+      // 2. Automatically wrap window.fetch so EVERY POST /api/* action shows the white frosted overlay!
+      const prevFetch = window.fetch.bind(window);
+      window.fetch = async function(input, init) {
+        const urlStr = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+        const method = ((init && init.method) || 'GET').toUpperCase();
+        const isApiPost = urlStr.startsWith('/api/') && method === 'POST';
+        if (!isApiPost) return prevFetch(input, init);
+        const pathKey = urlStr.split('?')[0];
+        const msg = ROUTE_LABELS[pathKey] || '⏳ កំពុងរក្សាទុក និងធ្វើសមកាលកម្មទិន្នន័យ...';
+        showGlobalLoader(msg);
+        try {
+          return await prevFetch(input, init);
+        } finally {
+          hideGlobalLoader();
+        }
+      };
+    })();
+
     let STATE = null;
     let CURRENT_MONTH = null;
     let CAPTURED_SELFIE = "";
@@ -1987,6 +2167,25 @@
     const fmtUsd = (n) => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     const initials = (name) => (String(name || '?').trim().split(/\s+/).map(w => w[0]).slice(0,2).join('') || 'NB');
+    function empAvatarHtml(empOrId, size = 34) {
+      const e = (typeof empOrId === 'string')
+        ? ((STATE && STATE.employees) || []).find(x => x.empId === empOrId)
+        : empOrId;
+      const eid = (e && e.empId) || (typeof empOrId === 'string' ? empOrId : '');
+      const nm = (e && e.name) || eid || 'NB';
+      const clickAttr = eid ? `onclick="event.stopPropagation();openIdCard('${esc(eid)}')" title="ចុចមើលប្រវត្តិរូប ${esc(nm)}"` : '';
+      if (e && e.photo) {
+        return `<img class="emp-cell-avatar" src="${esc(e.photo)}" alt="${esc(nm)}" style="width:${size}px;height:${size}px;" ${clickAttr} />`;
+      }
+      return `<span class="emp-cell-initials" style="width:${size}px;height:${size}px;font-size:${Math.max(10, Math.round(size * 0.36))}px;" ${clickAttr}>${esc(initials(nm))}</span>`;
+    }
+    function empNameCellHtml(empOrId, fallbackName, extraHtml = '', size = 34) {
+      const e = (typeof empOrId === 'string')
+        ? ((STATE && STATE.employees) || []).find(x => x.empId === empOrId)
+        : empOrId;
+      const nm = (e && e.name) || fallbackName || '';
+      return `<div class="emp-cell-wrap">${empAvatarHtml(e || empOrId, size)}<div style="min-width:0;line-height:1.32;"><strong>${esc(nm)}</strong>${extraHtml || ''}</div></div>`;
+    }
     const EMP_STATUSES = ['កំពុងធ្វើការ', 'ជិតឈប់', 'ជិតបញ្ឈប់', 'ឈប់ហើយ'];
     const normStatus = (st) => (st === 'ឈប់ធ្វើការ' ? 'ឈប់ហើយ' : (st || 'កំពុងធ្វើការ'));
     const isWorkingStatus = (st) => { const s = normStatus(st); return s === 'កំពុងធ្វើការ' || s === 'ជិតឈប់' || s === 'ជិតបញ្ឈប់'; };
@@ -2621,7 +2820,7 @@
             const stTag = empSt !== 'កំពុងធ្វើការ' ? ` <span class="badge ${statusBadgeClass(empSt)}" style="font-size:10px;">${statusIcon(empSt)} ${esc(empSt)}</span>` : '';
             return `<tr>
               <td class="num">${esc(r.empId)}</td>
-              <td><strong>${esc(r.name)}</strong>${stTag}${r.isProrated ? ' <span class="badge badge-warn">មិនពេញខែ</span>' : ''}${r.note ? `<div class="muted">${esc(r.note)}</div>` : ''}</td>
+              <td>${empNameCellHtml(empObj || r.empId, r.name, `${stTag}${r.isProrated ? ' <span class="badge badge-warn">មិនពេញខែ</span>' : ''}${r.note ? `<div class="muted" style="font-size:11px;">${esc(r.note)}</div>` : ''}`, 36)}</td>
               <td>${esc(r.role)}</td>
               <td><span class="badge">${esc(r.shift)}</span></td>
               <td class="text-right num">${fmtUsd(r.baseSalary)}</td>
@@ -4539,7 +4738,7 @@
         <tbody>
           ${emps.map(e => `<tr>
             <td class="num">${esc(e.empId)}</td>
-            <td><div class="row" style="gap:8px;flex-wrap:nowrap;">${e.photo ? `<img class="avatar" style="width:30px;height:30px;" src="${e.photo}"/>` : `<div class="avatar" style="width:30px;height:30px;font-size:11px;">${esc(initials(e.name))}</div>`}<div><strong>${esc(e.name)}</strong>${e.nameEn ? `<div class="muted" style="font-size:10.5px;">${esc(e.nameEn)}</div>` : ''}${e.nationalId ? `<div class="muted" style="font-size:10px;">ID: ${esc(e.nationalId)}</div>` : ''}</div></div></td>
+            <td>${empNameCellHtml(e, e.name, `${e.nameEn ? `<div class="muted" style="font-size:10.5px;">${esc(e.nameEn)}</div>` : ''}${e.nationalId ? `<div class="muted" style="font-size:10px;">ID: ${esc(e.nationalId)}</div>` : ''}`, 36)}</td>
             <td>${esc(e.role)}</td><td>${esc(e.shift)}</td>
             <td>
               ${e.telegramUsername ? `<span class="badge badge-info">@${esc(String(e.telegramUsername).replace(/^@/,''))}</span>` : '<span class="muted">មិនទាន់ដាក់</span>'}
@@ -5267,7 +5466,7 @@
         cardsEl.innerHTML = totals.map(t => `
           <div class="subcard" style="padding:10px;border-color:${t.cutUsd > 0 ? 'rgba(239,68,68,.45)' : (t.unusedDoPay > 0 ? 'rgba(34,197,94,.45)' : 'var(--border)')};">
             <div class="row between" style="margin-bottom:4px;">
-              <strong>${esc(t.emp.name)} <span class="muted">(${esc(t.emp.empId)})</span></strong>
+              ${empNameCellHtml(t.emp, t.emp.name, `<div class="muted" style="font-size:10.5px;">${esc(t.emp.empId)}</div>`, 32)}
               <span class="badge ${t.unusedDoPay > 0 ? 'badge-ok' : 'badge-info'}">DO: ${t.doDays}/${t.freeDays}</span>
             </div>
             <div style="font-size:11.5px;line-height:1.55;">
@@ -5328,7 +5527,7 @@
         <thead>
           <tr>
             <th style="position:sticky;left:0;z-index:2;background:var(--surface-2);">ថ្ងៃទី</th>
-            ${emps.map(e => `<th class="text-center" style="min-width:96px;">${esc(e.name)}<br/><span class="muted" style="font-weight:400;font-size:10.5px;">${esc(e.empId)} · វេន${esc(e.shift)}</span></th>`).join('')}
+            ${emps.map(e => `<th class="text-center" style="min-width:104px;"><div style="display:flex;flex-direction:column;align-items:center;gap:4px;">${empAvatarHtml(e, 34)}<div>${esc(e.name)}</div><span class="muted" style="font-weight:400;font-size:10.5px;">${esc(e.empId)} · វេន${esc(e.shift)}</span></div></th>`).join('')}
           </tr>
         </thead>
         <tbody>${bodyRows}</tbody>
@@ -5587,9 +5786,8 @@
         const cur = Number((dm[e.empId] && dm[e.empId].rooms) || 0);
         const sp = calcRoomSplit(cur, rm);
         return `<div class="subcard" style="padding:10px;">
-          <div class="row between" style="margin-bottom:4px;">
-            <strong style="font-size:13px;">${esc(e.name)}</strong>
-            <span class="badge">${esc(e.empId)} · វេន${esc(e.shift)}</span>
+          <div class="row between" style="margin-bottom:6px;">
+            ${empNameCellHtml(e, e.name, `<div class="muted" style="font-size:10.5px;">${esc(e.empId)} · វេន${esc(e.shift)}</div>`, 32)}
           </div>
           <div class="row between" style="gap:8px;">
             <input id="rmQuick_${esc(e.empId)}" type="number" min="0" max="99" placeholder="0 បន្ទប់" value="${cur || ''}"
@@ -5625,8 +5823,8 @@
       if (cardsEl) {
         cardsEl.innerHTML = totals.map(t => `
           <div class="subcard" style="border-color:${t.usd > 0 ? 'rgba(34,197,94,.55)' : 'var(--border)'};">
-            <div class="row between" style="margin-bottom:4px;">
-              <strong>${esc(t.emp.name)} <span class="muted">(${esc(t.emp.empId)})</span></strong>
+            <div class="row between" style="margin-bottom:6px;">
+              ${empNameCellHtml(t.emp, t.emp.name, `<div class="muted" style="font-size:10.5px;">${esc(t.emp.empId)}</div>`, 34)}
               <span class="badge badge-ok" style="font-size:13px;font-weight:700;">${fmtUsd(t.usd)}</span>
             </div>
             <div class="muted" style="font-size:12px;">
@@ -5707,7 +5905,7 @@
         <thead>
           <tr>
             <th style="position:sticky;left:0;z-index:2;background:var(--bg2);">ថ្ងៃទី</th>
-            ${emps.map(e => `<th class="text-center">${esc(e.name)}<br/><span class="muted" style="font-weight:400;font-size:11px;">${esc(e.empId)} · វេន${esc(e.shift)}</span></th>`).join('')}
+            ${emps.map(e => `<th class="text-center"><div style="display:flex;flex-direction:column;align-items:center;gap:4px;">${empAvatarHtml(e, 34)}<div>${esc(e.name)}</div><span class="muted" style="font-weight:400;font-size:11px;">${esc(e.empId)} · វេន${esc(e.shift)}</span></div></th>`).join('')}
           </tr>
         </thead>
         <tbody>${bodyRows}</tbody>
@@ -5931,7 +6129,7 @@
             const sched = (e.workStartTime && e.workEndTime) ? `${e.workStartTime}–${e.workEndTime}` : (e.shift === 'យប់' ? '19:00–07:00' : '07:00–19:00');
             return `<tr>
               <td class="num">${esc(e.empId)}</td>
-              <td><strong>${esc(e.name)}</strong></td>
+              <td>${empNameCellHtml(e, e.name, '', 34)}</td>
               <td>${esc(e.role)}</td>
               <td><span class="badge">${esc(e.shift)} · ${sched}</span></td>
               <td>${e.telegramUsername ? `<span class="badge badge-ok">✓ @${esc(String(e.telegramUsername).replace(/^@/,''))}</span>` : '<span class="badge badge-warn">មិនទាន់ដាក់ @username</span>'}</td>
@@ -5975,7 +6173,7 @@
             const totMin = el.reduce((a, b) => a + Number(b.lateMinutes || 0), 0);
             return `<tr>
               <td class="num">${esc(e.empId)}</td>
-              <td><strong>${esc(e.name)}</strong></td>
+              <td>${empNameCellHtml(e, e.name, '', 34)}</td>
               <td>${esc(e.shift)}</td>
               <td class="text-right num">${el.length} ដង</td>
               <td class="text-right num" style="color:#0ea5e9;font-weight:600;">${onTime}</td>
@@ -5992,7 +6190,7 @@
         <thead><tr><th>ថ្ងៃ/ម៉ោង</th><th>បុគ្គលិក</th><th>វេន</th><th>សកម្មភាព</th><th>រូបថតភស្តុតាង</th><th>ប្រភព & ទីតាំង</th><th>ស្ថានភាពម៉ោង</th><th class="text-right">លុបតេស្ត</th></tr></thead>
         <tbody>${logs.map(l => `<tr>
           <td class="num">${esc(l.timestamp)}</td>
-          <td><strong>${esc(l.name)}</strong> <span class="muted">(${esc(l.empId)})</span></td>
+          <td>${empNameCellHtml(l.empId, l.name, `<div class="muted" style="font-size:10.5px;">${esc(l.empId)}</div>`, 34)}</td>
           <td>${esc(l.shift)}</td>
           <td><span class="badge ${String(l.action||'').includes('Check-In')?'badge-ok':'badge-info'}">${esc(l.action)}</span></td>
           <td>${l.selfieUrl ? `<a href="${l.selfieUrl}" target="_blank"><img src="${l.selfieUrl}" style="width:46px;height:36px;border-radius:6px;object-fit:cover;border:1px solid var(--border);"/></a>` : '<span class="muted">-</span>'}</td>
@@ -6301,13 +6499,13 @@
       const kpis = STATE.hrKpiLogs || [];
       document.getElementById('hrKpiTable').innerHTML = kpis.length
         ? `<thead><tr><th>រយៈពេល</th><th>បុគ្គលិក</th><th>ពិន្ទុ</th><th>និទ្ទេស</th><th>មតិយោបល់</th></tr></thead><tbody>` +
-          kpis.map(k => `<tr><td>${esc(k.period||'-')}</td><td><strong>${esc(k.empName)}</strong> <span class="muted">(${esc(k.empId)})</span></td><td class="num"><strong>${k.totalScore}/100</strong></td><td><span class="badge ${getKpiGrade(k.totalScore).cls}">${esc(k.grade)}</span></td><td class="muted">${esc(k.comment||'-')}</td></tr>`).join('') + `</tbody>`
+          kpis.map(k => `<tr><td>${esc(k.period||'-')}</td><td>${empNameCellHtml(k.empId, k.empName, `<div class="muted" style="font-size:10.5px;">${esc(k.empId)}</div>`, 32)}</td><td class="num"><strong>${k.totalScore}/100</strong></td><td><span class="badge ${getKpiGrade(k.totalScore).cls}">${esc(k.grade)}</span></td><td class="muted">${esc(k.comment||'-')}</td></tr>`).join('') + `</tbody>`
         : `<tbody><tr><td class="muted text-center" style="padding:14px;">មិនទាន់មានកំណត់ត្រាវាយតម្លៃ KPI ទេ — អាចប្រើប្រាស់នៅពេលបងត្រូវការវាយតម្លៃបុគ្គលិក!</td></tr></tbody>`;
 
       const raises = STATE.hrRaises || [];
       document.getElementById('hrRaiseTable').innerHTML = raises.length
         ? `<thead><tr><th>ថ្ងៃអនុវត្ត</th><th>បុគ្គលិក</th><th>ចាស់ → ថ្មី</th><th>KPI</th><th>ស្ថានភាព</th></tr></thead><tbody>` +
-          raises.map(r => `<tr><td>${esc(r.effectiveDate||'-')}</td><td><strong>${esc(r.empName)}</strong><div class="muted" style="font-size:11px;">${esc(r.reason||'')}</div></td><td class="num">${fmtUsd(r.oldSalary)} → <strong style="color:#22c55e;">${fmtUsd(r.newSalary)}</strong></td><td>${esc(r.kpiScore||'-')}</td><td><span class="badge ${r.status==='បានអនុម័ត ✓'?'badge-ok':'badge-warn'}">${esc(r.status||'សំណើ')}</span></td></tr>`).join('') + `</tbody>`
+          raises.map(r => `<tr><td>${esc(r.effectiveDate||'-')}</td><td>${empNameCellHtml(r.empId, r.empName, `<div class="muted" style="font-size:11px;">${esc(r.reason||'')}</div>`, 32)}</td><td class="num">${fmtUsd(r.oldSalary)} → <strong style="color:#22c55e;">${fmtUsd(r.newSalary)}</strong></td><td>${esc(r.kpiScore||'-')}</td><td><span class="badge ${r.status==='បានអនុម័ត ✓'?'badge-ok':'badge-warn'}">${esc(r.status||'សំណើ')}</span></td></tr>`).join('') + `</tbody>`
         : `<tbody><tr><td class="muted text-center" style="padding:14px;">មិនទាន់មានប្រវត្តិដំឡើងប្រាក់ខែទេ — ពេលបងចង់ដំឡើងប្រាក់ខែ អាចបំពេញ និងព្រីនលិខិតផ្លូវការនៅទីនេះ!</td></tr></tbody>`;
     }
 
@@ -6562,7 +6760,7 @@
       box.innerHTML = `<table><thead><tr><th>អត្តលេខ</th><th>ឈ្មោះបុគ្គលិក</th><th>🎂 ថ្ងៃខែឆ្នាំកំណើត (DOB)</th><th>🏆 ថ្ងៃចូលធ្វើការ</th><th>Telegram</th></tr></thead><tbody>` +
         active.map(e => `<tr>
           <td>${esc(e.empId)}</td>
-          <td><strong>${esc(e.name)}</strong></td>
+          <td>${empNameCellHtml(e, e.name, '', 34)}</td>
           <td>${e.dob ? `<span class="badge badge-ok">🎂 ${esc(e.dob)}</span>` : '<span class="muted">មិនទាន់ដាក់ (កែក្នុងផ្ទាំងទី ១)</span>'}</td>
           <td>${e.startDate ? `<span class="badge badge-info">📅 ${esc(e.startDate)}</span>` : '<span class="muted">-</span>'}</td>
           <td>${e.telegramUsername ? esc(e.telegramUsername) : '<span class="muted">-</span>'}</td>
