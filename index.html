@@ -387,7 +387,7 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.6</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.7</span></div>
           </div>
         </div>
         <div class="row">
@@ -568,14 +568,15 @@
             <h2 id="roomTabHeading" style="font-size:16px;color:var(--warn);">🛏 តារាងរាប់បន្ទប់ប្រចាំថ្ងៃ (≤10 បន្ទប់ = 500៛ · >10 បន្ទប់ = 2,000៛)</h2>
             <div class="muted">គ្រាន់តែវាយចំនួនបន្ទប់សរុបក្នុង ១ ថ្ងៃ (ឧ. <strong>16</strong>) → ប្រព័ន្ធបំបែក <strong>10×500៛ + 6×2,000៛ = 17,000៛ ($4.25)</strong> ស្វ័យប្រវត្តិ រួចបូកចូលប្រាក់ខែភ្លាម!</div>
           </div>
-          <div class="row">
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
             <label class="row muted" style="font-size:12px;cursor:pointer;">
-              <input id="roomShowAllStaff" type="checkbox" onchange="renderRoomsTab()" />
+              <input id="roomShowAllStaff" type="checkbox" onchange="renderRoomsTab(true)" />
               <span>បង្ហាញបុគ្គលិកសកម្មទាំងអស់</span>
             </label>
             <button class="btn-sm" onclick="exportRoomsCsv()">⬇ នាំចេញ CSV</button>
             <button class="btn-sm" onclick="printSection('roomsPrintArea')">🖨 ព្រីនតារាង</button>
-            <button class="btn-success" onclick="saveRoomsAndSyncPayroll()">💾 រក្សាទុក & បូកចូលប្រាក់ខែ + Sheet</button>
+            <button class="btn-primary" onclick="saveRoomsAndSyncPayroll(false)" style="font-weight:700;">💾 រក្សាទុកកត់ត្រា (Save)</button>
+            <button class="btn-success" onclick="saveRoomsAndSyncPayroll(true)" style="font-weight:700;">💰 Save & បូកចូលប្រាក់ខែ + Sheet</button>
           </div>
         </div>
 
@@ -601,12 +602,16 @@
 
         <!-- Quick Daily Entry Box (Mobile & Fast Input) -->
         <div class="subcard" style="border-color:rgba(34,197,94,.45);">
-          <div class="row between" style="margin-bottom:8px;">
-            <div class="row">
+          <div class="row between" style="margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+            <div class="row" style="gap:8px;flex-wrap:wrap;">
               <strong>⚡ កត់ត្រារហ័សតាមថ្ងៃ៖</strong>
               <select id="rmQuickDay" onchange="renderRoomQuickInputs()" style="min-width:165px;"></select>
+              <span id="roomDraftStatusBadge" class="badge badge-ok" style="font-size:11.5px;">🟢 បានរក្សាទុកលើ Cloud ២៤/៧ ✓</span>
             </div>
-            <div class="muted" style="font-size:12px;">វាយចំនួនបន្ទប់សរុបថ្ងៃនេះ រួចចុច «រក្សាទុក & បូកចូលប្រាក់ខែ»</div>
+            <div class="row" style="gap:6px;flex-wrap:wrap;">
+              <button class="btn-primary btn-sm" onclick="saveRoomsAndSyncPayroll(false)" style="padding:7px 14px;font-weight:700;">💾 Save កត់ត្រា</button>
+              <button class="btn-success btn-sm" onclick="saveRoomsAndSyncPayroll(true)" style="padding:7px 14px;font-weight:700;">💰 Save & បូកប្រាក់ខែ</button>
+            </div>
           </div>
           <div id="rmQuickGrid" class="grid-3"></div>
         </div>
@@ -617,12 +622,31 @@
 
       <!-- Full Day 1..31 Spreadsheet Table -->
       <div id="roomsPrintArea" class="card">
-        <div class="row between" style="margin-bottom:10px;">
-          <h3 id="rmGridTitle" style="font-size:15px;">📅 តារាងរាប់បន្ទប់តាមថ្ងៃ (ថ្ងៃទី ០១ ដល់ ៣១)</h3>
-          <span class="badge badge-info">បង្ហាញចំនួនបន្ទប់សរុប + បំបែក 500៛ / 2,000៛ ស្វ័យប្រវត្តិ</span>
+        <div class="row between" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+          <div>
+            <h3 id="rmGridTitle" style="font-size:15px;">📅 តារាងរាប់បន្ទប់តាមថ្ងៃ (ថ្ងៃទី ០១ ដល់ ៣១)</h3>
+            <div class="muted" style="font-size:11.5px;">🛡️ គ្រប់លេខដែលវាយចូលត្រូវបាន Auto-Save លើម៉ាស៊ីនភ្លាមៗ (ទោះ Reload ក៏មិនបាត់) — ចុច Save ដើម្បីរក្សាទុកលើ Cloud & Google Sheet!</div>
+          </div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
+            <button class="btn-primary btn-sm" onclick="saveRoomsAndSyncPayroll(false)" style="padding:7px 14px;font-weight:700;">💾 Save កត់ត្រា</button>
+            <button class="btn-success btn-sm" onclick="saveRoomsAndSyncPayroll(true)" style="padding:7px 14px;font-weight:700;">💰 Save & បូកប្រាក់ខែ + Sheet</button>
+          </div>
         </div>
         <div class="table-wrap" style="max-height:560px;overflow:auto;">
           <table id="roomsDailyTable"></table>
+        </div>
+      </div>
+
+      <!-- STICKY FLOATING SAVE BAR (ALWAYS VISIBLE WHILE SCROLLING ROOM TABLE!) -->
+      <div id="roomStickySaveBar" class="card no-print" style="position:sticky;bottom:12px;z-index:40;margin-top:12px;border:2px solid #22c55e;background:rgba(15,23,42,.95);backdrop-filter:blur(8px);box-shadow:0 12px 32px rgba(0,0,0,.45);">
+        <div class="row between" style="gap:10px;flex-wrap:wrap;">
+          <div class="row" style="gap:8px;">
+            <span id="roomStickyStatus" style="font-weight:700;font-size:13px;color:#86efac;">🟢 ទិន្នន័យរាប់បន្ទប់បានរក្សាទុកលើ Cloud រួចរាល់ ✓</span>
+          </div>
+          <div class="row" style="gap:8px;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="saveRoomsAndSyncPayroll(false)" style="padding:10px 18px;font-weight:800;font-size:13.5px;">💾 រក្សាទុកកត់ត្រា (Save)</button>
+            <button class="btn-success" onclick="saveRoomsAndSyncPayroll(true)" style="padding:10px 18px;font-weight:800;font-size:13.5px;">💰 Save & បូកចូលប្រាក់ខែ + Sheet</button>
+          </div>
         </div>
       </div>
     </section>
@@ -6049,6 +6073,49 @@
 
     // ==================== DAILY ROOM COUNTING (<=10 = 500៛, >10 = 2,000៛) ====================
     let ROOM_DRAFT = {};
+    let ROOM_DIRTY = {};
+    function roomDraftKey(mk) { return 'nissay_room_draft_v1_' + String(mk || '2026-12'); }
+    function loadRoomDraftLocal(mk) {
+      try {
+        const raw = localStorage.getItem(roomDraftKey(mk));
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.data && parsed.data.days) return parsed;
+      } catch (_) {}
+      return null;
+    }
+    function persistRoomDraftLocal(mk, rm) {
+      try {
+        localStorage.setItem(roomDraftKey(mk), JSON.stringify({ dirty: true, updatedAt: Date.now(), data: rm }));
+      } catch (_) {}
+      ROOM_DIRTY[mk] = true;
+      updateRoomDirtyBadges(mk);
+    }
+    function clearRoomDraftLocal(mk) {
+      try { localStorage.removeItem(roomDraftKey(mk)); } catch (_) {}
+      ROOM_DIRTY[mk] = false;
+      updateRoomDirtyBadges(mk);
+    }
+    function updateRoomDirtyBadges(mk) {
+      const k = mk || CURRENT_MONTH || (STATE && STATE.monthKey) || '2026-12';
+      const isDirty = Boolean(ROOM_DIRTY[k] || loadRoomDraftLocal(k));
+      const b1 = document.getElementById('roomDraftStatusBadge');
+      const b2 = document.getElementById('roomStickyStatus');
+      const bar = document.getElementById('roomStickySaveBar');
+      if (isDirty) {
+        if (b1) { b1.className = 'badge badge-warn'; b1.textContent = '🟡 មានលេខថ្មីមិនទាន់ Save ឡើង Cloud (Auto-Save លើម៉ាស៊ីនរួច ✓)'; }
+        if (b2) { b2.style.color = '#fde047'; b2.textContent = '🟡 មានទិន្នន័យកំពុងកត់ត្រា (បាន Auto-Save លើម៉ាស៊ីនមិនបាត់ទេ) — សូមចុច «💾 រក្សាទុកកត់ត្រា (Save)»!'; }
+        if (bar) bar.style.borderColor = '#f59e0b';
+      } else {
+        if (b1) { b1.className = 'badge badge-ok'; b1.textContent = '🟢 បានរក្សាទុកលើ Cloud ២៤/៧ ✓'; }
+        if (b2) { b2.style.color = '#86efac'; b2.textContent = '🟢 ទិន្នន័យរាប់បន្ទប់បានរក្សាទុកលើ Cloud ២៤/៧ រួចរាល់ ✓'; }
+        if (bar) bar.style.borderColor = '#22c55e';
+      }
+    }
+    window.addEventListener('beforeunload', (e) => {
+      const hasDirty = Object.keys(ROOM_DIRTY).some(k => ROOM_DIRTY[k]);
+      if (hasDirty) { e.preventDefault(); e.returnValue = ''; }
+    });
 
     function getDaysInMonth(mk) {
       const p = String(mk || '2026-11').split('-').map(Number);
@@ -6058,10 +6125,16 @@
     function getMonthRoomState() {
       const mk = CURRENT_MONTH || (STATE && STATE.monthKey) || '2026-11';
       if (!ROOM_DRAFT[mk]) {
-        const src = (STATE && STATE.roomLogs && STATE.roomLogs[mk]) || null;
-        ROOM_DRAFT[mk] = src ? JSON.parse(JSON.stringify(src)) : {
-          threshold: 10, rateBase: 500, rateExtra: 2000, cookRate: 2000, exchangeRate: 4000, days: {}
-        };
+        const localSaved = loadRoomDraftLocal(mk);
+        if (localSaved && localSaved.data) {
+          ROOM_DRAFT[mk] = JSON.parse(JSON.stringify(localSaved.data));
+          ROOM_DIRTY[mk] = true;
+        } else {
+          const src = (STATE && STATE.roomLogs && STATE.roomLogs[mk]) || null;
+          ROOM_DRAFT[mk] = src ? JSON.parse(JSON.stringify(src)) : {
+            threshold: 10, rateBase: 500, rateExtra: 2000, cookRate: 2000, exchangeRate: 4000, days: {}
+          };
+        }
       }
       const rm = ROOM_DRAFT[mk];
       if (!rm.days) rm.days = {};
@@ -6098,20 +6171,24 @@
     }
 
     function onRoomRateChange() {
+      const mk = CURRENT_MONTH || (STATE && STATE.monthKey) || '2026-12';
       const rm = getMonthRoomState();
       rm.threshold = Math.max(1, Number(document.getElementById('rmThreshold').value || 10));
       rm.rateBase = Math.max(0, Number(document.getElementById('rmRateBase').value || 500));
       rm.rateExtra = Math.max(0, Number(document.getElementById('rmRateExtra').value || 2000));
       rm.exchangeRate = Math.max(100, Number(document.getElementById('rmExchangeRate').value || 4000));
+      persistRoomDraftLocal(mk, rm);
       renderRoomsTab(true);
     }
 
     function setRoomCell(day, empId, val, fromQuick = false) {
+      const mk = CURRENT_MONTH || (STATE && STATE.monthKey) || '2026-12';
       const rm = getMonthRoomState();
       const dk = String(day);
       if (!rm.days[dk]) rm.days[dk] = {};
       if (!rm.days[dk][empId]) rm.days[dk][empId] = { rooms: 0, cook: 0 };
       rm.days[dk][empId].rooms = Math.max(0, parseInt(val || '0', 10) || 0);
+      persistRoomDraftLocal(mk, rm);
       renderRoomsSummariesAndTotals(fromQuick);
       if (fromQuick) {
         const gridInp = document.getElementById(`rmCell_${day}_${empId}`);
@@ -6221,11 +6298,16 @@
     function renderRoomsTab(keepDraft = false) {
       if (!STATE || !document.getElementById('roomsDailyTable')) return;
       const mk = CURRENT_MONTH || STATE.monthKey;
-      if (!keepDraft) {
+      const localSaved = loadRoomDraftLocal(mk);
+      if (localSaved && localSaved.data) {
+        ROOM_DRAFT[mk] = JSON.parse(JSON.stringify(localSaved.data));
+        ROOM_DIRTY[mk] = true;
+      } else if (!keepDraft && !ROOM_DIRTY[mk]) {
         const src = (STATE.roomLogs && STATE.roomLogs[mk]) || null;
         if (src) ROOM_DRAFT[mk] = JSON.parse(JSON.stringify(src));
       }
       const rm = getMonthRoomState();
+      updateRoomDirtyBadges(mk);
       const dim = getDaysInMonth(mk);
       const emps = getRoomEmployees();
       const mParts = String(mk).split('-');
@@ -6277,25 +6359,52 @@
       renderRoomsSummariesAndTotals();
     }
 
-    async function saveRoomsAndSyncPayroll() {
+    async function saveRoomsAndSyncPayroll(applyToPayroll = true) {
       const mk = CURRENT_MONTH || STATE.monthKey;
       const rm = getMonthRoomState();
-      setLiveSyncState('syncing', '🔵 កំពុងរក្សាទុកតារាងរាប់បន្ទប់ & បូកចូលប្រាក់ខែ + Google Sheet...');
+      if (applyToPayroll) {
+        const emps = getRoomEmployees();
+        const dim = getDaysInMonth(mk);
+        const exRate = Number(rm.exchangeRate || 4000) || 4000;
+        const lines = [];
+        emps.forEach(e => {
+          let tot = 0, riel = 0;
+          for (let d = 1; d <= dim; d++) {
+            const v = Number((rm.days[String(d)] && rm.days[String(d)][e.empId] && rm.days[String(d)][e.empId].rooms) || 0);
+            if (v > 0) { const sp = calcRoomSplit(v, rm); tot += sp.tot; riel += sp.riel; }
+          }
+          if (tot > 0) {
+            const usd = Math.round((riel / exRate) * 100) / 100;
+            lines.push(`• ${e.name} (${e.empId})៖ ${tot} បន្ទប់ = $${usd.toFixed(2)}`);
+          }
+        });
+        const msg = lines.length
+          ? `បញ្ជាក់បូកប្រាក់រៀបបន្ទប់ចូលតារាងប្រាក់ខែ (${mk}) តាមឈ្មោះបុគ្គលិកនីមួយៗ?\n\n${lines.join('\n')}\n\nចុច OK ដើម្បីរក្សាទុក និងបូកចូលប្រាក់ខែភ្លាម!`
+          : `រក្សាទុកតារាងរាប់បន្ទប់ខែ ${mk} និងបូកចូលប្រាក់ខែ + Google Sheet?`;
+        if (!confirm(msg)) return;
+      }
+      const syncTxt = applyToPayroll
+        ? '🔵 កំពុងរក្សាទុកតារាងរាប់បន្ទប់ & បូកចូលប្រាក់ខែ + Google Sheet...'
+        : '🔵 កំពុងរក្សាទុកកត់ត្រាតារាងរាប់បន្ទប់ឡើង Cloud + Google Sheet...';
+      setLiveSyncState('syncing', syncTxt);
       try {
         const res = await fetch('/api/rooms/save', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ monthKey: mk, roomData: rm, applyToPayroll: true })
+          body: JSON.stringify({ monthKey: mk, roomData: rm, applyToPayroll: Boolean(applyToPayroll) })
         });
         const d = await res.json();
         if (!d.ok) {
           setLiveSyncState('offline', '⚠ រក្សាទុកមិនជោគជ័យ៖ ' + (d.error || 'Error'));
-          return toast('⚠ ' + (d.error || 'មិនអាចរក្សាទុកបានទេ'));
+          return toast('⚠ ' + (d.error || 'មិនអាចរក្សាទុកបានទេ (ទិន្នន័យនៅរក្សាលើម៉ាស៊ីនមិនបាត់ទេ!)'));
         }
-        toast(`✓ រក្សាទុកតារាងរាប់បន្ទប់ & បូកចូលប្រាក់ខែ (${d.updatedPayCount || 0} នាក់) + Google Sheet រួចរាល់!`);
+        clearRoomDraftLocal(mk);
+        toast(applyToPayroll
+          ? `✅ រក្សាទុកតារាងរាប់បន្ទប់ & បូកចូលប្រាក់ខែ (${d.updatedPayCount || 0} នាក់) + Google Sheet ជោគជ័យ ១០០%!`
+          : `✅ រក្សាទុកកត់ត្រាតារាងរាប់បន្ទប់លើ Cloud & Google Sheet ជោគជ័យ ១០០%!`);
         await loadState(mk);
       } catch (err) {
         setLiveSyncState('offline', '⚠ រក្សាទុកមានបញ្ហា៖ ' + err.message);
-        toast('⚠ ' + err.message);
+        toast('⚠ ' + err.message + ' (ទិន្នន័យនៅរក្សាលើម៉ាស៊ីនមិនបាត់ទេ!)');
       }
     }
 
