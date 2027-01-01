@@ -387,7 +387,7 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.4</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.5</span></div>
           </div>
         </div>
         <div class="row">
@@ -2933,7 +2933,7 @@
           <th>អត្តលេខ</th><th>ឈ្មោះបុគ្គលិក</th><th>តួនាទី</th><th>វេន</th>
           <th class="text-right">គោល</th><th class="text-right">ថ្ងៃ</th><th class="text-right">បន្ថែម/សង DO</th>
           <th class="text-right">DO / សុំច្បាប់</th><th class="text-right">កាត់ច្បាប់/អវត្តមាន</th><th class="text-right">ខ្ចី/ផ្សេងៗ</th>
-          <th class="text-right">សុទ្ធត្រូវបើក</th><th class="text-center">ស្ថានភាព</th><th class="text-right">សកម្មភាព</th>
+          <th class="text-right">សុទ្ធត្រូវបើក</th><th>កត់សម្គាល់ (Remark)</th><th class="text-center">ស្ថានភាព</th><th class="text-right">សកម្មភាព</th>
         </tr></thead>
         <tbody>
           ${rows.map(r => {
@@ -2941,10 +2941,15 @@
             const paid = r.paidStatus === 'បានបើករួច';
             const empObj = STATE.employees.find(x => x.empId === r.empId);
             const empSt = empObj ? normStatus(empObj.status) : 'កំពុងធ្វើការ';
-            const stTag = empSt !== 'កំពុងធ្វើការ' ? ` <span class="badge ${statusBadgeClass(empSt)}" style="font-size:10px;">${statusIcon(empSt)} ${esc(empSt)}</span>` : '';
+            const remarkTags = [];
+            if (r.isProrated) remarkTags.push('<span class="badge badge-warn" style="font-size:10.5px;">មិនពេញខែ</span>');
+            if (empSt !== 'កំពុងធ្វើការ') remarkTags.push(`<span class="badge ${statusBadgeClass(empSt)}" style="font-size:10.5px;">${statusIcon(empSt)} ${esc(empSt)}</span>`);
+            const remarkHtml = (remarkTags.length || r.note)
+              ? `<div style="display:flex;flex-direction:column;gap:3px;min-width:115px;">${remarkTags.length ? `<div style="display:flex;flex-wrap:wrap;gap:4px;">${remarkTags.join('')}</div>` : ''}${r.note ? `<div class="muted" style="font-size:11px;line-height:1.35;">${esc(r.note)}</div>` : ''}</div>`
+              : '<span class="muted">—</span>';
             return `<tr>
               <td class="num">${esc(r.empId)}</td>
-              <td>${empNameCellHtml(empObj || r.empId, r.name, `${stTag}${r.isProrated ? ' <span class="badge badge-warn">មិនពេញខែ</span>' : ''}${r.note ? `<div class="muted" style="font-size:11px;">${esc(r.note)}</div>` : ''}`, 36)}</td>
+              <td style="white-space:nowrap;">${empNameCellHtml(empObj || r.empId, r.name, '', 36)}</td>
               <td>${esc(r.role)}</td>
               <td><span class="badge">${esc(r.shift)}</span></td>
               <td class="text-right num">${fmtUsd(r.baseSalary)}</td>
@@ -2954,6 +2959,7 @@
               <td class="text-right num" style="color:var(--danger);">${fmtUsd(r.absenceDeduction)}</td>
               <td class="text-right num">${fmtUsd(Number(r.loan||0)+Number(r.otherDeduction||0))}</td>
               <td class="text-right num" style="font-weight:700;color:var(--primary);">${fmtUsd(r.netSalary)}</td>
+              <td>${remarkHtml}</td>
               <td class="text-center"><button class="btn-sm ${paid ? 'badge-ok' : 'badge-warn'}" onclick="requireAdminPin(() => togglePaid('${r.empId}'), 'បើកប្រាក់ខែបុគ្គលិក ${esc(r.name)}')">${paid ? '✓ បានបើករួច' : '⏳ មិនទាន់បើក'}</button></td>
               <td class="text-right" style="white-space:nowrap;">
                 <button class="btn-sm" onclick="openPayrollModal('${r.empId}')">✏ កែ/គណនា</button>
@@ -2970,7 +2976,7 @@
             <td class="text-right num" style="color:var(--danger);">${fmtUsd(s.sumAbsDed)}</td>
             <td class="text-right num">${fmtUsd(s.sumLoan + s.sumOtherDed)}</td>
             <td class="text-right num" style="color:var(--primary);">${fmtUsd(s.totalNet)}</td>
-            <td colspan="2"></td>
+            <td colspan="3"></td>
           </tr>
         </tbody>`;
     }
@@ -3440,6 +3446,53 @@
       return lines;
     }
 
+    function buildPayslipFormulaLines(r) {
+      const freeDays = Number((STATE && STATE.config && STATE.config.freeLeaveDaysPerMonth != null) ? STATE.config.freeLeaveDaysPerMonth : 2);
+      const base = Number(r.baseSalary || 0);
+      const days = Math.max(1, Number(r.workingDays || 28));
+      const daily = Number(r.dailyRate || (base / days));
+      const ot = Number(r.otPay || 0), rm = Number(r.roomPay || 0), ck = Number(r.cookPay || 0), bn = Number(r.bonus || 0), udo = Number(r.unusedDoPay || 0);
+      const extraEarn = Math.round((ot + rm + ck + bn + udo) * 100) / 100;
+      const absDed = Number(r.absenceDeduction || 0);
+      const othDed = Number(r.otherDeduction || 0);
+      const loan = Number(r.loan || 0);
+      const totDed = Math.round((absDed + othDed + loan) * 100) / 100;
+      const lv = Number(r.leaveDays || 0);
+      const ab = Number(r.absenceDays || 0);
+      const lines = [];
+
+      if (r.isProrated && r.workedDays !== null && r.workedDays !== undefined && r.workedDays !== '') {
+        const worked = Math.max(0, Math.min(days, Number(r.workedDays)));
+        const unworked = Math.round((days - worked) * 100) / 100;
+        const proratedBase = Math.round(worked * daily * 100) / 100;
+        const tp = r.prorateType || 'early_leave';
+        const tpLbl = tp === 'early_leave' ? 'ឈប់មុនដាច់ខែ' : (tp === 'join_and_leave' ? 'ចូល និងឈប់ក្នុងខែតែមួយ' : 'ចូលធ្វើការពាក់កណ្តាលខែ');
+        const rangeTxt = (r.hireStartDate || r.prorateEndDate) ? ` (${r.hireStartDate || 'ដើមខែ'} → ${r.prorateEndDate || 'ចុងខែ'})` : '';
+        lines.push(`• ករណីមិនពេញខែ៖ ${tpLbl}${rangeTxt} — អត្រាប្រាក់/ថ្ងៃ = ${fmtUsd(base)} ÷ ${days} ថ្ងៃ = ${fmtUsd(daily)}/ថ្ងៃ`);
+        lines.push(`• ថ្ងៃធ្វើការជាក់ស្តែង៖ ${worked} ថ្ងៃ × ${fmtUsd(daily)} = ${fmtUsd(proratedBase)} (ថ្ងៃមិនបានធ្វើការ ${unworked} ថ្ងៃ × ${fmtUsd(daily)} = កាត់ -${fmtUsd(absDed)})`);
+        lines.push(`• សរុបចុងក្រោយ៖ គោល ${fmtUsd(base)} + បន្ថែម ${fmtUsd(extraEarn)} − កាត់សរុប ${fmtUsd(totDed)} = ${fmtUsd(r.netSalary)}`);
+      } else {
+        const isDoV2 = String(CURRENT_MONTH || '') >= '2026-12' || r.policyMode === 'do_v2';
+        lines.push(`• អត្រាប្រាក់/ថ្ងៃ៖ ${fmtUsd(base)} ÷ ${days} ថ្ងៃធ្វើការ = ${fmtUsd(daily)}/ថ្ងៃ (សិទ្ធិដេអូ DO ${freeDays} ថ្ងៃ/ខែ មិនកាត់ប្រាក់)`);
+        if (isDoV2) {
+          const unusedDo = lv < freeDays ? Math.round((freeDays - lv) * 100) / 100 : 0;
+          const extraDo = lv > freeDays ? Math.round((lv - freeDays) * 100) / 100 : 0;
+          const doStr = unusedDo > 0
+            ? `ដេអូ (DO) ${lv}/${freeDays} ថ្ងៃ → សល់ ${unusedDo} ថ្ងៃ × ${fmtUsd(daily)} = បូកសង +${fmtUsd(udo)}`
+            : (extraDo > 0 ? `ដេអូ (DO) ${lv}/${freeDays} ថ្ងៃ (លើស ${extraDo} ថ្ងៃ × ${fmtUsd(daily)})` : `ដេអូ (DO) ពេញ ${lv}/${freeDays} ថ្ងៃ ($0.00)`);
+          const abStr = ab > 0 ? `សុំច្បាប់/អវត្តមាន ${ab} ថ្ងៃ × ${fmtUsd(daily)} = កាត់ -${fmtUsd(Math.round(ab * daily * 100)/100)}` : `សុំច្បាប់ 0 ថ្ងៃ ($0.00)`;
+          lines.push(`• ${doStr}  |  ${abStr}`);
+        } else {
+          const totOff = lv + ab;
+          const cutD = Math.max(0, totOff - freeDays);
+          lines.push(`• ដេអូ (DO) ${lv} ថ្ងៃ + សុំច្បាប់ ${ab} ថ្ងៃ = ${totOff} ថ្ងៃ${cutD > 0 ? ` → លើស ${cutD} ថ្ងៃ × ${fmtUsd(daily)} = កាត់ -${fmtUsd(absDed)}` : ' (≤ 2 ថ្ងៃ ឥតកាត់ $0.00)'}`);
+        }
+        lines.push(`• រូបមន្តប្រាក់សុទ្ធ៖ គោល ${fmtUsd(base)} + បន្ថែម/សង DO ${fmtUsd(extraEarn)} − កាត់កង ${fmtUsd(totDed)} = ${fmtUsd(r.netSalary)}`);
+      }
+      if (r.note) lines.push(`• កត់សម្គាល់៖ ${r.note}`);
+      return lines;
+    }
+
     async function generatePayslipPngDataUrl(empId, isTest = false) {
       const r = (STATE.month && STATE.month.records || []).find(x => x.empId === empId) || (STATE.month && STATE.month.records && STATE.month.records[0]);
       if (!r) throw new Error('រកមិនឃើញទិន្នន័យបុគ្គលិក');
@@ -3459,7 +3512,7 @@
 
       const W = 1040;
       const testBannerH = isTest ? 116 : 0;
-      const H = 1280 + testBannerH;
+      const H = 1326 + testBannerH;
       const canvas = document.createElement('canvas');
       canvas.width = W;
       canvas.height = H;
@@ -3676,8 +3729,8 @@
 
       y += netH + 20;
 
-      // HR EXPLANATION BOX
-      const expH = 112;
+      // HR EXPLANATION BOX (DETAILED STEP-BY-STEP MULTIPLICATION BREAKDOWN)
+      const expH = 152;
       drawRoundRect(ctx, pad, y, innerW, expH, 10);
       ctx.fillStyle = '#f8fafc';
       ctx.fill();
@@ -3690,14 +3743,17 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = '#1e3a8a';
       ctx.font = `700 17px ${fontFamily}`;
-      ctx.fillText('ការពន្យល់ពីរបៀបគណនាប្រាក់ខែ (HR Calculation Explanation)', pad + 22, y + 30);
+      ctx.fillText('តារាងពន្យល់ការគណនាប្រាក់ខែលម្អិត (HR Salary Formula Breakdown)', pad + 22, y + 28);
       ctx.fillStyle = '#334155';
-      ctx.font = `500 15.5px ${fontFamily}`;
-      const expText = String(r.prorateExplanation || 'គណនាតាមស្តង់ដារផ្ទះសំណាក់និស្ស័យប៊ូទិក') + (r.note ? (' | កត់សម្គាល់៖ ' + r.note) : '');
-      const expLines = wrapCanvasLines(ctx, expText, innerW - 44).slice(0, 3);
-      expLines.forEach((ln, i) => ctx.fillText(ln, pad + 22, y + 58 + i * 22));
+      ctx.font = `500 14.5px ${fontFamily}`;
+      const fLinesRaw = buildPayslipFormulaLines(r);
+      const renderedExpLines = [];
+      fLinesRaw.forEach(ln => {
+        wrapCanvasLines(ctx, ln, innerW - 44).forEach(wl => renderedExpLines.push(wl));
+      });
+      renderedExpLines.slice(0, 5).forEach((ln, i) => ctx.fillText(ln, pad + 22, y + 54 + i * 21));
 
-      y += expH + 28;
+      y += expH + 24;
 
       // SIGNATURE FOOTER
       ctx.textAlign = 'center';
@@ -4932,11 +4988,10 @@
           <span>ប្រាក់បៀវត្សសុទ្ធត្រូវទទួល (NET SALARY)</span>
           <span class="num">${fmtUsd(r.netSalary)}</span>
         </div>
-        <!-- AUTOMATIC HR CALCULATION EXPLANATION FOR STAFF CLARITY -->
-        <div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #3c5e8f;padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:12px;color:#334155;">
-          <div style="font-weight:700;color:#1e3a8a;margin-bottom:3px;">ការពន្យល់ពីរបៀបគណនាប្រាក់ខែ (HR Calculation Explanation)</div>
-          <div>${esc(r.prorateExplanation || '')}</div>
-          ${r.note ? `<div style="margin-top:4px;"><strong>កត់សម្គាល់៖</strong> ${esc(r.note)}</div>` : ''}
+        <!-- AUTOMATIC HR CALCULATION BREAKDOWN FOR STAFF CLARITY -->
+        <div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #25447a;padding:11px 14px;border-radius:6px;margin-bottom:14px;font-size:12px;color:#1e293b;line-height:1.7;">
+          <div style="font-weight:700;color:#1e3a8a;margin-bottom:4px;">📋 តារាងពន្យល់ការគណនាប្រាក់ខែលម្អិត (HR Salary Formula Breakdown)</div>
+          ${buildPayslipFormulaLines(r).map(ln => `<div>${esc(ln)}</div>`).join('')}
         </div>
         <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:16px;text-align:center;">
           <div style="width:44%;">
@@ -6801,8 +6856,8 @@
 
       const raises = STATE.hrRaises || [];
       document.getElementById('hrRaiseTable').innerHTML = raises.length
-        ? `<thead><tr><th>ថ្ងៃអនុវត្ត</th><th>បុគ្គលិក</th><th>ចាស់ → ថ្មី</th><th>KPI</th><th>ស្ថានភាព</th></tr></thead><tbody>` +
-          raises.map(r => `<tr><td>${esc(r.effectiveDate||'-')}</td><td>${empNameCellHtml(r.empId, r.empName, `<div class="muted" style="font-size:11px;">${esc(r.reason||'')}</div>`, 32)}</td><td class="num">${fmtUsd(r.oldSalary)} → <strong style="color:#22c55e;">${fmtUsd(r.newSalary)}</strong></td><td>${esc(r.kpiScore||'-')}</td><td><span class="badge ${r.status==='បានអនុម័ត ✓'?'badge-ok':'badge-warn'}">${esc(r.status||'សំណើ')}</span></td></tr>`).join('') + `</tbody>`
+        ? `<thead><tr><th>ថ្ងៃអនុវត្ត</th><th>បុគ្គលិក</th><th>ចាស់ → ថ្មី</th><th>KPI</th><th>មូលហេតុ / កត់សម្គាល់</th><th>ស្ថានភាព</th></tr></thead><tbody>` +
+          raises.map(r => `<tr><td>${esc(r.effectiveDate||'-')}</td><td style="white-space:nowrap;">${empNameCellHtml(r.empId, r.empName, '', 32)}</td><td class="num">${fmtUsd(r.oldSalary)} → <strong style="color:#22c55e;">${fmtUsd(r.newSalary)}</strong></td><td>${esc(r.kpiScore||'-')}</td><td class="muted" style="font-size:11.5px;">${esc(r.reason||'—')}</td><td><span class="badge ${r.status==='បានអនុម័ត ✓'?'badge-ok':'badge-warn'}">${esc(r.status||'សំណើ')}</span></td></tr>`).join('') + `</tbody>`
         : `<tbody><tr><td class="muted text-center" style="padding:14px;">មិនទាន់មានប្រវត្តិដំឡើងប្រាក់ខែទេ — ពេលបងចង់ដំឡើងប្រាក់ខែ អាចបំពេញ និងព្រីនលិខិតផ្លូវការនៅទីនេះ!</td></tr></tbody>`;
     }
 
@@ -7111,7 +7166,7 @@
         <hr/>
         <div class="trow" style="font-size:14px;font-weight:700;"><span>ប្រាក់សុទ្ធ (NET)</span><span>${fmtUsd(r.netSalary)}</span></div>
         <hr/>
-        <div style="font-size:9.5px;">${esc(r.prorateExplanation || '')}</div>
+        <div style="font-size:9.5px;line-height:1.45;">${buildPayslipFormulaLines(r).map(ln => `<div>${esc(ln)}</div>`).join('')}</div>
         <div style="text-align:center;margin-top:8px;">
           ${c.managerSignatureUrl ? `<img src="${c.managerSignatureUrl}" style="max-height:38px;max-width:120px;"/><br/>` : ''}
           <span>ប្រធាន៖ ${esc(c.managerName || 'វឿន ស៊ាកហ៊ុយ')}</span>
