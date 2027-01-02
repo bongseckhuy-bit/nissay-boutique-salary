@@ -123,6 +123,28 @@
       position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,.85); color: #fff;
       border: 1px solid #38bdf8; border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
+    .reason-box {
+      background: linear-gradient(135deg, rgba(249,115,22,.16), rgba(239,68,68,.13));
+      border: 1.5px solid rgba(249,115,22,.65);
+      border-radius: 15px; padding: 11px 12px; margin-bottom: 10px; display: none;
+    }
+    .reason-box.shake { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.35); }
+    .reason-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+    .reason-chip {
+      padding: 10px 8px; border-radius: 11px; border: 1.5px solid rgba(148,163,184,.4);
+      background: rgba(15,23,42,.82); color: #f8fafc; font-size: 13px; font-weight: 700;
+      cursor: pointer; text-align: center; transition: all .14s;
+    }
+    .reason-chip.selected {
+      background: linear-gradient(135deg, #f97316, #ea580c); border-color: #fde047; color: #fff;
+      box-shadow: 0 4px 12px rgba(249,115,22,.4);
+    }
+    .reason-input {
+      width: 100%; margin-top: 8px; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid #f97316; background: #0f172a; color: #fff; font-size: 13.5px; outline: none;
+      display: none;
+    }
+    .reason-input:focus { border-color: #facc15; }
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
     button.act-btn {
       border: none; border-radius: 14px; padding: 16px 10px; font-size: 15.5px; font-weight: 800;
@@ -193,7 +215,7 @@
   <div class="box">
     <div id="mobLogo" style="text-align:center;margin-bottom:4px;"></div>
     <div class="top-badge-row">
-      <span id="appModeBadge" class="tg-mode-badge">✈ Telegram Mini App v3.2 · 24/7 Cloud</span>
+      <span id="appModeBadge" class="tg-mode-badge">✈ Telegram Mini App v3.3 · 24/7 Cloud</span>
     </div>
     <h1>ផ្ទះសំណាក់និស្ស័យប៊ូទិក</h1>
     <div class="sub">ចុះវត្តមាន ១ ចុច (កាមេរ៉ាផ្ទាល់ + បោះត្រាម៉ោង + GPS ផ្ទះសំណាក់)</div>
@@ -261,6 +283,22 @@
         <img id="preview" class="preview" alt="Selfie" />
         <button type="button" class="retake-btn" onclick="retakePhoto()">🔄 ថតម្តងទៀត</button>
       </div>
+    </div>
+
+    <!-- LATE REASON BOX (REQUIRED WHEN CHECKING IN LATE) -->
+    <div id="lateReasonBox" class="reason-box">
+      <div class="step-title" style="margin-bottom:2px;">
+        <span class="step-left"><span class="step-num" style="background:#ef4444;color:#fff;">!</span> មូលហេតុមកយឺត (តម្រូវឱ្យជ្រើស)</span>
+        <span id="lateMinBadge" style="font-size:11px;color:#fca5a5;font-weight:800;"></span>
+      </div>
+      <div style="font-size:11.5px;color:#fed7aa;line-height:1.4;">សូមជ្រើសមូលហេតុ ១ ខាងក្រោម ឬជ្រើស «ផ្សេងៗ» ដើម្បីសរសេរដៃបន្ថែម៖</div>
+      <div class="reason-grid">
+        <button type="button" class="reason-chip" data-reason="ភ្លេចស្កែន" onclick="pickLateReason('ភ្លេចស្កែន', this)">🧠 ភ្លេចស្កែន</button>
+        <button type="button" class="reason-chip" data-reason="ផ្លូវស្ទះ" onclick="pickLateReason('ផ្លូវស្ទះ', this)">🚦 ផ្លូវស្ទះ</button>
+        <button type="button" class="reason-chip" data-reason="ដេកខក" onclick="pickLateReason('ដេកខក', this)">😴 ដេកខក</button>
+        <button type="button" class="reason-chip" data-reason="__OTHER__" onclick="pickLateReason('__OTHER__', this)">✍️ ផ្សេងៗ (សរសេរដៃ)</button>
+      </div>
+      <input id="lateReasonCustom" type="text" class="reason-input" maxlength="160" placeholder="✍️ សូមសរសេរមូលហេតុជាក់ស្តែងនៅទីនេះ..." />
     </div>
 
     <!-- STEP 3: 1-TAP CHECK-IN / CHECK-OUT -->
@@ -349,6 +387,7 @@
     var selfieB64 = '';
     var rawSelfieCanvas = null;
     var LOADED_LOGO_IMG = null;
+    var SELECTED_LATE_REASON = '';
     var APP_STATE = null;
     var LIVE_STREAM = null;
     var CUR_GPS = { lat: null, lng: null, accuracy: null, distM: null, ok: false };
@@ -386,8 +425,8 @@
     var modeBadge = document.getElementById('appModeBadge');
     if (modeBadge) {
       modeBadge.textContent = IS_TG_MINI_APP
-        ? ('✈ Telegram Mini App v3.2' + (tgUsername ? ' · @' + tgUsername : ' · Verified ✓'))
-        : '📱 Mobile Web Check-In v3.2 · 24/7 Cloud';
+        ? ('✈ Telegram Mini App v3.3' + (tgUsername ? ' · @' + tgUsername : ' · Verified ✓'))
+        : '📱 Mobile Web Check-In v3.3 · 24/7 Cloud';
     }
 
     function haptic(type) {
@@ -685,11 +724,15 @@
       ctx.font = '700 ' + f2 + 'px "Khmer OS Siemreap", "Siemreap", sans-serif';
       if (line2Parts.length) ctx.fillText(line2Parts.join('   |   '), textX, barY + Math.round(barH * 0.64));
 
-      // Line 3: Verified GPS coordinates & distance
-      if (ov.showGps) {
-        ctx.fillStyle = '#86efac';
-        ctx.font = '600 ' + f3 + 'px sans-serif';
-        ctx.fillText('📍 ' + gpsLbl + '   ·   CLOUD 24/7 VERIFIED', textX, barY + Math.round(barH * 0.89));
+      // Line 3: Verified GPS coordinates & distance (plus Late Reason if applicable)
+      var finalReason = getFinalLateReason();
+      if (ov.showGps || (actionType === 'checkin' && finalReason)) {
+        ctx.fillStyle = (actionType === 'checkin' && finalReason) ? '#fde047' : '#86efac';
+        ctx.font = '600 ' + f3 + 'px "Khmer OS Siemreap", "Siemreap", sans-serif';
+        var line3Txt = (actionType === 'checkin' && finalReason)
+          ? ('📝 មូលហេតុ៖ ' + finalReason + (ov.showGps ? ('  ·  📍 ' + gpsLbl) : ''))
+          : ('📍 ' + gpsLbl + '   ·   CLOUD 24/7 VERIFIED');
+        ctx.fillText(line3Txt, textX, barY + Math.round(barH * 0.89));
       }
     }
 
@@ -816,6 +859,57 @@
       reader.readAsDataURL(input.files[0]);
     }
 
+    function getEmpLateMinutes(emp) {
+      if (!emp) return 0;
+      var clk = getPhnomPenhClockParts();
+      var p = String(clk.time || '00:00').split(':').map(Number);
+      var curMin = (p[0] || 0) * 60 + (p[1] || 0);
+      var shifts = (APP_STATE && APP_STATE.config && APP_STATE.config.shifts) || {};
+      var sStr = emp.workStartTime || (emp.shift === 'យប់' ? (shifts.nightStart || '19:00') : (shifts.dayStart || '07:00'));
+      var sp = String(sStr).split(':').map(Number);
+      var startMin = (sp[0] || 0) * 60 + (sp[1] || 0);
+      var diff = curMin - startMin;
+      return (diff >= 1 && diff < 720) ? diff : 0;
+    }
+
+    function pickLateReason(val, btn) {
+      SELECTED_LATE_REASON = val;
+      var chips = document.querySelectorAll('#lateReasonBox .reason-chip');
+      for (var i = 0; i < chips.length; i++) chips[i].classList.remove('selected');
+      if (btn) btn.classList.add('selected');
+      var inp = document.getElementById('lateReasonCustom');
+      if (inp) {
+        if (val === '__OTHER__') { inp.style.display = 'block'; inp.focus(); }
+        else { inp.style.display = 'none'; }
+      }
+      var box = document.getElementById('lateReasonBox');
+      if (box) box.classList.remove('shake');
+      haptic('medium');
+    }
+
+    function getFinalLateReason() {
+      if (SELECTED_LATE_REASON === '__OTHER__') {
+        var inp = document.getElementById('lateReasonCustom');
+        return inp ? String(inp.value || '').trim() : '';
+      }
+      return String(SELECTED_LATE_REASON || '').trim();
+    }
+
+    function updateLateReasonVisibility(emp, nextIsCheckOut) {
+      var box = document.getElementById('lateReasonBox');
+      var badge = document.getElementById('lateMinBadge');
+      if (!box) return;
+      var lateM = getEmpLateMinutes(emp);
+      if (lateM >= 1 && !nextIsCheckOut) {
+        box.style.display = 'block';
+        if (badge) {
+          badge.textContent = lateM >= 60 ? ('យឺត ' + Math.floor(lateM / 60) + ' ម៉ោង ' + (lateM % 60) + ' នាទី') : ('យឺត ' + lateM + ' នាទី');
+        }
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
     function renderEmployeeToday(empId) {
       if (!APP_STATE) return;
       var emp = (APP_STATE.employees || []).find(function(e){ return e.empId === empId; });
@@ -855,15 +949,17 @@
       if (logs.length) {
         card.style.display = 'block';
         list.innerHTML = logs.map(function(l){
-          return '<div class="today-item"><span><strong>' + l.time + '</strong> · ' + l.action + '</span><span>' + (l.statusLabel || '🔵 ទាន់ម៉ោង') + '</span></div>';
+          return '<div class="today-item"><span><strong>' + l.time + '</strong> · ' + l.action + (l.lateReason ? ('<div style="font-size:11px;color:#fcd34d;">📝 ' + l.lateReason + '</div>') : '') + '</span><span>' + (l.statusLabel || '🔵 ទាន់ម៉ោង') + '</span></div>';
         }).join('');
         var lastIsIn = String(logs[0].action || '').indexOf('Check-In') >= 0;
         if (lastIsIn) { bOut.classList.add('btn-pulse'); hint.textContent = 'ណែនាំ៖ ចុច ចេញធ្វើការ'; }
         else { bIn.classList.add('btn-pulse'); hint.textContent = 'ណែនាំ៖ ចុច ចូលធ្វើការ'; }
+        updateLateReasonVisibility(emp, lastIsIn);
       } else {
         card.style.display = 'none';
         bIn.classList.add('btn-pulse');
         hint.textContent = 'ណែនាំ៖ ចុច ចូលធ្វើការ';
+        updateLateReasonVisibility(emp, false);
       }
     }
 
@@ -956,6 +1052,31 @@
       var empId = document.getElementById('empSelect').value;
       if (!empId) return;
 
+      // MANDATORY LATE REASON CHECK when clicking Check-In past shift start time!
+      var curEmpObj = APP_STATE && (APP_STATE.employees || []).find(function(x){ return x.empId === empId; });
+      var lateMNow = (action !== 'checkout') ? getEmpLateMinutes(curEmpObj) : 0;
+      var lateReasonStr = (action !== 'checkout') ? getFinalLateReason() : '';
+      if (action !== 'checkout' && lateMNow >= 1 && !lateReasonStr) {
+        haptic('error');
+        var rBox = document.getElementById('lateReasonBox');
+        if (rBox) {
+          rBox.style.display = 'block';
+          rBox.classList.add('shake');
+          var lb = document.getElementById('lateMinBadge');
+          if (lb) lb.textContent = lateMNow >= 60 ? ('យឺត ' + Math.floor(lateMNow / 60) + ' ម៉ោង ' + (lateMNow % 60) + ' នាទី') : ('យឺត ' + lateMNow + ' នាទី');
+          rBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        var msgR = document.getElementById('msg');
+        msgR.style.display = 'block';
+        msgR.className = 'msg err';
+        msgR.innerHTML = '⚠️ <strong>សូមជ្រើសមូលហេតុមកយឺតជាមុនសិន!</strong><br/>ជ្រើស <b>ភ្លេចស្កែន</b>, <b>ផ្លូវស្ទះ</b>, <b>ដេកខក</b> ឬជ្រើស <b>ផ្សេងៗ</b> រួចសរសេរមូលហេតុដៃ។';
+        if (SELECTED_LATE_REASON === '__OTHER__') {
+          var ci = document.getElementById('lateReasonCustom');
+          if (ci) ci.focus();
+        }
+        return;
+      }
+
       // STRICT GPS GEOFENCE ENFORCEMENT (Must be physically inside Nissay Boutique radius!)
       var geoCfg = (APP_STATE && APP_STATE.config && APP_STATE.config.geofence) || { enabled: true, lat: 11.511841, lng: 104.871098, radiusMeters: 200 };
       if (geoCfg.enabled !== false) {
@@ -1012,6 +1133,8 @@
         lng: CUR_GPS.lng,
         gpsAccuracy: CUR_GPS.accuracy,
         requireGps: geoCfg.enabled !== false,
+        lateReason: lateReasonStr,
+        requireReason: true,
         deviceId: deviceId,
         deviceLabel: deviceLabel,
         tgUserId: tgUserId,
@@ -1038,7 +1161,8 @@
           msg.className = cls;
           msg.innerHTML =
             '<div style="font-size:16px;margin-bottom:4px;">' + (d.entry.statusLabel || '🔵 ✅ ទាន់ម៉ោង!') + '</div>' +
-            '👤 <strong>' + d.entry.name + '</strong> · ⏰ <strong>' + d.entry.time + '</strong><br/>' +
+            '👤 <strong>' + d.entry.name + '</strong> · ⏰ <strong>' + d.entry.time + '</strong>' +
+            (d.entry.lateReason ? ('<br/><span style="font-size:12.5px;color:#fde047;">📝 មូលហេតុ៖ ' + d.entry.lateReason + '</span>') : '') + '<br/>' +
             '<span style="font-size:12px;opacity:.92;">📍 ' + (d.entry.geoStatus || 'Telegram Mini App ✓') +
             (d.attendanceTelegramSent ? ' · ✈ ផ្ញើចូលគ្រុប Telegram រួចរាល់ ✓' : '') + '</span>';
           setConn('ok', '🟢 រក្សាទុក Google Sheet & Telegram ជោគជ័យ ✓');

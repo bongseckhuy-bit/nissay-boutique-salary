@@ -394,7 +394,7 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.13</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.14</span></div>
           </div>
         </div>
         <div class="row">
@@ -1955,6 +1955,28 @@
         <button onclick="closeModal('pinModal')">បោះបង់</button>
         <button class="btn-primary" onclick="submitPinVerify()">✓ បញ្ជាក់ PIN</button>
         <button id="pinRelockBtn" class="btn-danger btn-sm hidden" onclick="lockAdminSession()">🔒 ចាក់សោវិញ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KIOSK LATE REASON MODAL (ភ្លេចស្កែន / ផ្លូវស្ទះ / ដេកខក / ផ្សេងៗ) -->
+  <div id="kioskReasonModal" class="modal-backdrop hidden no-print">
+    <div class="modal" style="max-width:460px;">
+      <div class="row between" style="margin-bottom:8px;">
+        <h3 style="margin:0;font-size:16px;color:#f97316;">⚠️ បញ្ជាក់មូលហេតុមកយឺត</h3>
+        <button class="btn-sm" onclick="closeModal('kioskReasonModal')">✕</button>
+      </div>
+      <div id="kioskReasonDesc" class="muted" style="font-size:12.5px;margin-bottom:10px;"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <button type="button" class="btn-sm" style="padding:11px;font-weight:700;" onclick="selectKioskReason('ភ្លេចស្កែន', this)">🧠 ភ្លេចស្កែន</button>
+        <button type="button" class="btn-sm" style="padding:11px;font-weight:700;" onclick="selectKioskReason('ផ្លូវស្ទះ', this)">🚦 ផ្លូវស្ទះ</button>
+        <button type="button" class="btn-sm" style="padding:11px;font-weight:700;" onclick="selectKioskReason('ដេកខក', this)">😴 ដេកខក</button>
+        <button type="button" class="btn-sm" style="padding:11px;font-weight:700;border-color:#f97316;color:#f97316;" onclick="selectKioskReason('__OTHER__', this)">✍️ ផ្សេងៗ (សរសេរដៃ)</button>
+      </div>
+      <input id="kioskReasonCustomInput" type="text" class="hidden" maxlength="160" placeholder="✍️ សូមសរសេរមូលហេតុជាក់ស្តែង..." style="width:100%;margin-bottom:10px;" />
+      <div class="row" style="justify-content:flex-end;gap:8px;">
+        <button class="btn-sm" onclick="closeModal('kioskReasonModal')">បោះបង់</button>
+        <button class="btn-primary" onclick="confirmKioskReasonSubmit()">✓ បញ្ជាក់ & កត់ត្រាវត្តមាន</button>
       </div>
     </div>
   </div>
@@ -7400,7 +7422,71 @@
       w.document.close();
     }
 
+    let KIOSK_PENDING = null;
+    let KIOSK_SELECTED_REASON = '';
+
+    function getEmpLateMinutesLocal(emp) {
+      if (!emp) return 0;
+      const nowPP = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Phnom_Penh', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+      const p = nowPP.split(':').map(Number);
+      const curMin = (p[0] || 0) * 60 + (p[1] || 0);
+      const shifts = (STATE && STATE.config && STATE.config.shifts) || {};
+      const sStr = emp.workStartTime || (emp.shift === 'យប់' ? (shifts.nightStart || '19:00') : (shifts.dayStart || '07:00'));
+      const sp = String(sStr).split(':').map(Number);
+      const diff = curMin - ((sp[0] || 0) * 60 + (sp[1] || 0));
+      return (diff >= 1 && diff < 720) ? diff : 0;
+    }
+
+    function selectKioskReason(val, btn) {
+      KIOSK_SELECTED_REASON = val;
+      document.querySelectorAll('#kioskReasonModal button[onclick^="selectKioskReason"]').forEach(b => {
+        b.style.background = ''; b.style.color = ''; b.style.borderColor = '';
+      });
+      if (btn) { btn.style.background = '#f97316'; btn.style.color = '#fff'; btn.style.borderColor = '#fde047'; }
+      const inp = document.getElementById('kioskReasonCustomInput');
+      if (inp) {
+        if (val === '__OTHER__') { inp.classList.remove('hidden'); inp.focus(); }
+        else inp.classList.add('hidden');
+      }
+    }
+
+    async function confirmKioskReasonSubmit() {
+      if (!KIOSK_PENDING) return;
+      const customInp = document.getElementById('kioskReasonCustomInput');
+      const reason = KIOSK_SELECTED_REASON === '__OTHER__'
+        ? String((customInp && customInp.value) || '').trim()
+        : String(KIOSK_SELECTED_REASON || '').trim();
+      if (!reason) return toast('⚠️ សូមជ្រើសមូលហេតុ ឬសរសេរមូលហេតុផ្សេងៗជាមុនសិន!');
+      const { empId, action } = KIOSK_PENDING;
+      KIOSK_PENDING = null;
+      closeModal('kioskReasonModal');
+      await submitKioskCheckInNow(empId, action, reason);
+    }
+
     async function kioskCheckIn(empId, action) {
+      const emp = (STATE.employees || []).find(e => e.empId === empId);
+      if (!emp) return;
+      if (action !== 'checkout') {
+        const lateM = getEmpLateMinutesLocal(emp);
+        if (lateM >= 1) {
+          KIOSK_PENDING = { empId, action };
+          KIOSK_SELECTED_REASON = '';
+          const desc = document.getElementById('kioskReasonDesc');
+          const lf = lateM >= 60 ? `${Math.floor(lateM / 60)} ម៉ោង ${lateM % 60} នាទី` : `${lateM} នាទី`;
+          if (desc) desc.innerHTML = `👤 <strong>${esc(emp.name)}</strong> (${esc(emp.empId)}) មកយឺត <strong style="color:#ef4444;">${lf}</strong> — សូមជ្រើសមូលហេតុ ឬសរសេរដៃ៖`;
+          const inp = document.getElementById('kioskReasonCustomInput');
+          if (inp) { inp.value = ''; inp.classList.add('hidden'); }
+          document.querySelectorAll('#kioskReasonModal button[onclick^="selectKioskReason"]').forEach(b => {
+            b.style.background = ''; b.style.color = ''; b.style.borderColor = '';
+          });
+          document.getElementById('kioskReasonModal').classList.remove('hidden');
+          return;
+        }
+      }
+      await submitKioskCheckInNow(empId, action, '');
+    }
+
+    async function submitKioskCheckInNow(empId, action, lateReason) {
       const emp = (STATE.employees || []).find(e => e.empId === empId);
       if (!emp) return;
       const actLabel = action === 'checkout' ? 'ចេញធ្វើការ' : 'ចូលធ្វើការ';
@@ -7408,11 +7494,11 @@
       const res = await fetch('/api/attendance/checkin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ empId, action, mode: 'kiosk', deviceLabel: 'Reception Kiosk' })
+        body: JSON.stringify({ empId, action, mode: 'kiosk', deviceLabel: 'Reception Kiosk', lateReason: lateReason || '' })
       });
       const d = await res.json();
       if (!d || !d.ok) return toast('⚠ ' + ((d && d.error) || 'មិនអាចកត់ត្រាបានទេ'));
-      toast(`✅ ${emp.name} — ${d.entry.statusLabel} (${d.entry.time})${d.attendanceTelegramSent ? ' · ✈ ផ្ញើគ្រុបរួច!' : ''}`);
+      toast(`✅ ${emp.name} — ${d.entry.statusLabel}${lateReason ? ` (${lateReason})` : ''} (${d.entry.time})${d.attendanceTelegramSent ? ' · ✈ ផ្ញើគ្រុបរួច!' : ''}`);
       await loadState(CURRENT_MONTH);
     }
 
@@ -7746,7 +7832,7 @@
 
       const logs = monthLogs.filter(l => (!fEmp || l.empId === fEmp) && (!fSt || l.statusColor === fSt));
       document.getElementById('attLogTable').innerHTML = logs.length ? `
-        <thead><tr><th>ថ្ងៃ/ម៉ោង</th><th>បុគ្គលិក</th><th>វេន</th><th>សកម្មភាព</th><th>រូបថតភស្តុតាង</th><th>ប្រភព & ទីតាំង</th><th>ស្ថានភាពម៉ោង</th><th class="text-right">លុបតេស្ត</th></tr></thead>
+        <thead><tr><th>ថ្ងៃ/ម៉ោង</th><th>បុគ្គលិក</th><th>វេន</th><th>សកម្មភាព</th><th>រូបថតភស្តុតាង</th><th>ប្រភព & ទីតាំង</th><th>ស្ថានភាពម៉ោង</th><th>មូលហេតុ (Reason)</th><th class="text-right">លុបតេស្ត</th></tr></thead>
         <tbody>${logs.map(l => `<tr>
           <td class="num">${esc(l.timestamp)}</td>
           <td>${empNameCellHtml(l.empId, l.name, `<div class="muted" style="font-size:10.5px;">${esc(l.empId)}</div>`, 34)}</td>
@@ -7755,6 +7841,7 @@
           <td>${l.selfieUrl ? `<a href="${l.selfieUrl}" target="_blank"><img src="${l.selfieUrl}" style="width:46px;height:36px;border-radius:6px;object-fit:cover;border:1px solid var(--border);"/></a>` : '<span class="muted">-</span>'}</td>
           <td><span class="badge badge-info">${esc(l.deviceStatus || l.geoStatus || 'Telegram Photo')}</span></td>
           <td>${l.statusColor==='red' ? `<span class="badge" style="background:rgba(239,68,68,.25);color:#fca5a5;border-color:#ef4444;font-weight:700;">${esc(l.statusLabel || ('🔴 ព្រមាន · យឺត '+l.lateMinutes+' នាទី'))}</span>` : (l.statusColor==='orange' ? `<span class="badge" style="background:rgba(249,115,22,.24);color:#fed7aa;border-color:#f97316;font-weight:700;">${esc(l.statusLabel || ('🟠 យឺត '+l.lateMinutes+' នាទី'))}</span>` : `<span class="badge" style="background:rgba(14,165,233,.22);color:#7dd3fc;border-color:#0ea5e9;font-weight:700;">${esc(l.statusLabel || '🔵 ទាន់ម៉ោង / មកមុន')}</span>`)}</td>
+          <td>${l.lateReason ? `<span class="badge badge-warn" style="font-size:11px;font-weight:700;">📝 ${esc(l.lateReason)}</span>` : '<span class="muted">—</span>'}</td>
           <td class="text-right"><button class="btn-sm btn-danger" onclick="requireAdminPin(() => deleteAttendanceEntry('${esc(l.id)}'), 'លុបកំណត់ត្រាសាកល្បង')">✕</button></td>
         </tr>`).join('')}</tbody>` : '<tbody><tr><td class="muted text-center" style="padding:18px;">មិនទាន់មានកំណត់ត្រាវត្តមានតាមលក្ខខណ្ឌនេះទេ — ផ្ញើរូបថត + សរសេរ «ចូលធ្វើការ» ចូលគ្រុប Telegram វានឹងរក្សាទុកអចិន្ត្រៃយ៍នៅទីនេះ!</td></tr></tbody>';
     }
@@ -7780,8 +7867,8 @@
     }
     function exportAttendanceCsv() {
       const logs = STATE.attendanceLogs || [];
-      const hdr = ['ថ្ងៃ/ម៉ោង','អត្តលេខ','ឈ្មោះបុគ្គលិក','វេន','សកម្មភាព','នាទីយឺត','ស្ថានភាព','ប្រភព'];
-      const lines = [hdr.join(',')].concat(logs.map(l => [l.timestamp, l.empId, l.name, l.shift, l.action, l.lateMinutes||0, l.statusLabel||'', l.deviceStatus||''].map(v => '"' + String(v||'').replace(/"/g,'""') + '"').join(',')));
+      const hdr = ['ថ្ងៃ/ម៉ោង','អត្តលេខ','ឈ្មោះបុគ្គលិក','វេន','សកម្មភាព','នាទីយឺត','មូលហេតុ','ស្ថានភាព','ប្រភព'];
+      const lines = [hdr.join(',')].concat(logs.map(l => [l.timestamp, l.empId, l.name, l.shift, l.action, l.lateMinutes||0, l.lateReason||'', l.statusLabel||'', l.deviceStatus||''].map(v => '"' + String(v||'').replace(/"/g,'""') + '"').join(',')));
       const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `nisai-attendance-${new Date().toISOString().slice(0,10)}.csv`; a.click();
     }
