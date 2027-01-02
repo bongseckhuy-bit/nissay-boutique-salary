@@ -97,6 +97,17 @@
       background: rgba(239,68,68,.9); color: #fff; font-size: 10.5px; font-weight: 800;
       padding: 3px 9px; border-radius: 999px; letter-spacing: .3px;
     }
+    .live-cam-brand {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      display: flex; align-items: center; gap: 8px; padding: 7px 10px;
+      background: linear-gradient(180deg, rgba(2,6,23,0) 0%, rgba(2,6,23,.82) 38%, rgba(2,6,23,.94) 100%);
+      border-top: 1px solid rgba(250,204,21,.45);
+      pointer-events: none;
+    }
+    .live-cam-brand img {
+      height: 36px; width: auto; object-fit: contain; flex-shrink: 0;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,.6));
+    }
     .cam-btn {
       display: block; width: 100%; text-align: center; padding: 12px 10px; border-radius: 12px;
       background: linear-gradient(135deg, rgba(14,165,233,.25), rgba(59,130,246,.25));
@@ -182,7 +193,7 @@
   <div class="box">
     <div id="mobLogo" style="text-align:center;margin-bottom:4px;"></div>
     <div class="top-badge-row">
-      <span id="appModeBadge" class="tg-mode-badge">✈ Telegram Mini App v3.0 · 24/7 Cloud</span>
+      <span id="appModeBadge" class="tg-mode-badge">✈ Telegram Mini App v3.1 · 24/7 Cloud</span>
     </div>
     <h1>ផ្ទះសំណាក់និស្ស័យប៊ូទិក</h1>
     <div class="sub">ចុះវត្តមាន ១ ចុច (កាមេរ៉ាផ្ទាល់ + បោះត្រាម៉ោង + GPS ផ្ទះសំណាក់)</div>
@@ -231,6 +242,13 @@
       <div id="liveCamWrap" class="live-cam-wrap">
         <video id="liveCamVideo" autoplay playsinline muted></video>
         <span class="live-cam-tag">● LIVE CAMERA</span>
+        <div id="liveCamBrandBar" class="live-cam-brand">
+          <img id="liveCamLogoImg" alt="NISSAI Logo" style="display:none;" />
+          <div style="min-width:0;line-height:1.28;">
+            <div id="liveCamBrandKh" style="font-size:12px;font-weight:800;color:#facc15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">ផ្ទះសំណាក់ និស្ស័យប៊ូទិក</div>
+            <div id="liveCamBrandEn" style="font-size:10px;font-weight:700;color:#e2e8f0;letter-spacing:.9px;">NISSAI BOUTIQUE · GPS VERIFIED</div>
+          </div>
+        </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" id="snapLiveBtn" class="cam-btn snap" style="display:none;" onclick="snapLiveCamera()">📸 ថត Selfie ឥឡូវ (បោះត្រាម៉ោង + GPS)</button>
@@ -288,6 +306,7 @@
 
     <script>
     window.__SEED_EMPS__ = [{"telegramChatId":"5493842194","boundDeviceId":"TG-5493842194","shift":"ថ្ងៃ","nameEn":"","name":"វឿន ស៊ាកហ៊ុយ","telegramUsername":"@SEAKHUY199","boundDeviceLabel":"Telegram @SEAKHUY199","address":"","dob":"","idCardPhoto":"","workStartTime":"07:00","empId":"EMP-001","baseSalary":800,"workEndTime":"19:00","gender":"ប្រុស","nationalId":"","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/151bes963uSBXT5ZHPGCB6PN2e99Y13F2","startDate":"2025-01-01","role":"ប្រធានគ្រប់គ្រងទូទៅ","phone":"087 888 908"},{"telegramChatId":"6902760775","boundDeviceId":"","shift":"ថ្ងៃ","nameEn":"","name":"សុក ម៉ាលីន","telegramUsername":"@sokmalin911","boundDeviceLabel":"","address":"","dob":"","idCardPhoto":"","workStartTime":"07:00","empId":"EMP-002","baseSalary":350,"workEndTime":"19:00","gender":"ស្រី","nationalId":"","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/1bjw1YoLft1y5KDBRu2insWNUelUIUgdx","startDate":"2025-02-01","role":"អនុប្រធានគ្រប់គ្រងទូទៅ","phone":""},{"telegramChatId":"1707821789","boundDeviceId":"","shift":"យប់","nameEn":"","name":"អាន សុផារ៉ាត់","telegramUsername":"@pharath1020","boundDeviceLabel":"","address":"","dob":"","workStartTime":"19:00","empId":"EMP-003","baseSalary":270,"workEndTime":"07:00","gender":"ស្រី","nationalId":"","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/10s06Aiz4AvS0bbjbaO4bXK05Dpit8S7S","startDate":"","role":"ផ្នែកគិតលុយ","phone":"+855 96 614 6269"},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","nameEn":"VICHET PANHAROTH","name":"វិចិត្រ បញ្ញារត្ន័","telegramUsername":"@panharoth99","boundDeviceLabel":"","address":"ភូមិរកាកោងត្បូង","dob":"2007-09-08","workStartTime":"07:00","empId":"EMP-004","baseSalary":220,"workEndTime":"19:00","gender":"ប្រុស","nationalId":"062398539","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/1LLO2eEbcjreGBV_4HOPNL4-63V3XIn4Y","startDate":"","role":"បំរើសេវាកម្មខាងក្រៅ","phone":"+855 96 834 3647"},{"telegramChatId":"1065338473","boundDeviceId":"TG-1065338473","shift":"ថ្ងៃ","nameEn":"AN SOPHARA","name":"អាន សុផារ៉ា","telegramUsername":"@Rakoch199","boundDeviceLabel":"Telegram @Rakoch199","address":"","dob":"2006-01-06","workStartTime":"07:00","empId":"EMP-005","baseSalary":270,"workEndTime":"19:00","gender":"ស្រី","nationalId":"062353206","status":"កំពុងធ្វើការ","photo":"https://lh3.googleusercontent.com/d/1xPoWiQszBZHYZVHFknCoflOw_aCkIf0q","startDate":"2025-05-01","role":"ផ្នែកគិតលុយ","phone":"+855 71 370 4440"},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ឆន សុផាន់ណាក់","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"កំពុងធ្វើការ","empId":"EMP-006","startDate":"Sat Nov 21 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ទួន រដ្ធា","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"កំពុងធ្វើការ","empId":"EMP-007","startDate":"Sat Nov 21 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ជា ជឿន","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"កំពុងធ្វើការ","empId":"EMP-008","startDate":"Mon Nov 30 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"6717811774","boundDeviceId":"","shift":"យប់","workStartTime":"19:00","name":"ថោង ជវី","telegramUsername":"@Esura168","boundDeviceLabel":"","nameEn":"THONG CHAVY","empId":"EMP-009","baseSalary":220,"workEndTime":"07:00","gender":"ប្រុស","status":"កំពុងធ្វើការ","photo":"","startDate":"Thu Oct 22 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ផន បូរិន","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"ឈប់ហើយ","empId":"EMP-010","startDate":"Sat Mar 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ចាន់ ដែន","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-011","startDate":"Sat Mar 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"សឿយ ស្រីណាក់","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-012","startDate":"Wed Jul 01 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ពោធិ បញ្ញា","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"ឈប់ហើយ","empId":"EMP-013","startDate":"Thu Oct 08 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ម៉ាន់ មាស","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ប្រុស","status":"ឈប់ហើយ","empId":"EMP-014","startDate":"Sat Mar 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ហឿន សុភក្រ័","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-015","startDate":"Tue Apr 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែករៀបចំបន្ទប់ និងសម្អាតទូទៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"គុយ ចាន់នី","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":270,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-016","startDate":"Thu May 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែកគិតលុយ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"លាង ស៊ូអុីង","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":270,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-017","startDate":"Thu May 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"ផ្នែកគិតលុយ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"យប់","name":"ឃាង លាងហាក់","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-018","startDate":"Sun Jun 01 2025 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""},{"telegramChatId":"","boundDeviceId":"","shift":"ថ្ងៃ","name":"ទូច សុឃីម","telegramUsername":"","boundDeviceLabel":"","photo":"","baseSalary":220,"gender":"ស្រី","status":"ឈប់ហើយ","empId":"EMP-019","startDate":"Tue Sep 15 2026 00:00:00 GMT+0700 (ម៉ោង​នៅ​ឥណ្ឌូចិន)","role":"បំរើសេវាកម្មខាងក្រៅ","phone":""}];
+    window.__NISAI_LOGO_DATA_URL__ = 'data:image/png;base64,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';
     (function(){
       var p = new URLSearchParams(location.search);
       var apiParam = p.get('api');
@@ -328,6 +347,8 @@
     }
 
     var selfieB64 = '';
+    var rawSelfieCanvas = null;
+    var LOADED_LOGO_IMG = null;
     var APP_STATE = null;
     var LIVE_STREAM = null;
     var CUR_GPS = { lat: null, lng: null, accuracy: null, distM: null, ok: false };
@@ -365,8 +386,8 @@
     var modeBadge = document.getElementById('appModeBadge');
     if (modeBadge) {
       modeBadge.textContent = IS_TG_MINI_APP
-        ? ('✈ Telegram Mini App v3.0' + (tgUsername ? ' · @' + tgUsername : ' · Verified ✓'))
-        : '📱 Mobile Web Check-In v3.0 · 24/7 Cloud';
+        ? ('✈ Telegram Mini App v3.1' + (tgUsername ? ' · @' + tgUsername : ' · Verified ✓'))
+        : '📱 Mobile Web Check-In v3.1 · 24/7 Cloud';
     }
 
     function haptic(type) {
@@ -494,28 +515,183 @@
       }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 });
     }
 
-    function drawTimestampWatermark(ctx, w, h) {
+    function getOverlayCfg() {
+      var ov = (APP_STATE && APP_STATE.config && APP_STATE.config.selfieOverlay) || {};
+      return {
+        showLogo: ov.showLogo !== false,
+        logoDataUrl: ov.logoDataUrl || '',
+        logoSize: Math.max(32, Math.min(84, Number(ov.logoSize || 52))),
+        brandKh: (ov.brandKh != null && String(ov.brandKh).trim()) ? String(ov.brandKh).trim() : 'ផ្ទះសំណាក់ និស្ស័យប៊ូទិក',
+        brandEn: (ov.brandEn != null && String(ov.brandEn).trim()) ? String(ov.brandEn).trim() : 'NISSAI BOUTIQUE',
+        frameStyle: ov.frameStyle || 'executive_gold',
+        accentColor: ov.accentColor || '#facc15',
+        position: ov.position === 'top' ? 'top' : 'bottom',
+        showTime: ov.showTime !== false,
+        showGps: ov.showGps !== false,
+        showEmpName: ov.showEmpName !== false,
+        showActionBadge: ov.showActionBadge !== false
+      };
+    }
+
+    function preloadBrandLogo() {
+      var ov = getOverlayCfg();
+      var src = ov.logoDataUrl || window.__NISAI_LOGO_DATA_URL__ || (APP_STATE && APP_STATE.config && APP_STATE.config.logoUrl) || '';
+      var liveLogo = document.getElementById('liveCamLogoImg');
+      var liveKh = document.getElementById('liveCamBrandKh');
+      var liveEn = document.getElementById('liveCamBrandEn');
+      var liveBar = document.getElementById('liveCamBrandBar');
+      if (liveKh) { liveKh.textContent = ov.brandKh; liveKh.style.color = ov.accentColor; }
+      if (liveEn) liveEn.textContent = ov.brandEn + ' · LIVE GPS';
+      if (liveBar) {
+        liveBar.style.top = ov.position === 'top' ? '0' : 'auto';
+        liveBar.style.bottom = ov.position === 'top' ? 'auto' : '0';
+      }
+      if (!src || !ov.showLogo) {
+        LOADED_LOGO_IMG = null;
+        if (liveLogo) liveLogo.style.display = 'none';
+        return;
+      }
+      var im = new Image();
+      if (src.indexOf('data:') !== 0) im.crossOrigin = 'anonymous';
+      im.onload = function() {
+        try {
+          var tc = document.createElement('canvas'); tc.width = 4; tc.height = 4;
+          tc.getContext('2d').drawImage(im, 0, 0, 4, 4);
+          tc.toDataURL(); // verify non-tainted!
+          LOADED_LOGO_IMG = im;
+          if (liveLogo) { liveLogo.src = src; liveLogo.style.display = 'block'; }
+        } catch (eTaint) {
+          if (window.__NISAI_LOGO_DATA_URL__ && src !== window.__NISAI_LOGO_DATA_URL__) {
+            var fb = new Image();
+            fb.onload = function(){ LOADED_LOGO_IMG = fb; if (liveLogo) { liveLogo.src = window.__NISAI_LOGO_DATA_URL__; liveLogo.style.display = 'block'; } };
+            fb.src = window.__NISAI_LOGO_DATA_URL__;
+          }
+        }
+      };
+      im.onerror = function() {
+        if (window.__NISAI_LOGO_DATA_URL__ && src !== window.__NISAI_LOGO_DATA_URL__) {
+          var fb = new Image();
+          fb.onload = function(){ LOADED_LOGO_IMG = fb; if (liveLogo) { liveLogo.src = window.__NISAI_LOGO_DATA_URL__; liveLogo.style.display = 'block'; } };
+          fb.src = window.__NISAI_LOGO_DATA_URL__;
+        }
+      };
+      im.src = src;
+    }
+
+    function drawTimestampWatermark(ctx, w, h, actionType) {
+      var ov = getOverlayCfg();
       var clk = getPhnomPenhClockParts();
       var empId = document.getElementById('empSelect').value;
       var emp = APP_STATE && (APP_STATE.employees || []).find(function(x){ return x.empId === empId; });
-      var empName = emp ? emp.name : (tgFullName || 'Staff');
-      var gpsLbl = (CUR_GPS.distM !== null) ? ('GPS ' + CUR_GPS.distM + 'm ✓') : 'Cloud 24/7 ✓';
+      var empName = emp ? (emp.name + ' (' + emp.empId + ')') : (tgFullName || 'Staff');
+      var geo = (APP_STATE && APP_STATE.config && APP_STATE.config.geofence) || { lat: 11.511841, lng: 104.871098 };
+      var gpsLbl = (CUR_GPS.distM !== null)
+        ? ('GPS ' + CUR_GPS.distM + 'm · ' + Number(CUR_GPS.lat).toFixed(4) + ', ' + Number(CUR_GPS.lng).toFixed(4) + ' ✓')
+        : ('GPS ' + Number(geo.lat || 11.511841).toFixed(4) + ', ' + Number(geo.lng || 104.871098).toFixed(4));
 
-      var barH = Math.max(46, Math.round(h * 0.16));
-      var grad = ctx.createLinearGradient(0, h - barH - 12, 0, h);
-      grad.addColorStop(0, 'rgba(2, 6, 23, 0)');
-      grad.addColorStop(0.25, 'rgba(2, 6, 23, 0.78)');
-      grad.addColorStop(1, 'rgba(2, 6, 23, 0.92)');
+      // 1. Luxury Frame Border
+      if (ov.frameStyle !== 'none') {
+        var borderCol = ov.frameStyle === 'royal_blue' ? '#38bdf8' : (ov.frameStyle === 'emerald_glass' ? '#22c55e' : ov.accentColor);
+        ctx.save();
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = Math.max(4, Math.round(w * 0.011));
+        ctx.strokeRect(3, 3, w - 6, h - 6);
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(9, 9, w - 18, h - 18);
+        ctx.restore();
+      }
+
+      // 2. Top-Right Action Badge (Check-In / Check-Out)
+      if (ov.showActionBadge) {
+        var isOut = actionType === 'checkout';
+        var badgeTxt = isOut ? '↪ CHECK-OUT · ចេញធ្វើការ' : (actionType === 'checkin' ? '✓ CHECK-IN · ចូលធ្វើការ' : '● LIVE SELFIE');
+        var badgeBg = isOut ? 'rgba(234,88,12,0.92)' : (actionType === 'checkin' ? 'rgba(22,163,74,0.92)' : 'rgba(14,165,233,0.90)');
+        ctx.save();
+        ctx.font = 'bold ' + Math.max(11, Math.round(w * 0.026)) + 'px "Khmer OS Siemreap", "Siemreap", sans-serif';
+        var tw = ctx.measureText(badgeTxt).width;
+        var bw = tw + 22, bh = 26;
+        var bx = w - bw - 14, by = (ov.position === 'top' ? (h - bh - 14) : 14);
+        ctx.fillStyle = badgeBg;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 13) : ctx.fillRect(bx, by, bw, bh);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(badgeTxt, bx + 11, by + 17);
+        ctx.restore();
+      }
+
+      // 3. Brand Bar (Logo + និស្ស័យ / NISSAI + Employee + Date/Time + GPS)
+      var barH = Math.max(76, Math.round(h * 0.23));
+      var barY = ov.position === 'top' ? 0 : (h - barH);
+      var grad = ctx.createLinearGradient(0, ov.position === 'top' ? 0 : (barY - 14), 0, ov.position === 'top' ? (barH + 14) : h);
+      var bgTint = ov.frameStyle === 'royal_blue' ? '15,23,66' : (ov.frameStyle === 'emerald_glass' ? '6,44,32' : '8,15,32');
+      if (ov.position === 'top') {
+        grad.addColorStop(0, 'rgba(' + bgTint + ', 0.94)');
+        grad.addColorStop(0.75, 'rgba(' + bgTint + ', 0.80)');
+        grad.addColorStop(1, 'rgba(' + bgTint + ', 0)');
+      } else {
+        grad.addColorStop(0, 'rgba(' + bgTint + ', 0)');
+        grad.addColorStop(0.22, 'rgba(' + bgTint + ', 0.82)');
+        grad.addColorStop(1, 'rgba(' + bgTint + ', 0.95)');
+      }
       ctx.fillStyle = grad;
-      ctx.fillRect(0, h - barH - 12, w, barH + 12);
+      ctx.fillRect(0, ov.position === 'top' ? 0 : (barY - 14), w, barH + 14);
 
-      ctx.fillStyle = '#facc15';
-      ctx.font = 'bold ' + Math.max(12, Math.round(w * 0.032)) + 'px sans-serif';
-      ctx.fillText('NISSAY BOUTIQUE  |  ' + clk.isoDate + ' ' + clk.time, 12, h - Math.round(barH * 0.52));
+      // Accent hairline
+      ctx.fillStyle = ov.accentColor;
+      ctx.fillRect(12, ov.position === 'top' ? (barH - 2) : barY, w - 24, 2);
 
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = '600 ' + Math.max(11, Math.round(w * 0.028)) + 'px sans-serif';
-      ctx.fillText(empName + '  ·  ' + gpsLbl + '  ·  LIVE', 12, h - Math.round(barH * 0.16));
+      // Draw Logo right next to Brand Text
+      var textX = 16;
+      if (ov.showLogo && LOADED_LOGO_IMG) {
+        var lh = Math.min(barH - 14, Math.round(ov.logoSize * (w / 540)));
+        var lw = Math.round(lh * (LOADED_LOGO_IMG.width / Math.max(1, LOADED_LOGO_IMG.height)));
+        var ly = barY + Math.round((barH - lh) / 2);
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.65)';
+        ctx.shadowBlur = 8;
+        ctx.drawImage(LOADED_LOGO_IMG, 14, ly, lw, lh);
+        ctx.restore();
+        textX = 14 + lw + 12;
+      }
+
+      // Line 1: Khmer + English Brand («ផ្ទះសំណាក់ និស្ស័យប៊ូទិក · NISSAI»)
+      var f1 = Math.max(13, Math.round(w * 0.031));
+      var f2 = Math.max(11, Math.round(w * 0.024));
+      var f3 = Math.max(10, Math.round(w * 0.022));
+      ctx.fillStyle = ov.accentColor;
+      ctx.font = 'bold ' + f1 + 'px "Khmer OS Siemreap", "Siemreap", sans-serif';
+      ctx.fillText(ov.brandKh + '  •  ' + ov.brandEn, textX, barY + Math.round(barH * 0.34));
+
+      // Line 2: Employee Name + Date/Time
+      var line2Parts = [];
+      if (ov.showEmpName) line2Parts.push('👤 ' + empName);
+      if (ov.showTime) line2Parts.push('⏰ ' + clk.isoDate + ' ' + clk.time);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 ' + f2 + 'px "Khmer OS Siemreap", "Siemreap", sans-serif';
+      if (line2Parts.length) ctx.fillText(line2Parts.join('   |   '), textX, barY + Math.round(barH * 0.64));
+
+      // Line 3: Verified GPS coordinates & distance
+      if (ov.showGps) {
+        ctx.fillStyle = '#86efac';
+        ctx.font = '600 ' + f3 + 'px sans-serif';
+        ctx.fillText('📍 ' + gpsLbl + '   ·   CLOUD 24/7 VERIFIED', textX, barY + Math.round(barH * 0.89));
+      }
+    }
+
+    function renderStampedSelfie(actionType) {
+      if (!rawSelfieCanvas) return selfieB64;
+      var c = document.createElement('canvas');
+      c.width = rawSelfieCanvas.width;
+      c.height = rawSelfieCanvas.height;
+      var ctx = c.getContext('2d');
+      ctx.drawImage(rawSelfieCanvas, 0, 0);
+      drawTimestampWatermark(ctx, c.width, c.height, actionType || '');
+      return c.toDataURL('image/jpeg', 0.82);
     }
 
     function stopLiveCamera() {
@@ -563,11 +739,11 @@
         });
     }
 
-    function snapLiveCamera(silentAuto) {
+    function snapLiveCamera(silentAuto, actionType) {
       var video = document.getElementById('liveCamVideo');
       if (!video || !video.videoWidth) return false;
       var c = document.createElement('canvas');
-      var maxW = 560;
+      var maxW = 580;
       var scale = Math.min(1, maxW / video.videoWidth);
       c.width = Math.round(video.videoWidth * scale);
       c.height = Math.round(video.videoHeight * scale);
@@ -577,14 +753,14 @@
       ctx.scale(-1, 1);
       ctx.drawImage(video, 0, 0, c.width, c.height);
       ctx.restore();
-      drawTimestampWatermark(ctx, c.width, c.height);
+      rawSelfieCanvas = c;
 
-      selfieB64 = c.toDataURL('image/jpeg', 0.80);
+      selfieB64 = renderStampedSelfie(actionType || '');
       document.getElementById('preview').src = selfieB64;
       document.getElementById('previewWrap').style.display = 'block';
       stopLiveCamera();
       document.getElementById('startCamBtn').style.display = 'none';
-      document.getElementById('photoBadge').textContent = '✅ ថតផ្ទាល់ + បោះត្រាម៉ោង ✓';
+      document.getElementById('photoBadge').textContent = '✅ Logo + NISSAI + ម៉ោង ✓';
       document.getElementById('photoBadge').style.color = '#22c55e';
       if (!silentAuto) haptic('medium');
       return true;
@@ -592,6 +768,7 @@
 
     function retakePhoto() {
       selfieB64 = '';
+      rawSelfieCanvas = null;
       document.getElementById('previewWrap').style.display = 'none';
       if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
         startLiveCamera();
@@ -608,19 +785,19 @@
         var img = new Image();
         img.onload = function() {
           var c = document.createElement('canvas');
-          var maxW = 560;
+          var maxW = 580;
           var scale = Math.min(1, maxW / img.width);
           c.width = Math.round(img.width * scale);
           c.height = Math.round(img.height * scale);
           var ctx = c.getContext('2d');
           ctx.drawImage(img, 0, 0, c.width, c.height);
-          drawTimestampWatermark(ctx, c.width, c.height);
-          selfieB64 = c.toDataURL('image/jpeg', 0.80);
+          rawSelfieCanvas = c;
+          selfieB64 = renderStampedSelfie('');
           document.getElementById('preview').src = selfieB64;
           document.getElementById('previewWrap').style.display = 'block';
           document.getElementById('camBtnLabel').style.display = 'none';
           document.getElementById('startCamBtn').style.display = 'none';
-          document.getElementById('photoBadge').textContent = '✅ ថតរូប + បោះត្រាម៉ោង ✓';
+          document.getElementById('photoBadge').textContent = '✅ Logo + NISSAI + ម៉ោង ✓';
           document.getElementById('photoBadge').style.color = '#22c55e';
           haptic('medium');
         };
@@ -747,6 +924,7 @@
 
         renderEmployeeToday(sel.value);
         updateGpsUi();
+        preloadBrandLogo();
         // Auto-open live camera inside Mini App for 1-tap Selfie!
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
           startLiveCamera();
@@ -768,9 +946,34 @@
       var empId = document.getElementById('empSelect').value;
       if (!empId) return;
 
-      // Auto-snap live Selfie if live camera is open & user tapped Check-In directly (TRUE 1-TAP!)
+      // STRICT GPS GEOFENCE ENFORCEMENT (Must be physically inside Nissay Boutique radius!)
+      var geoCfg = (APP_STATE && APP_STATE.config && APP_STATE.config.geofence) || { enabled: true, lat: 11.511841, lng: 104.871098, radiusMeters: 200 };
+      if (geoCfg.enabled !== false) {
+        var msgErr = document.getElementById('msg');
+        if (CUR_GPS.lat === null || CUR_GPS.lng === null) {
+          haptic('error');
+          msgErr.style.display = 'block';
+          msgErr.className = 'msg err';
+          msgErr.innerHTML = '📍 <strong>តម្រូវឱ្យបើកទីតាំង GPS ជាមុនសិន!</strong><br/>សូមចុច Allow Location ឬចុចប៊ូតុង 🔄 GPS ខាងលើ ដើម្បីផ្ទៀងផ្ទាត់ថាអ្នកពិតជានៅផ្ទះសំណាក់និស្ស័យប៊ូទិក។';
+          refreshGps();
+          return;
+        }
+        updateGpsUi();
+        if (!CUR_GPS.ok) {
+          haptic('error');
+          msgErr.style.display = 'block';
+          msgErr.className = 'msg err';
+          msgErr.innerHTML = '🚫 <strong>មិនអាចចុះវត្តមានពីក្រៅផ្ទះសំណាក់បានទេ!</strong><br/>ទីតាំងរបស់អ្នកនៅឆ្ងាយ <strong>' + CUR_GPS.distM + ' ម៉ែត្រ</strong> (អនុញ្ញាតអតិបរមា ' + Number(geoCfg.radiusMeters || 200) + ' ម៉ែត្រពីផ្ទះសំណាក់)។';
+          return;
+        }
+      }
+
+      // Auto-snap live Selfie OR re-stamp with final Check-In / Check-Out action badge!
       if (!selfieB64 && LIVE_STREAM) {
-        snapLiveCamera(true);
+        snapLiveCamera(true, action);
+      } else if (rawSelfieCanvas) {
+        selfieB64 = renderStampedSelfie(action);
+        document.getElementById('preview').src = selfieB64;
       }
 
       localStorage.setItem('nb_last_emp', empId);
@@ -797,6 +1000,8 @@
         selfieBase64: selfieB64,
         lat: CUR_GPS.lat,
         lng: CUR_GPS.lng,
+        gpsAccuracy: CUR_GPS.accuracy,
+        requireGps: geoCfg.enabled !== false,
         deviceId: deviceId,
         deviceLabel: deviceLabel,
         tgUserId: tgUserId,
