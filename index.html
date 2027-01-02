@@ -61,6 +61,13 @@
     body.theme-ivory .badge-warn { color: #b45309; background: #fef3c7; }
     body.theme-ivory .badge-err { color: #b91c1c; background: #fee2e2; }
     body.theme-ivory .badge-info { color: #0369a1; background: #e0f2fe; }
+    body.theme-ivory #cloudBar { background: linear-gradient(90deg, #eff6ff, #eef2ff) !important; border-color: #93c5fd !important; color: #0f172a !important; }
+    body.theme-ivory #cloudBar .muted { color: #334155 !important; }
+    body.theme-ivory #tab-hrstd > .card:first-child { background: linear-gradient(135deg, #f5f3ff, #eff6ff) !important; border-color: #c4b5fd !important; }
+    body.theme-ivory #tab-hrstd > .card:first-child h2 { color: #6d28d9 !important; }
+    body.theme-ivory #tab-hrstd > .card:first-child .muted { color: #334155 !important; }
+    body.theme-ivory #tab-attendance > .card { color: #0f172a; }
+    body.theme-ivory #tab-attendance .muted { color: #334155; }
     body.theme-midnight { --bg:#0f172a; --surface:rgba(30,41,59,.94); --surface-2:rgba(22,32,51,.9); --border:#334155; --text:#f8fafc; --muted:#94a3b8; --primary:#3b82f6; --primary-fg:#ffffff; }
     body.theme-rosewood { --bg:#1f0e16; --surface:rgba(56,20,36,.92); --surface-2:rgba(38,13,24,.9); --border:rgba(244,114,182,.28); --text:#fdf2f8; --muted:#fbcfe8; --primary:#e11d48; --primary-fg:#ffffff; }
     * { box-sizing: border-box; font-family: var(--app-font) !important; }
@@ -387,7 +394,7 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.12</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.13</span></div>
           </div>
         </div>
         <div class="row">
@@ -1955,13 +1962,14 @@
   <div id="printMount"></div>
   <div id="toast" class="toast hidden"></div>
 
-  <!-- GLOBAL FROSTED WHITE LOADING OVERLAY (BLOCKS DUPLICATE CLICKS ACROSS ENTIRE SYSTEM) -->
+  <!-- GLOBAL FROSTED WHITE LOADING OVERLAY (BLOCKS DUPLICATE CLICKS + FREEZE-SAFE) -->
   <div id="globalLoadingOverlay" class="no-print" aria-live="polite" aria-busy="true">
     <div class="glo-card">
       <div class="glo-spinner"></div>
       <div id="gloTitle" class="glo-title">⏳ កំពុងដំណើរការ...</div>
       <div id="gloMsg" class="glo-sub">សូមរង់ចាំបន្តិច ប្រព័ន្ធកំពុងរក្សាទុក និងធ្វើសមកាលកម្មទិន្នន័យ</div>
       <div class="glo-hint">🔒 កំពុងការពារកុំឲ្យចុចស្ទួន — សូមកុំបិទទំព័រនេះ</div>
+      <button id="gloForceCloseBtn" type="button" class="btn-sm hidden" onclick="forceDismissGlobalLoader()" style="margin-top:10px;border-color:#94a3b8;color:#475569;background:#f1f5f9;">✕ បិទផ្ទាំងរង់ចាំ (បើអ៊ីនធឺណិតយឺត)</button>
     </div>
   </div>
 
@@ -2387,9 +2395,12 @@
         '/api/background/save': '🖼 កំពុងរក្សាទុករូបផ្ទៃខាងក្រោយ...'
       };
 
+      let dismissHintTimer = null;
       function showGlobalLoader(msg, title) {
         busyCount++;
         const ov = document.getElementById('globalLoadingOverlay');
+        const closeBtn = document.getElementById('gloForceCloseBtn');
+        if (closeBtn) closeBtn.classList.add('hidden');
         if (ov) {
           const tEl = document.getElementById('gloTitle');
           const mEl = document.getElementById('gloMsg');
@@ -2398,26 +2409,53 @@
           if (mEl) mEl.textContent = msg || 'សូមរង់ចាំបន្តិច ប្រព័ន្ធកំពុងដំណើរការ';
           ov.classList.add('active');
         }
+        clearTimeout(dismissHintTimer);
+        dismissHintTimer = setTimeout(() => {
+          const b = document.getElementById('gloForceCloseBtn');
+          if (b && busyCount > 0) b.classList.remove('hidden');
+        }, 6000);
         clearTimeout(safetyTimer);
-        safetyTimer = setTimeout(() => { busyCount = 0; const o = document.getElementById('globalLoadingOverlay'); if (o) o.classList.remove('active'); }, 45000);
+        safetyTimer = setTimeout(() => { forceDismissGlobalLoader(); }, 18000);
       }
 
       function hideGlobalLoader() {
         busyCount = Math.max(0, busyCount - 1);
         if (busyCount === 0) {
           clearTimeout(safetyTimer);
+          clearTimeout(dismissHintTimer);
           const ov = document.getElementById('globalLoadingOverlay');
           if (ov) ov.classList.remove('active');
+          const closeBtn = document.getElementById('gloForceCloseBtn');
+          if (closeBtn) closeBtn.classList.add('hidden');
         }
+      }
+
+      function forceDismissGlobalLoader() {
+        busyCount = 0;
+        clearTimeout(safetyTimer);
+        clearTimeout(dismissHintTimer);
+        const ov = document.getElementById('globalLoadingOverlay');
+        if (ov) ov.classList.remove('active');
+        const closeBtn = document.getElementById('gloForceCloseBtn');
+        if (closeBtn) closeBtn.classList.add('hidden');
       }
 
       window.showGlobalLoader = showGlobalLoader;
       window.hideGlobalLoader = hideGlobalLoader;
+      window.forceDismissGlobalLoader = forceDismissGlobalLoader;
       window.isGlobalBusy = () => busyCount > 0;
 
-      // 1. Block ALL clicks while loading overlay is active + 350ms anti-double-tap guard on action buttons
+      // Global crash-proof error boundary: NEVER allow an unhandled error to leave the loading overlay stuck!
+      window.addEventListener('error', () => { if (busyCount > 0) forceDismissGlobalLoader(); });
+      window.addEventListener('unhandledrejection', () => { if (busyCount > 0) forceDismissGlobalLoader(); });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && busyCount > 0) forceDismissGlobalLoader();
+      });
+
+      // 1. Block ALL clicks while loading overlay is active (EXCEPT emergency dismiss button!) + 350ms anti-double-tap guard
       document.addEventListener('click', (ev) => {
         if (busyCount > 0) {
+          if (ev.target && ev.target.closest && ev.target.closest('#gloForceCloseBtn')) return;
           ev.preventDefault();
           ev.stopImmediatePropagation();
           return false;
@@ -2510,12 +2548,13 @@
         }
       }, true);
 
-      // 2. Automatically wrap window.fetch so EVERY POST /api/* action shows the white frosted overlay!
+      // 2. Automatically wrap window.fetch so POST /api/* actions show the white frosted overlay (skipping silent background preference saves!)
       const prevFetch = window.fetch.bind(window);
       window.fetch = async function(input, init) {
         const urlStr = typeof input === 'string' ? input : (input && input.url ? input.url : '');
         const method = ((init && init.method) || 'GET').toUpperCase();
-        const isApiPost = urlStr.startsWith('/api/') && method === 'POST';
+        const isSilent = Boolean((init && init.silent) || (init && init.headers && (init.headers['X-Silent'] || init.headers['x-silent'])));
+        const isApiPost = urlStr.startsWith('/api/') && method === 'POST' && !isSilent;
         if (!isApiPost) return prevFetch(input, init);
         const pathKey = urlStr.split('?')[0];
         const msg = ROUTE_LABELS[pathKey] || '⏳ កំពុងរក្សាទុក និងធ្វើសមកាលកម្មទិន្នន័យ...';
@@ -2608,7 +2647,7 @@
       localStorage.setItem('nissay_ui_theme', next);
       if (STATE && STATE.config) STATE.config.themePreset = next;
       applyTheme(next);
-      fetch('/api/config', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ themePreset: next }) }).catch(()=>{});
+      fetch('/api/config', { method:'POST', silent: true, headers:{'Content-Type':'application/json','X-Silent':'1'}, body:JSON.stringify({ themePreset: next }) }).catch(()=>{});
       toast(next === 'ivory' ? '☀ បានប្តូរទៅផ្ទៃស (Light Mode) ងាយស្រួលមើល!' : '🌙 បានប្តូរទៅផ្ទៃខ្មៅ (Dark Mode)!');
     }
     function applyCustomAccent(hex) {
@@ -6935,11 +6974,13 @@
         localStorage.setItem(roomDraftKey(mk), JSON.stringify({ dirty: true, updatedAt: Date.now(), data: rm }));
       } catch (_) {}
       ROOM_DIRTY[mk] = true;
+      ROOM_EDITED_THIS_SESSION = true;
       updateRoomDirtyBadges(mk);
     }
     function clearRoomDraftLocal(mk) {
       try { localStorage.removeItem(roomDraftKey(mk)); } catch (_) {}
       ROOM_DIRTY[mk] = false;
+      ROOM_EDITED_THIS_SESSION = false;
       updateRoomDirtyBadges(mk);
     }
     function updateRoomDirtyBadges(mk) {
@@ -6958,8 +6999,9 @@
         if (bar) bar.style.borderColor = '#22c55e';
       }
     }
+    let ROOM_EDITED_THIS_SESSION = false;
     window.addEventListener('beforeunload', (e) => {
-      const hasDirty = Object.keys(ROOM_DIRTY).some(k => ROOM_DIRTY[k]);
+      const hasDirty = ROOM_EDITED_THIS_SESSION && Object.keys(ROOM_DIRTY).some(k => ROOM_DIRTY[k]);
       if (hasDirty) { e.preventDefault(); e.returnValue = ''; }
     });
 

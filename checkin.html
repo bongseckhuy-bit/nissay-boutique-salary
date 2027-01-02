@@ -117,8 +117,8 @@
       background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; border-color: #7dd3fc;
       box-shadow: 0 6px 18px rgba(14,165,233,.35);
     }
-    .preview-wrap { position: relative; margin-top: 4px; display: none; }
-    .preview { width: 100%; max-height: 230px; object-fit: cover; border-radius: 12px; border: 2px solid #22c55e; display: block; }
+    .preview-wrap { position: relative; margin-top: 4px; display: none; background: #020617; border-radius: 12px; overflow: hidden; border: 2px solid #22c55e; }
+    .preview { width: 100%; height: auto; max-height: 380px; object-fit: contain; display: block; background: #020617; }
     .retake-btn {
       position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,.85); color: #fff;
       border: 1px solid #38bdf8; border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
@@ -193,7 +193,7 @@
   <div class="box">
     <div id="mobLogo" style="text-align:center;margin-bottom:4px;"></div>
     <div class="top-badge-row">
-      <span id="appModeBadge" class="tg-mode-badge">✈ Telegram Mini App v3.1 · 24/7 Cloud</span>
+      <span id="appModeBadge" class="tg-mode-badge">✈ Telegram Mini App v3.2 · 24/7 Cloud</span>
     </div>
     <h1>ផ្ទះសំណាក់និស្ស័យប៊ូទិក</h1>
     <div class="sub">ចុះវត្តមាន ១ ចុច (កាមេរ៉ាផ្ទាល់ + បោះត្រាម៉ោង + GPS ផ្ទះសំណាក់)</div>
@@ -386,8 +386,8 @@
     var modeBadge = document.getElementById('appModeBadge');
     if (modeBadge) {
       modeBadge.textContent = IS_TG_MINI_APP
-        ? ('✈ Telegram Mini App v3.1' + (tgUsername ? ' · @' + tgUsername : ' · Verified ✓'))
-        : '📱 Mobile Web Check-In v3.1 · 24/7 Cloud';
+        ? ('✈ Telegram Mini App v3.2' + (tgUsername ? ' · @' + tgUsername : ' · Verified ✓'))
+        : '📱 Mobile Web Check-In v3.2 · 24/7 Cloud';
     }
 
     function haptic(type) {
@@ -496,6 +496,7 @@
       fallbackBrowserGps();
     }
 
+    var GPS_WATCHDOG = null;
     function fallbackBrowserGps() {
       var pill = document.getElementById('gpsPill');
       var txt = document.getElementById('gpsText');
@@ -504,12 +505,21 @@
         txt.textContent = '📍 ឧបករណ៍មិនគាំទ្រ GPS';
         return;
       }
+      clearTimeout(GPS_WATCHDOG);
+      GPS_WATCHDOG = setTimeout(function(){
+        if (CUR_GPS.lat === null) {
+          pill.className = 'live-pill warn';
+          txt.textContent = '📍 សូមចុច Allow Location ឬចុច 🔄 GPS ដើម្បីចាប់ទីតាំង';
+        }
+      }, 11000);
       navigator.geolocation.getCurrentPosition(function(pos){
+        clearTimeout(GPS_WATCHDOG);
         CUR_GPS.lat = pos.coords.latitude;
         CUR_GPS.lng = pos.coords.longitude;
         CUR_GPS.accuracy = Math.round(pos.coords.accuracy || 0);
         updateGpsUi();
       }, function(){
+        clearTimeout(GPS_WATCHDOG);
         pill.className = 'live-pill warn';
         txt.textContent = '📍 សូមចុច Allow Location ដើម្បីផ្ទៀងទីតាំង';
       }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 });
