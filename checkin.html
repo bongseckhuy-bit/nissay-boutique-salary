@@ -3,41 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ស្កែនវត្តមាន ២៤/៧ — ផ្ទះសំណាក់និស្ស័យប៊ូទិក</title>
+  <title>Mini App វត្តមាន ២៤/៧ — ផ្ទះសំណាក់និស្ស័យប៊ូទិក</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Siemreap&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; font-family: 'Khmer OS Siemreap', 'Siemreap', 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Khmer OS Siemreap', 'Siemreap', 'Segoe UI', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 55%, #090d16 100%);
+      background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 55%, #070b14 100%);
       color: #f8fafc;
       min-height: 100vh;
-      padding: 14px 12px 28px;
+      padding: 12px 11px 28px;
     }
     .box {
       max-width: 450px;
       margin: 0 auto;
       background: linear-gradient(180deg, rgba(30,41,59,.96), rgba(15,23,42,.98));
-      border: 1.5px solid rgba(212,175,55,.45);
+      border: 1.5px solid rgba(212,175,55,.5);
       border-radius: 22px;
-      padding: 18px 16px;
-      box-shadow: 0 20px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+      padding: 16px 14px;
+      box-shadow: 0 22px 54px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.1);
     }
-    h1 { margin: 2px 0 0; font-size: 19px; text-align: center; color: #facc15; letter-spacing: .2px; }
-    .sub { text-align: center; font-size: 12px; color: #cbd5e1; margin: 4px 0 10px; }
+    .top-badge-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .tg-mode-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: linear-gradient(135deg, rgba(14,165,233,.28), rgba(56,189,248,.18));
+      border: 1px solid rgba(56,189,248,.6); color: #bae6fd;
+    }
+    h1 { margin: 2px 0 0; font-size: 18.5px; text-align: center; color: #facc15; letter-spacing: .2px; }
+    .sub { text-align: center; font-size: 11.5px; color: #cbd5e1; margin: 3px 0 8px; }
     .clock-bar {
-      text-align: center;
-      font-size: 26px;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: 1px;
-      margin: 2px 0 10px;
-      text-shadow: 0 2px 12px rgba(56,189,248,.45);
+      text-align: center; font-size: 27px; font-weight: 800; color: #fff;
+      letter-spacing: 1px; margin: 2px 0 10px;
+      text-shadow: 0 2px 14px rgba(56,189,248,.5);
     }
     .clock-date { font-size: 11.5px; color: #94a3b8; font-weight: 500; letter-spacing: 0; margin-top: 2px; }
-    .pills-grid { display: grid; grid-template-columns: 1fr; gap: 7px; margin-bottom: 12px; }
+    .pills-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 11px; }
     .live-pill {
       display: flex; align-items: center; justify-content: center; gap: 7px;
       padding: 7px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;
@@ -48,13 +52,9 @@
     .live-pill.warn { background: rgba(245,158,11,.16); border-color: #f59e0b; color: #fcd34d; }
     .live-pill.err { background: rgba(239,68,68,.18); border-color: #ef4444; color: #fca5a5; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; flex-shrink: 0; }
-    .dev-pill {
-      background: rgba(56,189,248,.11); border: 1px solid rgba(56,189,248,.38); color: #bae6fd;
-      border-radius: 12px; padding: 8px 10px; font-size: 12px; text-align: center; line-height: 1.45;
-    }
     .step-box {
-      background: rgba(15,23,42,.72); border: 1px solid rgba(148,163,184,.25);
-      border-radius: 14px; padding: 11px 12px; margin-bottom: 10px;
+      background: rgba(15,23,42,.75); border: 1px solid rgba(148,163,184,.25);
+      border-radius: 15px; padding: 11px 12px; margin-bottom: 10px;
     }
     .step-title {
       font-size: 13px; color: #f8fafc; font-weight: 700; margin-bottom: 7px;
@@ -66,64 +66,100 @@
       background: #f59e0b; color: #0f172a; font-size: 12px;
       align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0;
     }
+    .tg-emp-card {
+      display: flex; align-items: center; gap: 11px;
+      padding: 9px 11px; border-radius: 13px;
+      background: linear-gradient(135deg, rgba(14,165,233,.16), rgba(34,197,94,.12));
+      border: 1.5px solid rgba(56,189,248,.5);
+    }
+    .emp-av {
+      width: 48px; height: 48px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+      border: 2px solid #facc15; background: #1e3a8a;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; color: #fff;
+    }
     select {
-      width: 100%; font-size: 15.5px; padding: 12px; border-radius: 11px;
+      width: 100%; font-size: 15px; padding: 11px 12px; border-radius: 11px;
       background: #0f172a; color: #fff; border: 1.5px solid #475569; outline: none;
     }
     select:focus { border-color: #38bdf8; }
+    .live-cam-wrap {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 2px solid rgba(56,189,248,.6); background: #020617;
+      margin-bottom: 8px; display: none;
+    }
+    #liveCamVideo {
+      width: 100%; max-height: 230px; object-fit: cover; display: block;
+      transform: scaleX(-1);
+    }
+    .live-cam-tag {
+      position: absolute; top: 8px; left: 8px;
+      background: rgba(239,68,68,.9); color: #fff; font-size: 10.5px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; letter-spacing: .3px;
+    }
     .cam-btn {
-      display: block; width: 100%; text-align: center; padding: 13px 10px; border-radius: 12px;
-      background: linear-gradient(135deg, rgba(14,165,233,.22), rgba(59,130,246,.22));
-      border: 1.5px dashed #38bdf8; color: #e0f2fe; font-size: 14.5px; font-weight: 700; cursor: pointer;
+      display: block; width: 100%; text-align: center; padding: 12px 10px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(14,165,233,.25), rgba(59,130,246,.25));
+      border: 1.5px solid #38bdf8; color: #e0f2fe; font-size: 14px; font-weight: 700; cursor: pointer;
     }
-    .preview-wrap { position: relative; margin-top: 8px; display: none; }
-    .preview { width: 100%; max-height: 210px; object-fit: cover; border-radius: 12px; border: 2px solid #22c55e; display: block; }
+    .cam-btn.snap {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; border-color: #7dd3fc;
+      box-shadow: 0 6px 18px rgba(14,165,233,.35);
+    }
+    .preview-wrap { position: relative; margin-top: 4px; display: none; }
+    .preview { width: 100%; max-height: 230px; object-fit: cover; border-radius: 12px; border: 2px solid #22c55e; display: block; }
     .retake-btn {
-      position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,.82); color: #fff;
-      border: 1px solid #38bdf8; border-radius: 999px; padding: 5px 10px; font-size: 11.5px; cursor: pointer;
+      position: absolute; top: 8px; right: 8px; background: rgba(15,23,42,.85); color: #fff;
+      border: 1px solid #38bdf8; border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
     button.act-btn {
-      border: none; border-radius: 14px; padding: 16px 10px; font-size: 16px; font-weight: 800;
+      border: none; border-radius: 14px; padding: 16px 10px; font-size: 15.5px; font-weight: 800;
       cursor: pointer; transition: transform .12s, box-shadow .12s, opacity .15s;
     }
     button.act-btn:active { transform: scale(.97); }
     button.act-btn:disabled { opacity: .55; cursor: not-allowed; }
     .btn-in {
       background: linear-gradient(135deg, #22c55e, #16a34a); color: #052e16;
-      box-shadow: 0 6px 18px rgba(34,197,94,.35);
+      box-shadow: 0 6px 20px rgba(34,197,94,.4);
     }
     .btn-out {
       background: linear-gradient(135deg, #f97316, #ea580c); color: #fff;
-      box-shadow: 0 6px 18px rgba(249,115,22,.35);
+      box-shadow: 0 6px 20px rgba(249,115,22,.4);
     }
     .btn-pulse { outline: 3px solid #facc15; outline-offset: 2px; }
     .mini-btn {
       background: rgba(56,189,248,.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,.45);
       border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
+    .close-tg-btn {
+      display: none; width: 100%; margin-top: 10px; padding: 13px; border-radius: 13px;
+      border: none; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+      font-size: 14.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(37,99,235,.4);
+    }
     .msg {
-      margin-top: 12px; padding: 13px; border-radius: 14px; text-align: center;
-      font-size: 14px; font-weight: 700; display: none; line-height: 1.55;
+      margin-top: 11px; padding: 13px; border-radius: 14px; text-align: center;
+      font-size: 13.5px; font-weight: 700; display: none; line-height: 1.55;
     }
     .ok { background: rgba(14,165,233,.22); color: #e0f2fe; border: 2px solid #0ea5e9; }
     .warn { background: rgba(249,115,22,.24); color: #ffedd5; border: 2px solid #f97316; }
     .late { background: rgba(239,68,68,.24); color: #fee2e2; border: 2px solid #ef4444; }
     .err { background: rgba(239,68,68,.18); color: #fecaca; border: 1.5px solid #ef4444; }
     .today-card {
-      margin-top: 12px; background: rgba(15,23,42,.65); border: 1px solid rgba(148,163,184,.25);
+      margin-top: 11px; background: rgba(15,23,42,.65); border: 1px solid rgba(148,163,184,.25);
       border-radius: 12px; padding: 10px 12px; display: none;
     }
     .today-card h3 { margin: 0 0 6px; font-size: 12.5px; color: #94a3b8; }
     .today-item {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      padding: 6px 0; border-top: 1px solid rgba(148,163,184,.14); font-size: 12.5px;
+      padding: 6px 0; border-top: 1px solid rgba(148,163,184,.14); font-size: 12px;
     }
-    .legend { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; font-size: 11px; color: #cbd5e1; }
-    .note { margin-top: 9px; font-size: 11px; color: #94a3b8; text-align: center; line-height: 1.5; }
+    .legend { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 11px; font-size: 11px; color: #cbd5e1; }
+    .note { margin-top: 8px; font-size: 11px; color: #94a3b8; text-align: center; line-height: 1.5; }
     #mobLoadingOverlay {
       position: fixed; inset: 0; z-index: 99999;
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
       display: none; align-items: center; justify-content: center; padding: 20px;
       pointer-events: all; cursor: wait; user-select: none;
@@ -145,8 +181,11 @@
 <body>
   <div class="box">
     <div id="mobLogo" style="text-align:center;margin-bottom:4px;"></div>
+    <div class="top-badge-row">
+      <span id="appModeBadge" class="tg-mode-badge">✈ Telegram Mini App v3.0 · 24/7 Cloud</span>
+    </div>
     <h1>ផ្ទះសំណាក់និស្ស័យប៊ូទិក</h1>
-    <div class="sub">ប្រព័ន្ធស្កែនវត្តមានរហ័ស ២ វិនាទី (GPS + Selfie + លោតចូល Telegram ភ្លាម!)</div>
+    <div class="sub">ចុះវត្តមាន ១ ចុច (កាមេរ៉ាផ្ទាល់ + បោះត្រាម៉ោង + GPS ផ្ទះសំណាក់)</div>
     <div class="clock-bar">
       <div id="liveClock">--:--:--</div>
       <div id="liveDate" class="clock-date"></div>
@@ -159,33 +198,54 @@
         <span id="gpsText">📍 កំពុងពិនិត្យទីតាំង GPS ផ្ទះសំណាក់...</span>
         <button type="button" class="mini-btn" onclick="refreshGps()">🔄 GPS</button>
       </div>
-      <div id="devInfo" class="dev-pill">📱 កំពុងស្គាល់ឧបករណ៍ទូរស័ព្ទ...</div>
     </div>
 
+    <!-- STEP 1: AUTO-IDENTIFIED EMPLOYEE -->
     <div class="step-box">
       <div class="step-title">
-        <span class="step-left"><span class="step-num">១</span> ឈ្មោះបុគ្គលិក</span>
+        <span class="step-left"><span class="step-num">១</span> បុគ្គលិក</span>
         <span id="shiftBadge" style="font-size:11px;color:#38bdf8;"></span>
       </div>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <div id="empProfileAvatar" style="width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid #facc15;background:#1e3a8a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;">NB</div>
+      <div id="tgAutoCard" class="tg-emp-card" style="display:none;">
+        <div id="tgAutoAvatar" class="emp-av">NB</div>
+        <div style="flex:1;min-width:0;">
+          <div id="tgAutoName" style="font-weight:800;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">—</div>
+          <div id="tgAutoMeta" style="font-size:11.5px;color:#bae6fd;">✈ ស្គាល់ស្វ័យប្រវត្តិពី Telegram ✓</div>
+        </div>
+      </div>
+      <div id="empPickerRow" style="display:flex;align-items:center;gap:10px;">
+        <div id="empProfileAvatar" class="emp-av">NB</div>
         <select id="empSelect" onchange="onEmpChanged()" style="flex:1;"></select>
       </div>
+      <div id="devInfo" style="margin-top:6px;font-size:11.5px;color:#93c5fd;text-align:center;"></div>
     </div>
 
+    <!-- STEP 2: LIVE ANTI-CHEAT SELFIE CAMERA -->
     <div class="step-box">
       <div class="step-title">
-        <span class="step-left"><span class="step-num" style="background:#38bdf8;color:#082f49;">២</span> ថតរូប Selfie ផ្ទៀងផ្ទាត់មុខ</span>
-        <span id="photoBadge" style="font-size:11px;color:#94a3b8;">ណែនាំឲ្យថត</span>
+        <span class="step-left"><span class="step-num" style="background:#38bdf8;color:#082f49;">២</span> ថតរូប Selfie ផ្ទាល់ (មិនអាចយករូបចាស់)</span>
+        <span id="photoBadge" style="font-size:11px;color:#38bdf8;">កាមេរ៉ាផ្ទាល់</span>
       </div>
-      <label class="cam-btn" for="camInput" id="camBtnLabel">📷 ចុចថតរូប Selfie (កាមេរ៉ាមុខ)</label>
+
+      <!-- Live front-camera viewfinder (prevents Gallery uploads!) -->
+      <div id="liveCamWrap" class="live-cam-wrap">
+        <video id="liveCamVideo" autoplay playsinline muted></video>
+        <span class="live-cam-tag">● LIVE CAMERA</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="snapLiveBtn" class="cam-btn snap" style="display:none;" onclick="snapLiveCamera()">📸 ថត Selfie ឥឡូវ (បោះត្រាម៉ោង + GPS)</button>
+        <button type="button" id="startCamBtn" class="cam-btn" onclick="startLiveCamera()">📷 បើកកាមេរ៉ាមុខផ្ទាល់ (Selfie)</button>
+        <label class="cam-btn" for="camInput" id="camBtnLabel" style="display:none;">📷 ចុចថត Selfie (កាមេរ៉ាទូរស័ព្ទ)</label>
+      </div>
       <input id="camInput" type="file" accept="image/*" capture="user" style="display:none;" onchange="onPhoto(this)" />
+
       <div id="previewWrap" class="preview-wrap">
         <img id="preview" class="preview" alt="Selfie" />
-        <button type="button" class="retake-btn" onclick="document.getElementById('camInput').click()">🔄 ថតម្តងទៀត</button>
+        <button type="button" class="retake-btn" onclick="retakePhoto()">🔄 ថតម្តងទៀត</button>
       </div>
     </div>
 
+    <!-- STEP 3: 1-TAP CHECK-IN / CHECK-OUT -->
     <div class="step-box">
       <div class="step-title">
         <span class="step-left"><span class="step-num" style="background:#22c55e;color:#052e16;">៣</span> ចុចប៊ូតុង ចូល ឬ ចេញធ្វើការ</span>
@@ -195,6 +255,7 @@
         <button id="btnIn" class="act-btn btn-in" onclick="send('checkin')">✓ ចូលធ្វើការ</button>
         <button id="btnOut" class="act-btn btn-out" onclick="send('checkout')">↪ ចេញធ្វើការ</button>
       </div>
+      <button id="closeTgBtn" type="button" class="close-tg-btn" onclick="closeMiniApp()">✓ រួចរាល់ — បិទផ្ទាំង Mini App</button>
     </div>
 
     <div id="msg" class="msg"></div>
@@ -212,7 +273,7 @@
     <div class="legend">
       <span>🔵 ទាន់ម៉ោង/មុនម៉ោង</span> · <span>🟠 យឺត 1–10 នាទី</span> · <span>🔴 ព្រមាន (&gt;10 នាទី)</span>
     </div>
-    <div class="note">🔒 ទូរស័ព្ទ ១ គ្រឿងស្គាល់បុគ្គលិក ១ នាក់ស្វ័យប្រវត្តិ (ការពារស្កែនជំនួស) · លោតរូប Selfie + ម៉ោងចូលគ្រុប Telegram ក្នុង ២ វិនាទី · មិនកាត់ប្រាក់ខែស្វ័យប្រវត្តិទេ។</div>
+    <div class="note">🔒 Telegram Mini App ២៤/៧ · បោះត្រាម៉ោង &amp; GPS ស្វ័យប្រវត្តិលើរូប Selfie · លោតចូលគ្រុប Telegram ក្នុង ២ វិនាទី · មិនកាត់ប្រាក់ខែស្វ័យប្រវត្តិទេ។</div>
   </div>
 
   <!-- FULL-SCREEN FROSTED WHITE LOADING OVERLAY (ANTI-DOUBLE-CLICK) -->
@@ -220,7 +281,7 @@
     <div class="mob-glo-card">
       <div class="mob-spinner"></div>
       <div style="font-size:16px;font-weight:800;color:#1e3a8a;margin-bottom:5px;">⏳ កំពុងដំណើរការ...</div>
-      <div id="mobGloMsg" style="font-size:13px;color:#475569;font-weight:600;line-height:1.5;">កំពុងកត់ត្រាវត្តមាន និងផ្ញើចូល Telegram</div>
+      <div id="mobGloMsg" style="font-size:13px;color:#475569;font-weight:600;line-height:1.5;">កំពុងកត់ត្រាវត្តមាន និងផ្ញើរូប Selfie ចូលគ្រុប Telegram</div>
       <div style="font-size:11px;color:#94a3b8;margin-top:8px;">🔒 សូមរង់ចាំបន្តិច — កុំចុចស្ទួន!</div>
     </div>
   </div>
@@ -253,19 +314,44 @@
     })();
   </script>
   <script>
+    var TG = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    var TG_USER = (TG && TG.initDataUnsafe && TG.initDataUnsafe.user && TG.initDataUnsafe.user.id) ? TG.initDataUnsafe.user : null;
+    var IS_TG_MINI_APP = Boolean(TG && (TG_USER || (TG.initData && TG.initData.length > 5)));
+
+    if (TG) {
+      try {
+        TG.ready();
+        TG.expand();
+        if (TG.setHeaderColor) TG.setHeaderColor('#0f172a');
+        if (TG.setBackgroundColor) TG.setBackgroundColor('#070b14');
+      } catch (eTg) {}
+    }
+
     var selfieB64 = '';
     var APP_STATE = null;
+    var LIVE_STREAM = null;
     var CUR_GPS = { lat: null, lng: null, accuracy: null, distM: null, ok: false };
     var params = new URLSearchParams(location.search);
     var qrToken = params.get('t') || '';
     var pairEmpId = params.get('pair') || '';
 
-    var deviceId = localStorage.getItem('nb_device_id');
-    if (!deviceId) {
-      deviceId = 'NB-DEV-' + Math.random().toString(36).substring(2, 8).toUpperCase() + '-' + (Date.now() % 10000);
-      localStorage.setItem('nb_device_id', deviceId);
+    var tgUserId = TG_USER ? String(TG_USER.id) : '';
+    var tgUsername = (TG_USER && TG_USER.username) ? String(TG_USER.username).trim().replace(/^@/, '') : '';
+    var tgFullName = TG_USER ? [TG_USER.first_name || '', TG_USER.last_name || ''].join(' ').trim() : '';
+
+    var deviceId = '';
+    if (tgUserId) {
+      deviceId = 'TG-' + tgUserId;
+    } else {
+      deviceId = localStorage.getItem('nb_device_id');
+      if (!deviceId) {
+        deviceId = 'NB-DEV-' + Math.random().toString(36).substring(2, 8).toUpperCase() + '-' + (Date.now() % 10000);
+        localStorage.setItem('nb_device_id', deviceId);
+      }
     }
+
     function detectPhoneLabel() {
+      if (tgUserId) return 'Telegram Mini App (' + (tgUsername ? '@' + tgUsername : (tgFullName || tgUserId)) + ')';
       var ua = navigator.userAgent || '';
       if (/iPhone/i.test(ua)) return 'iPhone · ' + deviceId.slice(-6);
       if (/iPad/i.test(ua)) return 'iPad · ' + deviceId.slice(-6);
@@ -276,16 +362,44 @@
     }
     var deviceLabel = detectPhoneLabel();
 
-    function updateClock() {
+    var modeBadge = document.getElementById('appModeBadge');
+    if (modeBadge) {
+      modeBadge.textContent = IS_TG_MINI_APP
+        ? ('✈ Telegram Mini App v3.0' + (tgUsername ? ' · @' + tgUsername : ' · Verified ✓'))
+        : '📱 Mobile Web Check-In v3.0 · 24/7 Cloud';
+    }
+
+    function haptic(type) {
+      try {
+        if (TG && TG.HapticFeedback) {
+          if (type === 'success' || type === 'error' || type === 'warning') TG.HapticFeedback.notificationOccurred(type);
+          else TG.HapticFeedback.impactOccurred('medium');
+        }
+      } catch (eH) {}
+    }
+
+    function closeMiniApp() {
+      stopLiveCamera();
+      try { if (TG && TG.close) { TG.close(); return; } } catch (eC) {}
+      window.close();
+    }
+
+    function getPhnomPenhClockParts() {
       var now = new Date();
       try {
-        var fmtT = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Phnom_Penh', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-        var fmtD = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Phnom_Penh', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit' });
-        document.getElementById('liveClock').textContent = fmtT.format(now);
-        document.getElementById('liveDate').textContent = 'ម៉ោងកម្ពុជា (Phnom Penh) · ' + fmtD.format(now);
+        var t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Phnom_Penh', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
+        var d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Phnom_Penh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+        var w = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Phnom_Penh', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+        return { time: t, isoDate: d, fullDate: w };
       } catch (e) {
-        document.getElementById('liveClock').textContent = now.toTimeString().slice(0, 8);
+        return { time: now.toTimeString().slice(0, 8), isoDate: now.toISOString().slice(0, 10), fullDate: now.toDateString() };
       }
+    }
+
+    function updateClock() {
+      var p = getPhnomPenhClockParts();
+      document.getElementById('liveClock').textContent = p.time;
+      document.getElementById('liveDate').textContent = 'ម៉ោងកម្ពុជា (Phnom Penh) · ' + p.fullDate;
     }
     updateClock();
     setInterval(updateClock, 1000);
@@ -334,39 +448,198 @@
     function refreshGps() {
       var pill = document.getElementById('gpsPill');
       var txt = document.getElementById('gpsText');
+      pill.className = 'live-pill syncing';
+      txt.textContent = '📍 កំពុងចាប់ទីតាំង GPS...';
+
+      // Prefer Telegram native LocationManager when supported, fallback to standard Geolocation
+      try {
+        if (TG && TG.LocationManager && typeof TG.LocationManager.init === 'function') {
+          TG.LocationManager.init(function(){
+            if (TG.LocationManager.isLocationAvailable) {
+              TG.LocationManager.getLocation(function(loc){
+                if (loc && typeof loc.latitude === 'number') {
+                  CUR_GPS.lat = loc.latitude;
+                  CUR_GPS.lng = loc.longitude;
+                  updateGpsUi();
+                  return;
+                }
+                fallbackBrowserGps();
+              });
+              return;
+            }
+            fallbackBrowserGps();
+          });
+          return;
+        }
+      } catch (eLm) {}
+      fallbackBrowserGps();
+    }
+
+    function fallbackBrowserGps() {
+      var pill = document.getElementById('gpsPill');
+      var txt = document.getElementById('gpsText');
       if (!navigator.geolocation) {
         pill.className = 'live-pill warn';
         txt.textContent = '📍 ឧបករណ៍មិនគាំទ្រ GPS';
         return;
       }
-      pill.className = 'live-pill syncing';
-      txt.textContent = '📍 កំពុងចាប់ទីតាំង GPS...';
       navigator.geolocation.getCurrentPosition(function(pos){
         CUR_GPS.lat = pos.coords.latitude;
         CUR_GPS.lng = pos.coords.longitude;
         CUR_GPS.accuracy = Math.round(pos.coords.accuracy || 0);
         updateGpsUi();
-      }, function(err){
+      }, function(){
         pill.className = 'live-pill warn';
-        txt.textContent = '📍 សូមចុច Allow Location ដើម្បីផ្ទៀងផ្ទាត់ទីតាំង';
+        txt.textContent = '📍 សូមចុច Allow Location ដើម្បីផ្ទៀងទីតាំង';
       }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 });
     }
 
-    function getTodayPhnomPenh() {
-      try {
-        var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Phnom_Penh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-        return p;
-      } catch (e) { return new Date().toISOString().slice(0, 10); }
+    function drawTimestampWatermark(ctx, w, h) {
+      var clk = getPhnomPenhClockParts();
+      var empId = document.getElementById('empSelect').value;
+      var emp = APP_STATE && (APP_STATE.employees || []).find(function(x){ return x.empId === empId; });
+      var empName = emp ? emp.name : (tgFullName || 'Staff');
+      var gpsLbl = (CUR_GPS.distM !== null) ? ('GPS ' + CUR_GPS.distM + 'm ✓') : 'Cloud 24/7 ✓';
+
+      var barH = Math.max(46, Math.round(h * 0.16));
+      var grad = ctx.createLinearGradient(0, h - barH - 12, 0, h);
+      grad.addColorStop(0, 'rgba(2, 6, 23, 0)');
+      grad.addColorStop(0.25, 'rgba(2, 6, 23, 0.78)');
+      grad.addColorStop(1, 'rgba(2, 6, 23, 0.92)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, h - barH - 12, w, barH + 12);
+
+      ctx.fillStyle = '#facc15';
+      ctx.font = 'bold ' + Math.max(12, Math.round(w * 0.032)) + 'px sans-serif';
+      ctx.fillText('NISSAY BOUTIQUE  |  ' + clk.isoDate + ' ' + clk.time, 12, h - Math.round(barH * 0.52));
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '600 ' + Math.max(11, Math.round(w * 0.028)) + 'px sans-serif';
+      ctx.fillText(empName + '  ·  ' + gpsLbl + '  ·  LIVE', 12, h - Math.round(barH * 0.16));
+    }
+
+    function stopLiveCamera() {
+      if (LIVE_STREAM) {
+        try { LIVE_STREAM.getTracks().forEach(function(t){ t.stop(); }); } catch (e) {}
+        LIVE_STREAM = null;
+      }
+      var wrap = document.getElementById('liveCamWrap');
+      var snapBtn = document.getElementById('snapLiveBtn');
+      if (wrap) wrap.style.display = 'none';
+      if (snapBtn) snapBtn.style.display = 'none';
+    }
+
+    function startLiveCamera() {
+      var wrap = document.getElementById('liveCamWrap');
+      var video = document.getElementById('liveCamVideo');
+      var snapBtn = document.getElementById('snapLiveBtn');
+      var startBtn = document.getElementById('startCamBtn');
+      var fallbackLbl = document.getElementById('camBtnLabel');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        startBtn.style.display = 'none';
+        fallbackLbl.style.display = 'block';
+        document.getElementById('camInput').click();
+        return;
+      }
+      startBtn.textContent = '⏳ កំពុងបើកកាមេរ៉ាមុខ...';
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false })
+        .then(function(stream){
+          LIVE_STREAM = stream;
+          video.srcObject = stream;
+          wrap.style.display = 'block';
+          snapBtn.style.display = 'block';
+          startBtn.style.display = 'none';
+          fallbackLbl.style.display = 'none';
+          document.getElementById('previewWrap').style.display = 'none';
+          document.getElementById('photoBadge').textContent = '● កាមេរ៉ាផ្ទាល់រួចរាល់';
+          document.getElementById('photoBadge').style.color = '#22c55e';
+        })
+        .catch(function(){
+          startBtn.style.display = 'none';
+          fallbackLbl.style.display = 'block';
+          document.getElementById('photoBadge').textContent = 'ប្រើកាមេរ៉ាទូរស័ព្ទ';
+          document.getElementById('photoBadge').style.color = '#f59e0b';
+        });
+    }
+
+    function snapLiveCamera(silentAuto) {
+      var video = document.getElementById('liveCamVideo');
+      if (!video || !video.videoWidth) return false;
+      var c = document.createElement('canvas');
+      var maxW = 560;
+      var scale = Math.min(1, maxW / video.videoWidth);
+      c.width = Math.round(video.videoWidth * scale);
+      c.height = Math.round(video.videoHeight * scale);
+      var ctx = c.getContext('2d');
+      ctx.save();
+      ctx.translate(c.width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(video, 0, 0, c.width, c.height);
+      ctx.restore();
+      drawTimestampWatermark(ctx, c.width, c.height);
+
+      selfieB64 = c.toDataURL('image/jpeg', 0.80);
+      document.getElementById('preview').src = selfieB64;
+      document.getElementById('previewWrap').style.display = 'block';
+      stopLiveCamera();
+      document.getElementById('startCamBtn').style.display = 'none';
+      document.getElementById('photoBadge').textContent = '✅ ថតផ្ទាល់ + បោះត្រាម៉ោង ✓';
+      document.getElementById('photoBadge').style.color = '#22c55e';
+      if (!silentAuto) haptic('medium');
+      return true;
+    }
+
+    function retakePhoto() {
+      selfieB64 = '';
+      document.getElementById('previewWrap').style.display = 'none';
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        startLiveCamera();
+      } else {
+        document.getElementById('camBtnLabel').style.display = 'block';
+        document.getElementById('camInput').click();
+      }
+    }
+
+    function onPhoto(input) {
+      if (!input.files || !input.files[0]) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() {
+          var c = document.createElement('canvas');
+          var maxW = 560;
+          var scale = Math.min(1, maxW / img.width);
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          var ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          drawTimestampWatermark(ctx, c.width, c.height);
+          selfieB64 = c.toDataURL('image/jpeg', 0.80);
+          document.getElementById('preview').src = selfieB64;
+          document.getElementById('previewWrap').style.display = 'block';
+          document.getElementById('camBtnLabel').style.display = 'none';
+          document.getElementById('startCamBtn').style.display = 'none';
+          document.getElementById('photoBadge').textContent = '✅ ថតរូប + បោះត្រាម៉ោង ✓';
+          document.getElementById('photoBadge').style.color = '#22c55e';
+          haptic('medium');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(input.files[0]);
     }
 
     function renderEmployeeToday(empId) {
       if (!APP_STATE) return;
       var emp = (APP_STATE.employees || []).find(function(e){ return e.empId === empId; });
+      var avHtml = (emp && emp.photo)
+        ? '<img src="' + emp.photo + '" style="width:100%;height:100%;object-fit:cover;" />'
+        : ((emp && emp.name) || 'NB').trim().slice(0, 2);
       var avEl = document.getElementById('empProfileAvatar');
-      if (avEl && emp) {
-        if (emp.photo) avEl.innerHTML = '<img src="' + emp.photo + '" style="width:100%;height:100%;object-fit:cover;" />';
-        else avEl.textContent = (emp.name || 'NB').trim().slice(0, 2);
-      }
+      var tgAv = document.getElementById('tgAutoAvatar');
+      if (avEl) avEl.innerHTML = avHtml;
+      if (tgAv) tgAv.innerHTML = avHtml;
+
       var sb = document.getElementById('shiftBadge');
       if (emp && sb) {
         var sch = (emp.workStartTime && emp.workEndTime) ? (emp.workStartTime + '–' + emp.workEndTime) : (emp.shift === 'យប់' ? '19:00–07:00' : '07:00–19:00');
@@ -380,7 +653,7 @@
         document.getElementById('tgAutoBox').style.display = 'none';
       }
 
-      var today = getTodayPhnomPenh();
+      var today = getPhnomPenhClockParts().isoDate;
       var logs = (APP_STATE.attendanceLogs || []).filter(function(l){
         return l.empId === empId && String(l.timestamp || l.date || '').indexOf(today) === 0;
       });
@@ -415,31 +688,72 @@
       }
     }
 
+    function isWorkingEmp(e) {
+      var s = String((e && e.status) || 'កំពុងធ្វើការ').trim();
+      return s === 'កំពុងធ្វើការ' || s === 'ជិតឈប់' || s === 'ជិតបញ្ឈប់';
+    }
+
     function loadCloudState() {
       fetch('/api/state').then(function(r){ return r.json(); }).then(function(st){
         APP_STATE = st;
-        if (st.cloudMode !== false) setConn('ok', '🟢 ភ្ជាប់ Cloud Google Sheet & Telegram ២៤/៧ ✓');
-        else setConn('ok', '🟢 ភ្ជាប់ប្រព័ន្ធផ្ទះសំណាក់រួចរាល់ ✓');
+        setConn('ok', '🟢 ភ្ជាប់ Google Sheet & Telegram ២៤/៧ ✓');
 
         if (st.config && st.config.logoUrl) {
-          document.getElementById('mobLogo').innerHTML = '<img src="'+st.config.logoUrl+'" style="height:56px;max-width:160px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4));"/>';
+          document.getElementById('mobLogo').innerHTML = '<img src="' + st.config.logoUrl + '" style="height:52px;max-width:150px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4));"/>';
         }
         var sel = document.getElementById('empSelect');
-        var active = (st.employees || []).filter(function(e){ return e.status === 'កំពុងធ្វើការ' || e.status === 'ជិតឈប់' || e.status === 'ជិតបញ្ឈប់'; });
-        var boundEmp = active.find(function(e){ return e.boundDeviceId === deviceId; });
-        var devBox = document.getElementById('devInfo');
-        if (boundEmp) {
-          devBox.innerHTML = '✅ ស្គាល់ទូរស័ព្ទរបស់ <strong>' + boundEmp.name + '</strong> (' + boundEmp.empId + ') · <span style="opacity:.8;">' + deviceLabel + '</span>';
-        } else {
-          devBox.innerHTML = '🆕 <strong>ការស្កែនលើកដំបូង៖</strong> សូមជ្រើសឈ្មោះរបស់អ្នក ១ ដង ទូរស័ព្ទនឹងចងស្វ័យប្រវត្តិ (លើកក្រោយមិនបាច់រើសទៀតទេ!)';
+        var active = (st.employees || []).filter(isWorkingEmp);
+
+        // 1. AUTO-IDENTIFY BY TELEGRAM USER (ZERO DROPDOWN, ZERO UNLOCK ERROR!)
+        var matchedEmp = null;
+        if (tgUserId) {
+          var lowU = tgUsername.toLowerCase();
+          matchedEmp = active.find(function(e){
+            var eu = String(e.telegramUsername || '').trim().replace(/^@/, '').toLowerCase();
+            return (e.attTelegramId && String(e.attTelegramId) === tgUserId) ||
+                   (e.telegramChatId && String(e.telegramChatId) === tgUserId) ||
+                   (e.boundDeviceId && e.boundDeviceId === ('TG-' + tgUserId)) ||
+                   (lowU && eu && eu === lowU);
+          });
         }
-        var saved = boundEmp ? boundEmp.empId : (pairEmpId || localStorage.getItem('nb_last_emp') || (active[0] ? active[0].empId : ''));
+        if (!matchedEmp) {
+          matchedEmp = active.find(function(e){ return e.boundDeviceId === deviceId; });
+        }
+
+        var saved = matchedEmp ? matchedEmp.empId : (pairEmpId || localStorage.getItem('nb_last_emp') || (active[0] ? active[0].empId : ''));
         sel.innerHTML = active.map(function(e){
-          return '<option value="'+e.empId+'" '+(e.empId===saved?'selected':'')+'>'+e.name+' ('+e.empId+' · វេន'+e.shift+')</option>';
+          return '<option value="' + e.empId + '" ' + (e.empId === saved ? 'selected' : '') + '>' + e.name + ' (' + e.empId + ' · វេន' + e.shift + ')</option>';
         }).join('');
-        if (boundEmp) sel.disabled = true;
+
+        var tgCard = document.getElementById('tgAutoCard');
+        var pickerRow = document.getElementById('empPickerRow');
+        var devBox = document.getElementById('devInfo');
+
+        if (matchedEmp) {
+          sel.value = matchedEmp.empId;
+          sel.disabled = true;
+          tgCard.style.display = 'flex';
+          pickerRow.style.display = 'none';
+          document.getElementById('tgAutoName').textContent = matchedEmp.name + ' (' + matchedEmp.empId + ')';
+          document.getElementById('tgAutoMeta').textContent = (tgUserId ? '✈ ស្គាល់ស្វ័យប្រវត្តិពី Telegram ✓' : '✅ ស្គាល់ទូរស័ព្ទដើម ✓') + ' · ' + matchedEmp.role;
+          devBox.textContent = '';
+        } else {
+          tgCard.style.display = 'none';
+          pickerRow.style.display = 'flex';
+          devBox.innerHTML = tgUserId
+            ? ('👋 សួស្តី <strong>' + (tgFullName || '@' + tgUsername) + '</strong>! ជ្រើសឈ្មោះរបស់អ្នក ១ ដងគត់ — លើកក្រោយស្គាល់ស្វ័យប្រវត្តិភ្លាម!')
+            : '🆕 ជ្រើសឈ្មោះរបស់អ្នក ១ ដងគត់ — លើកក្រោយស្គាល់ស្វ័យប្រវត្តិ!';
+        }
+
         renderEmployeeToday(sel.value);
         updateGpsUi();
+        // Auto-open live camera inside Mini App for 1-tap Selfie!
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          startLiveCamera();
+        } else {
+          document.getElementById('startCamBtn').style.display = 'none';
+          document.getElementById('camBtnLabel').style.display = 'block';
+        }
       }).catch(function(){
         setConn('warn', '⚠ ភ្ជាប់ Cloud យឺត — សូមពិនិត្យអ៊ីនធឺណិត រួចសាកម្តងទៀត');
       });
@@ -448,42 +762,25 @@
     refreshGps();
     loadCloudState();
 
-    function onPhoto(input) {
-      if (!input.files || !input.files[0]) return;
-      var reader = new FileReader();
-      reader.onload = function(ev) {
-        var img = new Image();
-        img.onload = function() {
-          var c = document.createElement('canvas');
-          var maxW = 480;
-          var scale = Math.min(1, maxW / img.width);
-          c.width = Math.round(img.width * scale);
-          c.height = Math.round(img.height * scale);
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          selfieB64 = c.toDataURL('image/jpeg', 0.78);
-          document.getElementById('preview').src = selfieB64;
-          document.getElementById('previewWrap').style.display = 'block';
-          document.getElementById('camBtnLabel').style.display = 'none';
-          document.getElementById('photoBadge').textContent = '✅ បានថតរូបរួច';
-          document.getElementById('photoBadge').style.color = '#22c55e';
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(input.files[0]);
-    }
-
     var isSubmitting = false;
     function send(action) {
       if (isSubmitting) return;
       var empId = document.getElementById('empSelect').value;
       if (!empId) return;
+
+      // Auto-snap live Selfie if live camera is open & user tapped Check-In directly (TRUE 1-TAP!)
+      if (!selfieB64 && LIVE_STREAM) {
+        snapLiveCamera(true);
+      }
+
       localStorage.setItem('nb_last_emp', empId);
       isSubmitting = true;
+      haptic('medium');
       document.getElementById('btnIn').disabled = true;
       document.getElementById('btnOut').disabled = true;
       var ov = document.getElementById('mobLoadingOverlay');
       var ovM = document.getElementById('mobGloMsg');
-      if (ovM) ovM.textContent = action === 'checkout' ? '⚡ កំពុងកត់ត្រា ចេញធ្វើការ & ផ្ញើចូលគ្រុប Telegram...' : '⚡ កំពុងកត់ត្រា ចូលធ្វើការ & ផ្ញើចូលគ្រុប Telegram...';
+      if (ovM) ovM.textContent = action === 'checkout' ? '⚡ កំពុងកត់ត្រា ចេញធ្វើការ & ផ្ញើរូប Selfie ចូលគ្រុប Telegram...' : '⚡ កំពុងកត់ត្រា ចូលធ្វើការ & ផ្ញើរូប Selfie ចូលគ្រុប Telegram...';
       if (ov) ov.classList.add('active');
 
       var msg = document.getElementById('msg');
@@ -495,13 +792,15 @@
       var payload = {
         empId: empId,
         action: action,
-        mode: qrToken ? 'qr' : 'mobile_web',
+        mode: IS_TG_MINI_APP ? 'telegram_mini_app' : (qrToken ? 'qr' : 'mobile_web'),
         qrToken: qrToken,
         selfieBase64: selfieB64,
         lat: CUR_GPS.lat,
         lng: CUR_GPS.lng,
         deviceId: deviceId,
-        deviceLabel: deviceLabel
+        deviceLabel: deviceLabel,
+        tgUserId: tgUserId,
+        tgUsername: tgUsername
       };
 
       fetch('/api/attendance/checkin', {
@@ -514,23 +813,24 @@
         document.getElementById('btnOut').disabled = false;
         var ov = document.getElementById('mobLoadingOverlay'); if (ov) ov.classList.remove('active');
         if (!d.ok) {
+          haptic('error');
           msg.className = 'msg err';
           msg.textContent = '⚠ ' + (d.error || 'មិនអាចកត់ត្រាបានទេ');
           setConn('warn', '⚠ កត់ត្រាមិនជោគជ័យ');
         } else {
+          haptic('success');
           var cls = d.entry.statusColor === 'red' ? 'msg late' : (d.entry.statusColor === 'orange' ? 'msg warn' : 'msg ok');
           msg.className = cls;
           msg.innerHTML =
             '<div style="font-size:16px;margin-bottom:4px;">' + (d.entry.statusLabel || '🔵 ✅ ទាន់ម៉ោង!') + '</div>' +
             '👤 <strong>' + d.entry.name + '</strong> · ⏰ <strong>' + d.entry.time + '</strong><br/>' +
-            '<span style="font-size:12.5px;opacity:.92;">📍 ' + (d.entry.geoStatus || 'Mobile Web ✓') +
+            '<span style="font-size:12px;opacity:.92;">📍 ' + (d.entry.geoStatus || 'Telegram Mini App ✓') +
             (d.attendanceTelegramSent ? ' · ✈ ផ្ញើចូលគ្រុប Telegram រួចរាល់ ✓' : '') + '</span>';
           setConn('ok', '🟢 រក្សាទុក Google Sheet & Telegram ជោគជ័យ ✓');
+          if (IS_TG_MINI_APP) {
+            document.getElementById('closeTgBtn').style.display = 'block';
+          }
           selfieB64 = '';
-          document.getElementById('previewWrap').style.display = 'none';
-          document.getElementById('camBtnLabel').style.display = 'block';
-          document.getElementById('photoBadge').textContent = 'ណែនាំឲ្យថត';
-          document.getElementById('photoBadge').style.color = '#94a3b8';
           document.getElementById('empSelect').disabled = true;
           if (APP_STATE) {
             APP_STATE.attendanceLogs = [d.entry].concat(APP_STATE.attendanceLogs || []);
@@ -539,6 +839,7 @@
         }
       }).catch(function(){
         isSubmitting = false;
+        haptic('error');
         document.getElementById('btnIn').disabled = false;
         document.getElementById('btnOut').disabled = false;
         var ov = document.getElementById('mobLoadingOverlay'); if (ov) ov.classList.remove('active');
