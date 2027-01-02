@@ -387,7 +387,7 @@
           <div id="headerLogoBox" class="brand-logo-wrap"><div class="avatar" style="width:62px;height:62px;font-size:20px;">NB</div></div>
           <div>
             <h1 style="font-size:19px;font-weight:700;">ផ្ទះសំណាក់និស្ស័យប៊ូទិក — ប្រព័ន្ធគ្រប់គ្រងបុគ្គលិក និងប្រាក់ខែរួម</h1>
-            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.10</span></div>
+            <div class="muted">ស្តង់ដារ 11/2026 TEMPLATE &middot; រចនាសម្ព័ន្ធ n8n Org Chart &middot; រាប់បន្ទប់ &middot; ស្កែនអត្តសញ្ញាណប័ណ្ណ 3-Zone Vision &middot; HR KPI &middot; <span class="badge badge-info" style="padding:1px 8px;font-size:11px;">🚀 ជំនាន់ v10.11</span></div>
           </div>
         </div>
         <div class="row">
@@ -524,9 +524,14 @@
             <div class="muted">គោលនយោបាយថ្មី (ធ្នូ ២០២៦+)៖ ដេអូ (DO) សិទ្ធិ ២ ថ្ងៃ/ខែ មិនកាត់ • បើ DO &lt; ២ ថ្ងៃ បូកសងថ្ងៃសល់វិញ • សុំច្បាប់/អវត្តមាន កាត់លុយភ្លាម</div>
           </div>
           <div class="row">
-            <input id="payrollSearch" type="text" placeholder="ស្វែងរកឈ្មោះ ឬអត្តលេខ..." oninput="renderPayrollTable()" style="width:190px;" />
+            <input id="payrollSearch" type="text" placeholder="ស្វែងរកឈ្មោះ ឬអត្តលេខ..." oninput="renderPayrollTable()" style="width:180px;" />
             <select id="payrollShiftFilter" onchange="renderPayrollTable()">
               <option value="">គ្រប់វេន</option><option value="គ្រប់វេន">គ្រប់វេន</option><option value="ថ្ងៃ">វេនថ្ងៃ</option><option value="យប់">វេនយប់</option>
+            </select>
+            <select id="payrollStatusFilter" onchange="renderPayrollTable()" title="ត្រងបុគ្គលិកតាមស្ថានភាពការងារ">
+              <option value="">📋 ទាំងអស់ក្នុងខែនេះ</option>
+              <option value="__WORKING__">🟢 តែកំពុងធ្វើការ (លាក់ឈប់ហើយ)</option>
+              <option value="ឈប់ហើយ">🔴 តែអ្នកឈប់ហើយ</option>
             </select>
             <button class="btn-sm" style="border-color:#f59e0b;color:#f59e0b;background:rgba(245,158,11,.14);font-weight:700;" onclick="openBulkGiftModal()">🎁 កញ្ចប់កាដូឱកាសពិសេស</button>
             <button class="btn-sm" style="border-color:#38bdf8;color:#38bdf8;" onclick="switchPayrollSubTab('do')">📅 កត់ DO/ច្បាប់តាមថ្ងៃ</button>
@@ -714,6 +719,10 @@
             <select id="payslipEmpSelect" onchange="renderPayslip()" style="min-width:240px;"></select>
           </div>
           <div class="row" style="gap:8px;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.5);color:#86efac;font-size:12px;font-weight:700;cursor:pointer;" title="ភ្ជាប់តារាងគណនាលម្អិត (រាប់បន្ទប់តាមថ្ងៃ + កាត់កង/DO) នៅមួយចំហៀងទៀតនៃប័ណ្ណប្រាក់ខែ (ទាំងលើអេក្រង់ និងរូបភាព PNG)">
+              <input type="checkbox" id="payslipDualPanelChk" checked onchange="renderPayslip()" style="width:15px;height:15px;accent-color:#22c55e;cursor:pointer;" />
+              📑 ប័ណ្ណ ២ ចំហៀង (ស្តង់ដារ + គណនាលម្អិត)
+            </label>
             <label style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:rgba(14,165,233,.14);border:1px solid rgba(56,189,248,.5);color:#7dd3fc;font-size:12px;font-weight:700;cursor:pointer;" title="បើក/បិទ តារាងពន្យល់ការគណនាប្រាក់ខែលម្អិត (ថ្ងៃធ្វើការ, DO, ច្បាប់, រូបមន្តគុណ) លើប័ណ្ណប្រាក់ខែ">
               <input type="checkbox" id="payslipShowFormulaChk" checked onchange="renderPayslip()" style="width:15px;height:15px;accent-color:#0ea5e9;cursor:pointer;" />
               📋 បង្ហាញការគណនាលម្អិតលើប័ណ្ណ
@@ -766,7 +775,16 @@
       </div>
       <div id="orgChartWrap" class="card no-print" style="margin-bottom:14px;"></div>
       <div class="card no-print">
-        <h3 style="font-size:15px;margin-bottom:10px;">បញ្ជីឈ្មោះបុគ្គលិកទាំងអស់ (Master Directory)</h3>
+        <div class="row between" style="margin-bottom:10px;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h3 id="empDirTitle" style="font-size:15px;margin:0;">បញ្ជីបុគ្គលិកកំពុងធ្វើការ (Master Directory)</h3>
+            <div id="empDirSub" class="muted" style="font-size:11.5px;margin-top:2px;">បង្ហាញតែបុគ្គលិកដែលកំពុងបម្រើការងារជាលំនាំដើម (លាក់បុគ្គលិកឈប់ហើយ កុំឲ្យរញ៉េរញ៉ៃ)</div>
+          </div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
+            <input id="empDirSearch" type="text" placeholder="🔍 ស្វែងរកឈ្មោះ ឬអត្តលេខ..." oninput="renderOrg()" style="width:190px;" />
+            <div id="empDirFilterPills" class="row" style="gap:5px;flex-wrap:wrap;"></div>
+          </div>
+        </div>
         <div class="table-wrap"><table id="empDirTable"></table></div>
       </div>
     </section>
@@ -836,9 +854,9 @@
                 <strong style="font-size:14px;">វិធីទី ៣ (ជំនួយ ២៤/៧)៖ ផ្ញើរូបថតចូលគ្រុប Telegram</strong>
               </div>
               <div class="muted" style="font-size:12px;line-height:1.6;">
-                • បុគ្គលិកអាចផ្ញើរូបថត Selfie ចូលគ្រុប <strong>«បុគ្គលិក និស្ស័យប៊ូទិក»</strong> ដោយសរសេរ <code>ចូល</code> / <code>ចេញ</code> (ឬមិនសរសេរក៏ Bot ស្គាល់ស្វ័យប្រវត្តិ — លើកលែងតែរូបវិក្កយបត្រ/បន្ទប់!)<br/>
-                • Bot <strong>@nisai_ai_employer_bot</strong> ដើរលើ Google Cloud ២៤/៧ រាល់ ១ នាទី (ទោះបិទកុំព្យូទ័រ) ហើយរក្សាទុកចូល Google Sheet ស្វ័យប្រវត្តិ។<br/>
-                • 💡 <strong>ណែនាំ៖</strong> ប្រើ <strong>វិធីទី ១ (QR ទូរស័ព្ទ)</strong> ឬ <strong>វិធីទី ២ (Kiosk តុទទួលភ្ញៀវ)</strong> ដើម្បីឆ្លើយតបភ្លាមៗក្នុង ២ វិនាទី!
+                • បុគ្គលិកផ្ញើរូបថតចូលគ្រុប <strong>«បុគ្គលិក និស្ស័យប៊ូទិក»</strong> <strong>លុះត្រាតែសរសេរពាក្យ</strong> <code>ចូលធ្វើការ</code> / <code>#ចូល</code> ឬ <code>ចេញធ្វើការ</code> / <code>#ចេញ</code> នៅក្រោមរូប ទើប Bot ទទួលស្គាល់!<br/>
+                • 🔇 <strong>ការពារ Reply ផ្តេសផ្តាស ១០០%៖</strong> រូបធម្មតាអត់សរសេរអក្សរ ឬរូបបន្ទប់/ភ្ញៀវចូល-ចេញ/វិក្កយបត្រ → Bot ស្ងាត់មិនលោត Reply រំខានឡើយ!<br/>
+                • ☁️ Bot <strong>@nisai_ai_employer_bot</strong> រត់លើ <strong>Google Cloud ២៤ ម៉ោងលើ ២៤ ម៉ោង</strong> រាល់ ១ នាទី (ទោះបិទកុំព្យូទ័រ ឬ Offline ក៏នៅដើរធម្មតា!) ហើយរក្សាទុកចូល Google Sheet ស្វ័យប្រវត្តិ។
               </div>
             </div>
             <div class="row between" style="border-top:1px dashed var(--border);padding-top:8px;">
@@ -2465,7 +2483,12 @@
       return `<div class="emp-cell-wrap">${empAvatarHtml(e || empOrId, size)}<div style="min-width:0;line-height:1.32;"><strong>${esc(nm)}</strong>${extraHtml || ''}</div></div>`;
     }
     const EMP_STATUSES = ['កំពុងធ្វើការ', 'ជិតឈប់', 'ជិតបញ្ឈប់', 'ឈប់ហើយ'];
-    const normStatus = (st) => (st === 'ឈប់ធ្វើការ' ? 'ឈប់ហើយ' : (st || 'កំពុងធ្វើការ'));
+    const normStatus = (st) => {
+      const s = String(st || '').trim();
+      if (!s) return 'កំពុងធ្វើការ';
+      if (s === 'ឈប់ធ្វើការ' || s === 'ឈប់' || /ឈប់ហើយ|ឈប់ធ្វើការ|resign|terminat|inactive|stopped|left/i.test(s)) return 'ឈប់ហើយ';
+      return s;
+    };
     const isWorkingStatus = (st) => { const s = normStatus(st); return s === 'កំពុងធ្វើការ' || s === 'ជិតឈប់' || s === 'ជិតបញ្ឈប់'; };
     const statusBadgeClass = (st) => {
       const s = normStatus(st);
@@ -3079,9 +3102,18 @@
       document.getElementById('payrollHeading').textContent = `តារាងបើកប្រាក់បៀវត្សរ៍ប្រចាំខែ ${m.khMonth} ឆ្នាំ ${m.year}`;
       const q = (document.getElementById('payrollSearch').value || '').toLowerCase();
       const sf = document.getElementById('payrollShiftFilter').value;
-      const rows = (m.records || []).filter(r =>
-        (!sf || r.shift === sf) && (!q || r.name.toLowerCase().includes(q) || r.empId.toLowerCase().includes(q))
-      );
+      const stf = (document.getElementById('payrollStatusFilter') && document.getElementById('payrollStatusFilter').value) || '';
+      const rows = (m.records || []).filter(r => {
+        if (sf && r.shift !== sf) return false;
+        if (q && !r.name.toLowerCase().includes(q) && !r.empId.toLowerCase().includes(q)) return false;
+        if (stf) {
+          const empObj = STATE.employees.find(x => x.empId === r.empId);
+          const empSt = empObj ? normStatus(empObj.status) : 'កំពុងធ្វើការ';
+          if (stf === '__WORKING__' && !isWorkingStatus(empSt)) return false;
+          if (stf === 'ឈប់ហើយ' && empSt !== 'ឈប់ហើយ') return false;
+        }
+        return true;
+      });
 
       document.getElementById('payrollTable').innerHTML = `
         <thead><tr>
@@ -3110,7 +3142,7 @@
               <td class="text-right num">${fmtUsd(r.baseSalary)}</td>
               <td class="text-right num">${r.workingDays}</td>
               <td class="text-right num" style="color:var(--success);">${fmtUsd(earn)}</td>
-              <td class="text-right num">${r.leaveDays} / ${r.absenceDays}</td>
+              <td class="text-right num">${r.isProrated && r.workedDays != null ? `<span class="badge badge-warn" style="font-size:10.5px;">ធ្វើ ${r.workedDays} / ខ្វះ ${Math.max(0, Number(r.workingDays||29) - Number(r.workedDays||0))} ថ្ងៃ</span>` : `${r.leaveDays} / ${r.absenceDays}`}</td>
               <td class="text-right num" style="color:var(--danger);">${fmtUsd(r.absenceDeduction)}</td>
               <td class="text-right num">${fmtUsd(Number(r.loan||0)+Number(r.otherDeduction||0))}</td>
               <td class="text-right num" style="font-weight:700;color:var(--primary);">${fmtUsd(r.netSalary)}</td>
@@ -3649,16 +3681,44 @@
       return lines;
     }
 
+    function getEmployeeRoomBreakdownForPayslip(empId) {
+      const mk = CURRENT_MONTH || (STATE && STATE.monthKey) || '';
+      const rm = (typeof ROOM_DRAFT !== 'undefined' && ROOM_DRAFT[mk])
+        ? ROOM_DRAFT[mk]
+        : ((STATE && STATE.roomLogs && STATE.roomLogs[mk]) || null);
+      if (!rm || !rm.days) return { items: [], totalRooms: 0, baseRooms: 0, extraRooms: 0, totalRiel: 0, totalUsd: 0, threshold: 10, rateBase: 500, rateExtra: 2000, exRate: 4000 };
+      const th = Number(rm.threshold || 10), rb = Number(rm.rateBase || 500), re = Number(rm.rateExtra || 2000), ex = Number(rm.exchangeRate || 4000) || 4000;
+      const dim = getDaysInMonth(mk);
+      const mPart = String(mk).split('-')[1] || '';
+      const items = [];
+      let totalRooms = 0, baseRooms = 0, extraRooms = 0, totalRiel = 0;
+      for (let d = 1; d <= dim; d++) {
+        const dm = rm.days[String(d)];
+        const v = Number((dm && dm[empId] && dm[empId].rooms) || 0);
+        if (v > 0) {
+          const b = Math.min(th, v), ext = Math.max(0, v - th);
+          const riel = b * rb + ext * re;
+          totalRooms += v; baseRooms += b; extraRooms += ext; totalRiel += riel;
+          items.push({ day: `${String(d).padStart(2,'0')}/${mPart}`, rooms: v, b, ex: ext, riel });
+        }
+      }
+      return { items, totalRooms, baseRooms, extraRooms, totalRiel, totalUsd: Math.round((totalRiel / ex) * 100) / 100, threshold: th, rateBase: rb, rateExtra: re, exRate: ex };
+    }
+
     async function generatePayslipPngDataUrl(empId, isTest = false) {
       const r = (STATE.month && STATE.month.records || []).find(x => x.empId === empId) || (STATE.month && STATE.month.records && STATE.month.records[0]);
       if (!r) throw new Error('រកមិនឃើញទិន្នន័យបុគ្គលិក');
       const c = STATE.config || {};
       const m = STATE.month || {};
+      const empCanon = resolveCanonicalEmp(r.empId);
+      const empDispName = (empCanon && empCanon.name) || r.name || '';
       const totEarn = Number(r.baseSalary||0)+Number(r.otPay||0)+Number(r.roomPay||0)+Number(r.cookPay||0)+Number(r.bonus||0)+Number(r.unusedDoPay||0);
       const totDed  = Number(r.absenceDeduction||0)+Number(r.otherDeduction||0)+Number(r.loan||0);
       const netUsd  = Number(r.netSalary||0);
       const netKhr  = Math.round(netUsd * 4000);
       const fontFamily = '"Khmer OS Siemreap", "Siemreap", "Kantumruy Pro", sans-serif';
+      const isDual = !document.getElementById('payslipDualPanelChk') || document.getElementById('payslipDualPanelChk').checked;
+      const roomDetail = getEmployeeRoomBreakdownForPayslip(r.empId);
 
       try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (_) {}
       const [logoImg, sigImg] = await Promise.all([
@@ -3666,7 +3726,9 @@
         loadImgCorsSafe(c.managerSignatureUrl || '')
       ]);
 
-      const W = 1040;
+      const leftW = 1040;
+      const rightW = isDual ? 860 : 0;
+      const W = leftW + rightW;
       const testBannerH = isTest ? 116 : 0;
       const H = 1326 + testBannerH;
       const canvas = document.createElement('canvas');
@@ -3674,7 +3736,7 @@
       canvas.height = H;
       const ctx = canvas.getContext('2d');
 
-      // Pure crisp white background with subtle outer frame
+      // Pure crisp white background with outer frame
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, W, H);
       ctx.strokeStyle = isTest ? '#dc2626' : '#cbd5e1';
@@ -3683,7 +3745,7 @@
 
       let y = 24;
 
-      // HUGE PROMINENT TEST BANNER AT VERY TOP WHEN TEST MODE IS ACTIVE
+      // HUGE PROMINENT TEST BANNER AT VERY TOP WHEN TEST MODE IS ACTIVE (Spans full width W)
       if (isTest) {
         const tg = ctx.createLinearGradient(0, 0, W, 0);
         tg.addColorStop(0, '#b91c1c');
@@ -3705,9 +3767,10 @@
         y = 136;
       }
 
-      // EXECUTIVE ROYAL NAVY HEADER
+      const topYStart = y;
+      // ===================== LEFT PANEL: STANDARD OFFICIAL PAYSLIP =====================
       const pad = 36;
-      const innerW = W - pad * 2;
+      const innerW = leftW - pad * 2;
       const headH = 190;
       const hg = ctx.createLinearGradient(pad, y, pad + innerW, y + headH);
       hg.addColorStop(0, '#172554');
@@ -3726,20 +3789,20 @@
           const maxLH = 86;
           const sc = Math.min(maxLH / logoImg.height, 180 / logoImg.width);
           const lw = logoImg.width * sc, lh = logoImg.height * sc;
-          ctx.drawImage(logoImg, (W - lw) / 2, y + 14, lw, lh);
+          ctx.drawImage(logoImg, (leftW - lw) / 2, y + 14, lw, lh);
           textStartY = y + 124;
         } catch (_) {}
       }
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffffff';
       ctx.font = `800 28px ${fontFamily}`;
-      ctx.fillText(c.businessName || 'ផ្ទះសំណាក់និស្ស័យប៊ូទិក (Nissay Boutique)', W / 2, textStartY);
+      ctx.fillText(c.businessName || 'ផ្ទះសំណាក់និស្ស័យប៊ូទិក (Nissay Boutique)', leftW / 2, textStartY);
       ctx.fillStyle = '#dbeafe';
       ctx.font = `500 16px ${fontFamily}`;
-      ctx.fillText(`ទូរស័ព្ទ / Telegram៖ ${c.phone || ''}  |  អ៊ីមែល៖ ${c.email || ''}`, W / 2, textStartY + 28);
+      ctx.fillText(`ទូរស័ព្ទ / Telegram៖ ${c.phone || ''}  |  អ៊ីមែល៖ ${c.email || ''}`, leftW / 2, textStartY + 28);
       ctx.fillStyle = '#bfdbfe';
       ctx.font = `500 15px ${fontFamily}`;
-      ctx.fillText(`អាសយដ្ឋាន៖ ${c.address || ''}`, W / 2, textStartY + 52);
+      ctx.fillText(`អាសយដ្ឋាន៖ ${c.address || ''}`, leftW / 2, textStartY + 52);
 
       y += headH + 18;
 
@@ -3754,8 +3817,8 @@
       ctx.font = `800 23px ${fontFamily}`;
       ctx.textAlign = 'center';
       ctx.fillText(
-        (isTest ? '🧪 [TEST] ' : '') + `ប័ណ្ណបើកប្រាក់បៀវត្សប្រចាំខែ ${m.khMonth || ''} ឆ្នាំ ${m.year || ''} (PAYSLIP)`,
-        W / 2, y + 36
+        (isTest ? '🧪 [TEST] ' : '') + `ប័ណ្ណបើកប្រាក់បៀវត្សស្តង់ដារ ខែ ${m.khMonth || ''} ឆ្នាំ ${m.year || ''} (PAYSLIP)`,
+        leftW / 2, y + 36
       );
 
       y += 74;
@@ -3778,7 +3841,7 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = '#0f172a';
       ctx.font = `700 18px ${fontFamily}`;
-      ctx.fillText(`ឈ្មោះបុគ្គលិក៖  ${r.name || ''}`, pad + 18, y + 34);
+      ctx.fillText(`ឈ្មោះបុគ្គលិក៖  ${empDispName}`, pad + 18, y + 34);
       ctx.fillText(`អត្តលេខ៖  ${r.empId || ''}`, pad + innerW * 0.52 + 18, y + 34);
       ctx.font = `600 17px ${fontFamily}`;
       ctx.fillStyle = '#334155';
@@ -3795,14 +3858,17 @@
         ['ប្រាក់ថែមម៉ោង (Overtime)', fmtUsd(r.otPay)],
         ['ប្រាក់រៀបបន្ទប់ (Room Pay)', fmtUsd(r.roomPay)],
         ['តារាងធ្វើម្ហូប (Cooking)', fmtUsd(r.cookPay)],
-        [Number(r.unusedDoPay||0) > 0 ? `លើកទឹកចិត្ត + សង DO (${r.unusedDoDays||0} ថ្ងៃ)` : 'ប្រាក់លើកទឹកចិត្ត (Bonus)', fmtUsd(Number(r.bonus||0)+Number(r.unusedDoPay||0))],
+        [Number(r.unusedDoPay||0) > 0 ? `លើកទឹកចិត្ត + សង DO (${r.unusedDoDays||0} ថ្ងៃ)` : 'ប្រាក់លើកទឹកចិត្ត / កាដូ', fmtUsd(Number(r.bonus||0)+Number(r.unusedDoPay||0))],
         ['សរុបចំណូល (Total Earnings)', fmtUsd(totEarn), true]
       ];
+      const doLeaveTxt = r.isProrated && r.workedDays != null
+        ? `ធ្វើ ${r.workedDays} / ខ្វះ ${Math.max(0, Number(r.workingDays||29)-Number(r.workedDays||0))} ថ្ងៃ`
+        : `DO ${Number(r.leaveDays||0)} · ច្បាប់ ${Number(r.absenceDays||0)} ថ្ងៃ`;
       const dedRows = [
-        ['កាត់ច្បាប់ / អវត្តមាន', fmtUsd(r.absenceDeduction)],
+        ['កាត់ច្បាប់ / មិនពេញខែ', fmtUsd(r.absenceDeduction)],
         ['កាត់ផ្សេងៗ (Other)', fmtUsd(r.otherDeduction)],
         ['ខ្ចីប្រាក់ (Advance / Loan)', fmtUsd(r.loan)],
-        ['ដេអូ (DO) / សុំច្បាប់', `DO ${Number(r.leaveDays||0)} · ច្បាប់ ${Number(r.absenceDays||0)} ថ្ងៃ`],
+        ['ថ្ងៃធ្វើការ / DO / សុំច្បាប់', doLeaveTxt],
         ['ស្ថានភាពបើកប្រាក់', isTest ? '🧪 តេស្ត (TEST)' : (r.paidStatus || 'បានបើករួច')],
         ['សរុបការកាត់កង (Total Ded.)', fmtUsd(totDed), true]
       ];
@@ -3858,37 +3924,36 @@
 
       y += tblH + 22;
 
-      // NET SALARY HIGHLIGHT BANNER
-      const netH = 88;
+      // NET SALARY HIGHLIGHT BANNER (BOLD FINAL PAYOUT LABEL!)
+      const netH = 92;
       const ng = ctx.createLinearGradient(pad, y, pad + innerW, y);
-      ng.addColorStop(0, isTest ? '#fef2f2' : '#dbeafe');
-      ng.addColorStop(1, isTest ? '#fee2e2' : '#bfdbfe');
+      ng.addColorStop(0, isTest ? '#fef2f2' : '#dcfce7');
+      ng.addColorStop(1, isTest ? '#fee2e2' : '#bbf7d0');
       drawRoundRect(ctx, pad, y, innerW, netH, 14);
       ctx.fillStyle = ng;
       ctx.fill();
-      ctx.strokeStyle = isTest ? '#dc2626' : '#2563eb';
-      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = isTest ? '#dc2626' : '#16a34a';
+      ctx.lineWidth = 3;
       ctx.stroke();
 
       ctx.textAlign = 'left';
-      ctx.fillStyle = isTest ? '#991b1b' : '#1e3a8a';
-      ctx.font = `800 22px ${fontFamily}`;
-      ctx.fillText('ប្រាក់បៀវត្សសុទ្ធត្រូវទទួល (NET SALARY)', pad + 24, y + 40);
-      ctx.fillStyle = '#475569';
-      ctx.font = `600 15px ${fontFamily}`;
-      ctx.fillText(`សមមូលជាប្រាក់រៀល៖ ប្រហែល ${netKhr.toLocaleString('en-US')} ៛ (អត្រា 4,000៛/$)`, pad + 24, y + 68);
+      ctx.fillStyle = isTest ? '#991b1b' : '#14532d';
+      ctx.font = `900 24px ${fontFamily}`;
+      ctx.fillText('💰 លុយដែលត្រូវបើកចុងក្រោយ (NET PAYOUT)', pad + 24, y + 40);
+      ctx.fillStyle = '#334155';
+      ctx.font = `700 15px ${fontFamily}`;
+      ctx.fillText(`សមមូលជាប្រាក់រៀល៖ ប្រហែល ${netKhr.toLocaleString('en-US')} ៛ (អត្រា 4,000៛/$)`, pad + 24, y + 70);
 
       ctx.textAlign = 'right';
-      ctx.fillStyle = isTest ? '#b91c1c' : '#0f172a';
-      ctx.font = `900 34px ${fontFamily}`;
-      ctx.fillText(fmtUsd(netUsd), pad + innerW - 24, y + 56);
+      ctx.fillStyle = isTest ? '#b91c1c' : '#14532d';
+      ctx.font = `900 36px ${fontFamily}`;
+      ctx.fillText(fmtUsd(netUsd), pad + innerW - 24, y + 58);
 
-      y += netH + 20;
+      y += netH + 18;
 
       const showFormulaPng = !document.getElementById('payslipShowFormulaChk') || document.getElementById('payslipShowFormulaChk').checked;
-      // HR EXPLANATION BOX (DETAILED STEP-BY-STEP MULTIPLICATION BREAKDOWN)
       if (showFormulaPng) {
-        const expH = 152;
+        const expH = 148;
         drawRoundRect(ctx, pad, y, innerW, expH, 10);
         ctx.fillStyle = '#f8fafc';
         ctx.fill();
@@ -3910,13 +3975,12 @@
           wrapCanvasLines(ctx, ln, innerW - 44).forEach(wl => renderedExpLines.push(wl));
         });
         renderedExpLines.slice(0, 5).forEach((ln, i) => ctx.fillText(ln, pad + 22, y + 54 + i * 21));
-
-        y += expH + 24;
+        y += expH + 22;
       } else {
         y += 18;
       }
 
-      // SIGNATURE FOOTER
+      // SIGNATURE FOOTER (Left Panel)
       ctx.textAlign = 'center';
       ctx.fillStyle = '#0f172a';
       ctx.font = `700 17px ${fontFamily}`;
@@ -3937,18 +4001,164 @@
       ctx.fillStyle = '#1e293b';
       ctx.font = `700 17px ${fontFamily}`;
       ctx.fillText(`(${c.managerName || 'វឿន ស៊ាកហ៊ុយ'})`, pad + innerW * 0.24, y + 114);
-      ctx.fillText(`(${r.name || ''})`, pad + innerW * 0.76, y + 114);
+      ctx.fillText(`(${empDispName})`, pad + innerW * 0.76, y + 114);
+
+      // ===================== RIGHT PANEL: DETAILED ROOM & DEDUCTION CALCULATION SHEET =====================
+      if (isDual) {
+        // Vertical Divider Line
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath();
+        ctx.moveTo(leftW, topYStart);
+        ctx.lineTo(leftW, H - 30);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const rx = leftW + 24;
+        const rw = rightW - 52;
+        let ry = topYStart;
+
+        // Right Header Banner
+        drawRoundRect(ctx, rx, ry, rw, 74, 14);
+        ctx.fillStyle = '#0f172a';
+        ctx.fill();
+        ctx.strokeStyle = '#0ea5e9';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = `800 22px ${fontFamily}`;
+        ctx.fillText('📊 ប័ណ្ណគណនាលម្អិត (CALCULATION DETAIL)', rx + rw / 2, ry + 34);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = `600 15px ${fontFamily}`;
+        ctx.fillText(`${empDispName} (${r.empId}) · ខែ ${m.khMonth || ''} ${m.year || ''}`, rx + rw / 2, ry + 60);
+        ry += 90;
+
+        // Section 1: Detailed Room Cleaning Table (Day by Day!)
+        const rmBoxH = 620;
+        drawRoundRect(ctx, rx, ry, rw, rmBoxH, 12);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fill();
+        ctx.strokeStyle = '#93c5fd';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#1e3a8a';
+        ctx.fillRect(rx, ry, rw, 44);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 17px ${fontFamily}`;
+        ctx.fillText(`🛏 ១. តារាងគណនាថ្លៃរៀបបន្ទប់តាមថ្ងៃ (≤${roomDetail.threshold}=${roomDetail.rateBase}៛ · >${roomDetail.threshold}=${roomDetail.rateExtra}៛)`, rx + 14, ry + 29);
+
+        let riy = ry + 54;
+        if (roomDetail.items.length > 0) {
+          // 2-column compact daily list (fits up to 31 days crisply!)
+          const halfCol = (rw - 28) / 2;
+          const maxRowsPerCol = 16;
+          ctx.font = `600 13.5px ${fontFamily}`;
+          roomDetail.items.slice(0, 31).forEach((it, idx) => {
+            const colI = idx < maxRowsPerCol ? 0 : 1;
+            const rowI = idx < maxRowsPerCol ? idx : (idx - maxRowsPerCol);
+            const cx = rx + 14 + colI * (halfCol + 8);
+            const cy = riy + rowI * 29;
+            ctx.fillStyle = rowI % 2 === 0 ? '#ffffff' : '#eff6ff';
+            ctx.fillRect(cx, cy, halfCol - 4, 26);
+            ctx.fillStyle = '#0f172a';
+            ctx.textAlign = 'left';
+            ctx.fillText(`ថ្ងៃ ${it.day}: ${it.rooms} បន្ទប់ (${it.b}+${it.ex})`, cx + 6, cy + 18);
+            ctx.fillStyle = '#15803d';
+            ctx.textAlign = 'right';
+            ctx.fillText(`${it.riel.toLocaleString()}៛`, cx + halfCol - 10, cy + 18);
+          });
+          // Room Summary Box at bottom of Section 1
+          const rSumY = ry + rmBoxH - 96;
+          drawRoundRect(ctx, rx + 12, rSumY, rw - 24, 84, 10);
+          ctx.fillStyle = '#dbeafe';
+          ctx.fill();
+          ctx.strokeStyle = '#3b82f6';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#1e3a8a';
+          ctx.font = `700 15px ${fontFamily}`;
+          ctx.fillText(`សរុបបន្ទប់៖ ${roomDetail.totalRooms} បន្ទប់ (${roomDetail.items.length} ថ្ងៃ) = ${roomDetail.baseRooms}×${roomDetail.rateBase}៛ + ${roomDetail.extraRooms}×${roomDetail.rateExtra}៛`, rx + 24, rSumY + 30);
+          ctx.fillStyle = '#15803d';
+          ctx.font = `800 18px ${fontFamily}`;
+          ctx.fillText(`សរុបថ្លៃរៀបបន្ទប់៖ ${roomDetail.totalRiel.toLocaleString()} ៛ ÷ ${roomDetail.exRate} = ${fmtUsd(roomDetail.totalUsd)}`, rx + 24, rSumY + 64);
+        } else {
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#64748b';
+          ctx.font = `600 16px ${fontFamily}`;
+          ctx.fillText(Number(r.roomPay||0) > 0 ? `ប្រាក់រៀបបន្ទប់សរុប៖ ${fmtUsd(r.roomPay)}` : 'មិនមានកំណត់ត្រារាប់បន្ទប់ក្នុងខែនេះទេ (ផ្នែកផ្សេង / 0 បន្ទប់)', rx + rw / 2, ry + 140);
+        }
+        ry += rmBoxH + 18;
+
+        // Section 2: Detailed Deductions & Additions Breakdown
+        const dedBoxH = 420;
+        drawRoundRect(ctx, rx, ry, rw, dedBoxH, 12);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#5b3c6e';
+        ctx.fillRect(rx, ry, rw, 44);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 17px ${fontFamily}`;
+        ctx.fillText('📋 ២. លម្អិតការគណនាប្រាក់បន្ថែម, DO & ការកាត់កង', rx + 14, ry + 29);
+
+        const detailLines = [
+          ['ប្រាក់ខែគោល / អត្រាថ្ងៃ', `${fmtUsd(r.baseSalary)} ÷ ${r.workingDays} ថ្ងៃ = ${fmtUsd(r.dailyRate)}/ថ្ងៃ`, '#0f172a'],
+          ['ថែមម៉ោង (OT) & ធ្វើម្ហូប', `OT +${fmtUsd(r.otPay)} · ធ្វើម្ហូប +${fmtUsd(r.cookPay)}`, '#15803d'],
+          ['រៀបបន្ទប់ & កាដូ/លើកទឹកចិត្ត', `បន្ទប់ +${fmtUsd(r.roomPay)} · កាដូ +${fmtUsd(r.bonus)}`, '#15803d'],
+          ['សងថ្ងៃដេអូនៅសល់ (Unused DO)', Number(r.unusedDoPay||0) > 0 ? `${r.unusedDoDays} ថ្ងៃ × ${fmtUsd(r.dailyRate)} = +${fmtUsd(r.unusedDoPay)}` : `DO ${Number(r.leaveDays||0)}/2 ថ្ងៃ ($0.00)`, '#0369a1'],
+          ['កាត់ច្បាប់ / មិនពេញខែ', Number(r.absenceDeduction||0) > 0 ? `${doLeaveTxt} → កាត់ -${fmtUsd(r.absenceDeduction)}` : '$0.00 (ឥតកាត់)', '#b91c1c'],
+          ['ខ្ចីប្រាក់ & កាត់ផ្សេងៗ', `ខ្ចី -${fmtUsd(r.loan)} · ផ្សេងៗ -${fmtUsd(r.otherDeduction)}`, '#b91c1c'],
+          ['កត់សម្គាល់ (Remark)', r.note || 'គ្មានកត់សម្គាល់បន្ថែម', '#475569']
+        ];
+        detailLines.forEach((dl, di) => {
+          const dy = ry + 54 + di * 42;
+          ctx.fillStyle = di % 2 === 0 ? '#f8fafc' : '#ffffff';
+          ctx.fillRect(rx + 8, dy, rw - 16, 38);
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#334155';
+          ctx.font = `700 14.5px ${fontFamily}`;
+          ctx.fillText(dl[0], rx + 18, dy + 25);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = dl[2];
+          ctx.font = `700 14.5px ${fontFamily}`;
+          ctx.fillText(dl[1], rx + rw - 18, dy + 25);
+        });
+
+        // Right Bottom Bold Final Payout Verification Box
+        const fBoxY = ry + dedBoxH - 64;
+        drawRoundRect(ctx, rx + 12, fBoxY, rw - 24, 54, 10);
+        ctx.fillStyle = '#14532d';
+        ctx.fill();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#bbf7d0';
+        ctx.font = `800 17px ${fontFamily}`;
+        ctx.fillText('💰 លុយដែលត្រូវបើកចុងក្រោយ៖', rx + 26, fBoxY + 34);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 24px ${fontFamily}`;
+        ctx.fillText(`${fmtUsd(netUsd)}`, rx + rw - 26, fBoxY + 36);
+      }
 
       // FOOTER TIMESTAMP
+      ctx.textAlign = 'center';
       ctx.fillStyle = '#94a3b8';
       ctx.font = `500 13px ${fontFamily}`;
-      ctx.fillText(`បង្កើតដោយប្រព័ន្ធប្រាក់ខែស្វ័យប្រវត្តិ និស្ស័យប៊ូទិក · ${new Date().toLocaleString('en-GB')}`, W / 2, H - 22);
+      ctx.fillText(`បង្កើតដោយប្រព័ន្ធប្រាក់ខែស្វ័យប្រវត្តិ និស្ស័យប៊ូទិក · ${new Date().toLocaleString('en-GB')}`, W / 2, H - 20);
 
       // DIAGONAL RED WATERMARK STAMP OVER WHOLE SLIP WHEN TEST MODE IS ACTIVE
       if (isTest) {
         ctx.save();
         ctx.translate(W / 2, H * 0.56);
-        ctx.rotate(-26 * Math.PI / 180);
+        ctx.rotate(-22 * Math.PI / 180);
         ctx.textAlign = 'center';
         ctx.fillStyle = 'rgba(220, 38, 38, 0.14)';
         ctx.font = `900 72px ${fontFamily}`;
@@ -3961,7 +4171,6 @@
       try {
         return canvas.toDataURL('image/png');
       } catch (_) {
-        // Fallback safety if any external image tainted the canvas: redraw cleanly without external images
         return await generatePayslipPngFallbackNoImages(r, c, m, isTest);
       }
     }
@@ -5101,13 +5310,61 @@
       }
       const isTestPreview = Boolean(document.getElementById('payslipTestModeChk') && document.getElementById('payslipTestModeChk').checked);
       const showFormulaA4 = !document.getElementById('payslipShowFormulaChk') || document.getElementById('payslipShowFormulaChk').checked;
-      document.getElementById('payslipPaper').innerHTML = `
+      const isDualA4 = !document.getElementById('payslipDualPanelChk') || document.getElementById('payslipDualPanelChk').checked;
+      const roomDet = getEmployeeRoomBreakdownForPayslip(r.empId);
+      const doLvDisp = r.isProrated && r.workedDays != null
+        ? `ធ្វើ ${r.workedDays} / ខ្វះ ${Math.max(0, Number(r.workingDays||29) - Number(r.workedDays||0))} ថ្ងៃ`
+        : `DO ${Number(r.leaveDays||0)} · ច្បាប់ ${Number(r.absenceDays||0)} ថ្ងៃ`;
+      const paperEl = document.getElementById('payslipPaper');
+      paperEl.style.maxWidth = isDualA4 ? '1260px' : '820px';
+      const rightCalcHtml = isDualA4 ? `
+        <div style="border-left:2px dashed #94a3b8;padding-left:18px;display:flex;flex-direction:column;gap:12px;">
+          <div style="background:#0f172a;color:#fff;padding:10px 14px;border-radius:8px;text-align:center;border:1.5px solid #0ea5e9;">
+            <div style="font-size:15px;font-weight:800;color:#38bdf8;">📊 ប័ណ្ណគណនាលម្អិត (CALCULATION DETAIL)</div>
+            <div style="font-size:11.5px;color:#e2e8f0;margin-top:2px;">${esc(r.name)} (${esc(r.empId)}) · ខែ ${m.khMonth} ${m.year}</div>
+          </div>
+          <div style="border:1.5px solid #93c5fd;border-radius:8px;overflow:hidden;background:#f8fafc;">
+            <div style="background:#1e3a8a;color:#fff;padding:7px 11px;font-weight:700;font-size:12.5px;">🛏 ១. គណនាថ្លៃរៀបបន្ទប់តាមថ្ងៃ (≤${roomDet.threshold}=${roomDet.rateBase}៛ · &gt;${roomDet.threshold}=${roomDet.rateExtra}៛)</div>
+            <div style="padding:8px 10px;">
+              ${roomDet.items.length ? `
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:11.5px;margin-bottom:8px;">
+                  ${roomDet.items.map(it => `<div style="display:flex;justify-content:space-between;background:#fff;padding:3px 6px;border-radius:4px;border:1px solid #e2e8f0;"><span>ថ្ងៃ ${it.day}: <b>${it.rooms}</b> (${it.b}+${it.ex})</span><strong style="color:#15803d;">${it.riel.toLocaleString()}៛</strong></div>`).join('')}
+                </div>
+                <div style="background:#dbeafe;border:1px solid #3b82f6;border-radius:6px;padding:7px 10px;font-size:12px;">
+                  <div>សរុបបន្ទប់៖ <b>${roomDet.totalRooms} បន្ទប់</b> (${roomDet.items.length} ថ្ងៃ) = ${roomDet.baseRooms}×${roomDet.rateBase}៛ + ${roomDet.extraRooms}×${roomDet.rateExtra}៛</div>
+                  <div style="color:#15803d;font-weight:800;margin-top:2px;">សរុបថ្លៃរៀបបន្ទប់៖ ${roomDet.totalRiel.toLocaleString()} ៛ ÷ ${roomDet.exRate} = ${fmtUsd(roomDet.totalUsd)}</div>
+                </div>
+              ` : `<div style="text-align:center;color:#64748b;padding:12px;font-size:12px;">${Number(r.roomPay||0)>0 ? `ប្រាក់រៀបបន្ទប់សរុប៖ ${fmtUsd(r.roomPay)}` : 'មិនមានកំណត់ត្រារាប់បន្ទប់ក្នុងខែនេះទេ (0 បន្ទប់)'}</div>`}
+            </div>
+          </div>
+          <div style="border:1.5px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#fff;">
+            <div style="background:#5b3c6e;color:#fff;padding:7px 11px;font-weight:700;font-size:12.5px;">📋 ២. លម្អិតប្រាក់បន្ថែម, DO &amp; ការកាត់កង</div>
+            <table style="width:100%;font-size:12px;">
+              <tbody>
+                <tr><td>ប្រាក់ខែគោល / អត្រាថ្ងៃ</td><td class="text-right num"><b>${fmtUsd(r.baseSalary)} ÷ ${r.workingDays} = ${fmtUsd(r.dailyRate)}/ថ្ងៃ</b></td></tr>
+                <tr><td>ថែមម៉ោង (OT) / ធ្វើម្ហូប</td><td class="text-right num" style="color:#15803d;">OT +${fmtUsd(r.otPay)} · ម្ហូប +${fmtUsd(r.cookPay)}</td></tr>
+                <tr><td>រៀបបន្ទប់ / កាដូលើកទឹកចិត្ត</td><td class="text-right num" style="color:#15803d;">បន្ទប់ +${fmtUsd(r.roomPay)} · កាដូ +${fmtUsd(r.bonus)}</td></tr>
+                <tr><td>សងថ្ងៃដេអូ (Unused DO)</td><td class="text-right num" style="color:#0369a1;">${Number(r.unusedDoPay||0)>0 ? `${r.unusedDoDays} ថ្ងៃ × ${fmtUsd(r.dailyRate)} = +${fmtUsd(r.unusedDoPay)}` : '$0.00'}</td></tr>
+                <tr><td>កាត់ច្បាប់ / មិនពេញខែ</td><td class="text-right num" style="color:#b91c1c;">${Number(r.absenceDeduction||0)>0 ? `${doLvDisp} → -${fmtUsd(r.absenceDeduction)}` : '$0.00'}</td></tr>
+                <tr><td>ខ្ចីប្រាក់ / កាត់ផ្សេងៗ</td><td class="text-right num" style="color:#b91c1c;">ខ្ចី -${fmtUsd(r.loan)} · ផ្សេងៗ -${fmtUsd(r.otherDeduction)}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="background:#14532d;color:#fff;padding:11px 14px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:15.5px;">
+            <span>💰 លុយដែលត្រូវបើកចុងក្រោយ៖</span>
+            <span class="num" style="font-size:18px;">${fmtUsd(r.netSalary)}</span>
+          </div>
+        </div>` : '';
+
+      paperEl.innerHTML = `
         ${isTestPreview ? `
           <div style="background:linear-gradient(90deg,#b91c1c,#dc2626,#991b1b);color:#fff;padding:14px 18px;border-radius:10px;text-align:center;margin-bottom:12px;border:3px solid #fde047;box-shadow:0 6px 18px rgba(220,38,38,.35);">
             <div style="font-size:22px;font-weight:900;letter-spacing:.5px;">⚠ គ្រាន់តែជាការតេស្តប៉ុណ្ណោះ (TEST ONLY) ⚠</div>
             <div style="font-size:13px;font-weight:700;color:#fef08a;margin-top:3px;">ប័ណ្ណសាកល្បងប្រព័ន្ធ — មិនមែនជាការបើកប្រាក់ខែពិតប្រាកដទេ</div>
           </div>
         ` : ''}
+        <div style="${isDualA4 ? 'display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start;' : ''}">
+        <div>
         <div style="background:#3c5e8f;color:#fff;padding:12px 16px;border-radius:8px;text-align:center;">
           ${c.logoUrl ? `<img src="${c.logoUrl}" alt="Logo" style="height:72px;max-width:190px;object-fit:contain;margin-bottom:6px;background:transparent;"/>` : ''}
           <div style="font-size:18px;font-weight:700;">${esc(c.businessName)}</div>
@@ -5115,7 +5372,7 @@
           <div style="font-size:11px;opacity:.85;">អាសយដ្ឋាន៖ ${esc(c.address)}</div>
         </div>
         <div style="background:#d5e3ff;color:#1e3a8a;text-align:center;font-weight:700;padding:8px;border-radius:6px;margin:12px 0;">
-          ប័ណ្ណបើកប្រាក់បៀវត្សប្រចាំខែ ${m.khMonth} ឆ្នាំ ${m.year} (PAYSLIP)
+          ប័ណ្ណបើកប្រាក់បៀវត្សស្តង់ដារ ខែ ${m.khMonth} ឆ្នាំ ${m.year} (PAYSLIP)
         </div>
         <table style="margin-bottom:12px;">
           <tr><td><strong>ឈ្មោះបុគ្គលិក៖</strong> ${esc(r.name)}</td><td><strong>អត្តលេខ៖</strong> ${esc(r.empId)}</td></tr>
@@ -5129,7 +5386,7 @@
               <tr><td>ប្រាក់ថែមម៉ោង</td><td class="text-right num">${fmtUsd(r.otPay)}</td></tr>
               <tr><td>ប្រាក់រៀបបន្ទប់</td><td class="text-right num">${fmtUsd(r.roomPay)}</td></tr>
               <tr><td>តារាងធ្វើម្ហូប</td><td class="text-right num">${fmtUsd(r.cookPay)}</td></tr>
-              <tr><td>ប្រាក់លើកទឹកចិត្ត</td><td class="text-right num">${fmtUsd(r.bonus)}</td></tr>
+              <tr><td>ប្រាក់លើកទឹកចិត្ត / កាដូ</td><td class="text-right num">${fmtUsd(r.bonus)}</td></tr>
               ${Number(r.unusedDoPay||0) > 0 ? `<tr style="color:#15803d;font-weight:700;"><td>សងថ្ងៃដេអូនៅសល់ (DO ${r.unusedDoDays||0} ថ្ងៃ)</td><td class="text-right num">+${fmtUsd(r.unusedDoPay)}</td></tr>` : ''}
               <tr style="font-weight:700;background:#ececf4;"><td>សរុបចំណូល</td><td class="text-right num">${fmtUsd(totEarn)}</td></tr>
             </tbody>
@@ -5137,18 +5394,18 @@
           <table>
             <thead><tr><th colspan="2" style="background:#543f5c;color:#fff;">ការកាត់កង (Deductions)</th></tr></thead>
             <tbody>
-              <tr><td>ប្រាក់កាត់អវត្តមាន</td><td class="text-right num">${fmtUsd(r.absenceDeduction)}</td></tr>
+              <tr><td>ប្រាក់កាត់ច្បាប់ / មិនពេញខែ</td><td class="text-right num">${fmtUsd(r.absenceDeduction)}</td></tr>
               <tr><td>កាត់ផ្សេងៗ</td><td class="text-right num">${fmtUsd(r.otherDeduction)}</td></tr>
               <tr><td>ខ្ចីប្រាក់ (Advance)</td><td class="text-right num">${fmtUsd(r.loan)}</td></tr>
-              <tr><td>ដេអូ (DO) / សុំច្បាប់</td><td class="text-right num">DO ${Number(r.leaveDays||0)} · ច្បាប់ ${Number(r.absenceDays||0)} ថ្ងៃ</td></tr>
+              <tr><td>ថ្ងៃធ្វើការ / DO / ច្បាប់</td><td class="text-right num">${doLvDisp}</td></tr>
               <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
               <tr style="font-weight:700;background:#ececf4;"><td>សរុបការកាត់កង</td><td class="text-right num">${fmtUsd(totDed)}</td></tr>
             </tbody>
           </table>
         </div>
-        <div style="background:#d5e3ff;color:#0f172a;padding:12px 16px;border-radius:8px;margin:14px 0;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;">
-          <span>ប្រាក់បៀវត្សសុទ្ធត្រូវទទួល (NET SALARY)</span>
-          <span class="num">${fmtUsd(r.netSalary)}</span>
+        <div style="background:#dcfce7;border:2px solid #16a34a;color:#14532d;padding:12px 16px;border-radius:8px;margin:14px 0;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:17px;">
+          <span>💰 លុយដែលត្រូវបើកចុងក្រោយ (NET PAYOUT)</span>
+          <span class="num" style="font-size:20px;">${fmtUsd(r.netSalary)}</span>
         </div>
         ${showFormulaA4 ? `<!-- AUTOMATIC HR CALCULATION BREAKDOWN FOR STAFF CLARITY -->
         <div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #25447a;padding:11px 14px;border-radius:6px;margin-bottom:14px;font-size:12px;color:#1e293b;line-height:1.7;">
@@ -5170,15 +5427,66 @@
             <div>(${esc(r.name)})</div>
           </div>
         </div>
+        </div>
+        ${rightCalcHtml}
+        </div>
       `;
+    }
+
+    function setOrgStatusFilter(val) {
+      const sel = document.getElementById('orgStatusFilter');
+      if (sel) sel.value = val;
+      renderOrg();
     }
 
     function renderOrg() {
       const sf = document.getElementById('orgStatusFilter').value;
-      const emps = STATE.employees.filter(e => {
+      const q  = ((document.getElementById('empDirSearch') && document.getElementById('empDirSearch').value) || '').trim().toLowerCase();
+      const allEmps = STATE.employees || [];
+      const workingCnt = allEmps.filter(e => isWorkingStatus(e.status)).length;
+      const activeOnlyCnt = allEmps.filter(e => normStatus(e.status) === 'កំពុងធ្វើការ').length;
+      const noticeCnt  = allEmps.filter(e => { const s = normStatus(e.status); return s === 'ជិតឈប់' || s === 'ជិតបញ្ឈប់'; }).length;
+      const leftCnt    = allEmps.filter(e => normStatus(e.status) === 'ឈប់ហើយ').length;
+
+      const pillsEl = document.getElementById('empDirFilterPills');
+      if (pillsEl) {
+        const pill = (val, label, activeBorder, activeBg) => {
+          const isOn = sf === val;
+          return `<button type="button" class="btn-sm" onclick="setOrgStatusFilter('${val}')" style="${isOn ? `border-color:${activeBorder};background:${activeBg};color:#fff;font-weight:700;box-shadow:0 2px 8px ${activeBorder}55;` : 'opacity:.85;'}">${label}</button>`;
+        };
+        pillsEl.innerHTML = [
+          pill('__WORKING__', `🟢 កំពុងធ្វើការ (${workingCnt})`, '#16a34a', '#16a34a'),
+          pill('កំពុងធ្វើការ', `✅ ធម្មតា (${activeOnlyCnt})`, '#0ea5e9', '#0284c7'),
+          noticeCnt > 0 ? pill('ជិតឈប់', `🟡 ជិតឈប់ (${noticeCnt})`, '#d97706', '#d97706') : '',
+          pill('ឈប់ហើយ', `🔴 ឈប់ហើយ (${leftCnt})`, '#dc2626', '#dc2626'),
+          pill('', `📋 ទាំងអស់ (${allEmps.length})`, '#6366f1', '#4f46e5')
+        ].filter(Boolean).join('');
+      }
+      const titleEl = document.getElementById('empDirTitle');
+      const subEl = document.getElementById('empDirSub');
+      if (titleEl) {
+        if (sf === '__WORKING__') titleEl.textContent = `បញ្ជីបុគ្គលិកកំពុងធ្វើការ (${workingCnt} នាក់)`;
+        else if (sf === 'ឈប់ហើយ') titleEl.textContent = `បញ្ជីបុគ្គលិកដែលឈប់ហើយ (${leftCnt} នាក់)`;
+        else if (sf === '') titleEl.textContent = `បញ្ជីឈ្មោះបុគ្គលិកទាំងអស់ (${allEmps.length} នាក់)`;
+        else titleEl.textContent = `បញ្ជីបុគ្គលិក — ${sf}`;
+      }
+      if (subEl) {
+        subEl.textContent = sf === '__WORKING__'
+          ? `✅ កំពុងត្រងបង្ហាញតែបុគ្គលិកកំពុងបម្រើការងារ (${workingCnt} នាក់) · បានលាក់បុគ្គលិក «ឈប់ហើយ» ចំនួន ${leftCnt} នាក់ (ចុចប៊ូតុង «🔴 ឈប់ហើយ» ដើម្បីមើលប្រវត្តិ)`
+          : (sf === 'ឈប់ហើយ'
+            ? `🔴 កំពុងមើលបញ្ជីប្រវត្តិបុគ្គលិកដែលឈប់ហើយ (${leftCnt} នាក់) — ចុច «🟢 កំពុងធ្វើការ» ដើម្បីត្រឡប់ទៅបញ្ជីស្អាត`
+            : `បង្ហាញបុគ្គលិកតាមតម្រងដែលបានជ្រើស (កំពុងធ្វើការ ${workingCnt} នាក់ · ឈប់ហើយ ${leftCnt} នាក់)`);
+      }
+
+      const emps = allEmps.filter(e => {
         const st = normStatus(e.status);
-        if (sf === '__WORKING__') return isWorkingStatus(st);
-        return !sf || st === sf;
+        if (sf === '__WORKING__' && !isWorkingStatus(st)) return false;
+        if (sf && sf !== '__WORKING__' && st !== sf) return false;
+        if (q) {
+          const hay = `${e.empId||''} ${e.name||''} ${e.nameEn||''} ${e.role||''} ${e.telegramUsername||''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
       const gm  = emps.filter(e => e.role === 'ប្រធានគ្រប់គ្រងទូទៅ');
       const dgm = emps.filter(e => e.role === 'អនុប្រធានគ្រប់គ្រងទូទៅ');
@@ -6239,11 +6547,19 @@
 
     function getDoEmployees() {
       if (!STATE) return [];
+      const dState = getMonthDoState();
+      const hasDo = new Set();
+      Object.values(dState.days || {}).forEach(dm => {
+        Object.keys(dm || {}).forEach(eid => { if (dm[eid]) hasDo.add(eid); });
+      });
       const recs = (STATE.month && STATE.month.records) || [];
       if (recs.length) {
-        return recs.map(r => {
+        return recs.filter(r => {
           const e = (STATE.employees || []).find(x => x.empId === r.empId);
-          return { empId: r.empId, name: r.name, role: r.role, shift: r.shift, baseSalary: Number(r.baseSalary||0), workingDays: Number(r.workingDays||29), telegramUsername: e ? (e.telegramUsername||'') : '' };
+          return !e || isWorkingStatus(e.status) || hasDo.has(r.empId);
+        }).map(r => {
+          const e = (STATE.employees || []).find(x => x.empId === r.empId);
+          return { empId: r.empId, name: (e && e.name) || r.name, role: r.role, shift: r.shift, baseSalary: Number(r.baseSalary||0), workingDays: Number(r.workingDays||29), telegramUsername: e ? (e.telegramUsername||'') : '' };
         });
       }
       return (STATE.employees || []).filter(e => isWorkingStatus(e.status));
@@ -7799,8 +8115,6 @@
         if (othD > 0) lines.push(`➖ កាត់ផ្សេងៗ៖ -${fmtUsd(othD)}`);
         lines.push(`📌 សរុបការកាត់កង៖ -${fmtUsd(totDed)}`);
       }
-      lines.push(`────────────────────`);
-      lines.push(`✅ ប្រាក់សុទ្ធត្រូវទទួល (NET)៖ ${fmtUsd(netUsd)} (≈ ${netKhr} ៛)`);
       lines.push(`📌 ស្ថានភាព៖ ${r.paidStatus || 'មិនទាន់បើក'}`);
       const showFormula = !document.getElementById('payslipShowFormulaChk') || document.getElementById('payslipShowFormulaChk').checked;
       if (showFormula) {
@@ -7808,6 +8122,9 @@
         lines.push(`📋 ការគណនាលម្អិត៖`);
         buildPayslipFormulaLines(r).forEach(fl => lines.push(fl));
       }
+      lines.push(`════════════════════`);
+      lines.push(`**💰 លុយដែលត្រូវបើកចុងក្រោយ៖ ${fmtUsd(netUsd)}** (≈ ${netKhr} ៛)`);
+      lines.push(`════════════════════`);
       return lines.join('\n');
     }
 
@@ -7819,8 +8136,6 @@
       const recs = m.records || [];
       const actTotal = Number(s.totalNet || 0);
       const stdTotal = Number(s.totalBase || 0);
-      const diffTotal = Math.round((actTotal - stdTotal) * 100) / 100;
-      const actKhr = Math.round(actTotal * 4000).toLocaleString('en-US');
 
       const lines = [
         `🏨 ${c.businessName || 'ផ្ទះសំណាក់និស្ស័យប៊ូទិក'}`,
@@ -7844,17 +8159,27 @@
         });
         lines.push(`💼 ស្តង់ដារប្រាក់ខែគោល៖ ${fmtUsd(stdTotal)}`);
         lines.push(`➕ បន្ថែមសរុប៖ +${fmtUsd(s.totalEarn)} (បន្ទប់ ${fmtUsd(sRm)} · កាដូ ${fmtUsd(sBn)} · OT ${fmtUsd(sOt)} · ម្ហូប ${fmtUsd(sCk)} · សង DO ${fmtUsd(sUdo)})`);
-        lines.push(`➖ កាត់កងសរុប៖ -${fmtUsd(s.totalDed)} (ច្បាប់/មិនពេញខែ ${fmtUsd(sAbs)} · ខ្ចី ${fmtUsd(sLn)} · ផ្សេងៗ ${fmtUsd(sOth)})`);
-        lines.push(`⚖️ គម្លាតធៀបស្តង់ដារ៖ ${diffTotal > 0 ? '+' : ''}${fmtUsd(diffTotal)}`);
+        lines.push(`🔻 កាត់កងសរុប៖ ${fmtUsd(s.totalDed)} (ច្បាប់/មិនពេញខែ ${fmtUsd(sAbs)} · ខ្ចី ${fmtUsd(sLn)} · ផ្សេងៗ ${fmtUsd(sOth)})`);
       }
       lines.push(`────────────────────`);
-      // CRITICAL: Minus sign directly in front of total expenditure so Finance AI Bot recognizes it as Expense!
-      lines.push(`💸 ការចំណាយប្រាក់ខែបុគ្គលិកសរុប (Total Expense)៖ -${fmtUsd(actTotal)}`);
-      lines.push(`💵 សមមូលប្រាក់រៀល៖ -${actKhr} ៛`);
+      // SINGLE MINUS SIGN AT THE VERY BOTTOM LINE FOR THIS MONTH ONLY (AI Expense Bot friendly!)
+      lines.push(`**💸 ការចំណាយប្រាក់ខែបុគ្គលិកសរុបប្រចាំខែ ${m.khMonth || ''} ${m.year || ''}៖ -${fmtUsd(actTotal)}**`);
       return lines.join('\n');
     }
 
     async function copyTextToClipboardSafe(txt) {
+      // Support rich HTML bold + Markdown bold (**...**) so Telegram renders bold cleanly when pasted!
+      try {
+        if (navigator.clipboard && window.ClipboardItem && navigator.clipboard.write) {
+          const htmlBody = esc(txt).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br/>');
+          const item = new ClipboardItem({
+            'text/plain': new Blob([txt], { type: 'text/plain' }),
+            'text/html': new Blob([`<div>${htmlBody}</div>`], { type: 'text/html' })
+          });
+          await navigator.clipboard.write([item]);
+          return true;
+        }
+      } catch (_) {}
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(txt);
